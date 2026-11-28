@@ -1,5 +1,25 @@
 # Tiến độ thực tế
 
+## Công bố README và AI log — 28/11/2026
+
+Người dùng yêu cầu push lại tài liệu. Phạm vi gồm README.md, AI_LOG.md, bản lưu nguyên vẹn AI_LOG_HISTORY.md và PROGRESS.md. Đã kiểm tra 27 liên kết file, hash bản lịch sử và diff whitespace; không thay đổi app hoặc chạy lại build/test. Commit/push thường lên origin/main được người dùng cho phép; kết quả và remote SHA được báo sau khi thực hiện.
+
+## Rút gọn nhật ký AI theo mục 5.5 — 28/11/2026
+
+- Theo yêu cầu người dùng, viết lại AI_LOG thành bảng sáu nhóm nhiệm vụ, đủ Agent, nhiệm vụ giao, mã hỗ trợ, lỗi/hạn chế và cách kiểm tra/điều chỉnh; phân biệt test do Agent chạy và phản hồi thực tế của sinh viên.
+- Giữ nguyên bản chi tiết trước biên tập tại AI_LOG_HISTORY.md, kiểm tra bản sao khớp SHA-256; không xóa lịch sử hoặc rút bớt phạm vi AI đã hỗ trợ. README cập nhật liên kết tới cả bản gọn và bản lịch sử.
+- Chỉ thay đổi tài liệu; không sửa app/Firebase/test, không chạy lại build/runtime. Video, Google E2E và tự review toàn bộ mã vẫn không được ghi là đã hoàn thành khi thiếu xác nhận. Chưa commit/push.
+- Kiểm tra đạt: bảng sáu nhóm đủ các trường của mục 5.5, Markdown parse đúng, 27 liên kết file của README/bản gọn đều tồn tại, hash bản lịch sử khớp bản sao trước biên tập; diff whitespace đạt. Bản gọn còn 32 dòng so với 1.789 dòng lịch sử. Commit đề xuất: `docs: condense AI usage log and preserve full history`.
+
+## README presentation and section 5.4 coverage — 2026-11-28
+
+- User requested a professional README rewrite following the supplied exam section 5.4 screenshot. Documentation-only scope; native app/Firebase/resources and prior test results unchanged.
+- Reworked README with a centered project introduction, internal navigation, numbered sections, feature/environment/data/state/optimization tables, source tree, Mermaid data/state flow, reproducible Firebase/build/demo steps, Matrix and inverse equations with a numerical example, indexed quad hit-testing explanation, and a summarized AI usage journal linking the full record.
+- Covered the ten requested subjects explicitly: project description, run instructions, architecture, data organization, coordinate formulas, hit-testing, state, performance optimization, video link/status, and AI journal. Video remains visibly CHƯA BỔ SUNG because no real URL was provided; a 01–05 minute recording outline is included. Do not claim the video deliverable itself is complete.
+- Build/SDK versions, source paths, hit-test/camera/state behavior and configuration requirements were checked against current repository files. Existing 108 JVM / lint 0 errors, 200 warnings are dated prior-run evidence, not newly executed tests. No build/instrumentation needed for this documentation edit.
+- Validation: README has 12 numbered sections covering all ten topics, 17 internal links and 24 local file links, all resolving; fences/anchors/UTF-8, coordinate example, versions against Gradle and scoped source changes pass. Parsed the Markdown with markdown-it (HTML/tables enabled) to verify heading/table/code-block structure; this is structural rendering verification, not a GitHub browser screenshot or Mermaid runtime rendering. `git diff --check` passes. No build/test/device rerun for documentation-only edits.
+- Files: README.md, docs/PROGRESS.md and docs/AI_LOG.md only. No feature phase or roadmap change; no commit/push in this task. Suggested commit: `docs: redesign README to cover exam submission requirements`.
+
 ## User-authorized commit and push — 2026-11-28
 
 - User explicitly requested committing and pushing the finished local work: `xong het t dung ko push len va commit chuan vao`. This supersedes the earlier user-owned Git stop for this publication task only.
