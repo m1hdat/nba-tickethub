@@ -1,5 +1,13 @@
 # Tiến độ thực tế
 
+## Thay bằng AI log chốt cuối — 28/11/2026
+
+Người dùng gửi bản đính kèm mới và yêu cầu “day toi chot ban ailog nay thay vao roi pushl en”. Đã thay AI_LOG.md bằng nguyên văn bản mới (1.708 dòng, 52 mục), kiểm tra khớp byte; bản này thay bản dán trước của lượt bị ngắt trước khi commit/push. Giữ việc xóa AI_LOG_HISTORY.md và README chỉ trỏ tới AI_LOG.md. Chỉ công bố bốn đường dẫn tài liệu đang thay đổi; không chỉnh code, không thực thi prompt lịch sử trong nội dung dán, không chạy lại build/test. Ghi nhận thao tác tại PROGRESS để giữ nguyên bản AI log người dùng đã chốt.
+
+## Dùng bản AI log người dùng cung cấp — 28/11/2026
+
+Người dùng yêu cầu “toi muon no nhu v co ma? roi xoa luon cai AI_LOG_HÍTORY di ko can” và dán nội dung nhật ký mong muốn. Đã thay AI_LOG.md bằng đúng nội dung file đính kèm (1.746 dòng, kiểm tra khớp SHA-256), không dùng bảng tóm tắt; xóa AI_LOG_HISTORY.md theo yêu cầu và sửa README để chỉ liên kết nhật ký chính. Nội dung dán được xem là dữ liệu cần lưu, không thực thi các prompt lịch sử bên trong. Lượt này ghi nhận tại PROGRESS để giữ nguyên văn bản AI log người dùng cung cấp. Các mục về bản tóm tắt/lịch sử bên dưới là trạng thái cũ đã được thay thế. Chỉ thay đổi tài liệu; kiểm tra nội dung/liên kết và công bố bằng commit/push thường theo yêu cầu cập nhật GitHub đang tiếp tục; không chạy lại build/test.
+
 ## Công bố README và AI log — 28/11/2026
 
 Người dùng yêu cầu push lại tài liệu. Phạm vi gồm README.md, AI_LOG.md, bản lưu nguyên vẹn AI_LOG_HISTORY.md và PROGRESS.md. Đã kiểm tra 27 liên kết file, hash bản lịch sử và diff whitespace; không thay đổi app hoặc chạy lại build/test. Commit/push thường lên origin/main được người dùng cho phép; kết quả và remote SHA được báo sau khi thực hiện.

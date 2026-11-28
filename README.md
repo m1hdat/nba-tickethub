@@ -324,7 +324,7 @@ Quay ứng dụng Android đang chạy. Các phần mở rộng chỉ nên thêm
 
 ## 11. Nhật ký sử dụng AI Agent
 
-Dự án có sử dụng **Codex — AI Agent** để hỗ trợ phát triển. **[Nhật ký AI](docs/AI_LOG.md)** tóm tắt nhiệm vụ, phần mã hỗ trợ, lỗi/hạn chế và cách kiểm tra/điều chỉnh theo mục 5.5. Prompt và diễn biến đầy đủ được giữ tại [bản lịch sử](docs/AI_LOG_HISTORY.md).
+Dự án có sử dụng **Codex — AI Agent** để hỗ trợ phát triển. **[Nhật ký AI](docs/AI_LOG.md)** ghi theo từng lượt: prompt thực tế, nhiệm vụ giao, phần mã được tạo/chỉnh sửa, lỗi/hạn chế và cách kiểm tra/điều chỉnh theo mục 5.5. Dưới đây là phần tóm tắt quá trình sử dụng.
 
 | Phạm vi giao cho Agent | Kết quả AI hỗ trợ | Cách kiểm tra và điều chỉnh được ghi nhận |
 | --- | --- | --- |
