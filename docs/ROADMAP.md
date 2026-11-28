@@ -1,5 +1,22 @@
 # Kế hoạch phát triển
 
+## User-assigned submission cleanup — 2026-11-28
+
+Remove the HTML preview, exported browser payloads and preview-only QA/export tools; retain native Android sources/tests/data, Firebase and Google Sign-In. Keep local APKs/logs/screenshots out of the submission with ignore rules; preserve the historical AI log and validation records. Update current README/tool instructions and verify Android build/tests. This is submission housekeeping, not authorization for another feature phase. Historical HTML tasks below remain records of earlier scope.
+
+## User-assigned authentication and account isolation — 2026-11-28
+
+Authorized scope: diagnose Google credential → Firebase → Home, and isolate local profile,
+favorite/theme/follow-home and My Tickets by Firebase UID. Preserve offline/demo storage,
+all existing UI/Canvas/logo/seat-view/200-position routes, and HTML. Implementation contract:
+[ACCOUNT_DATA.md](ACCOUNT_DATA.md). This is an explicit extension, not an official rubric
+requirement. New/returning Google account success and A → B → A plus app reopen require
+real-device acceptance; storage/callback tests are separate evidence. No commit/push.
+
+**Phạm vi được người dùng chốt và giao bổ sung — 2026-11-27:** giữ UI hiện tại; nhập snapshot NBA 2026–27 từ ba PDF được chỉ định, JSON offline dùng chung, lưới tháng Android/HTML và kiểm thử lại bản nộp. Demo 200 vẫn là launcher riêng, vé/seat inventory mô phỏng; không triển khai dữ liệu live hoặc thanh toán. Người dùng tự quay video/viết báo cáo/review/commit/push. Kết quả sau tích hợp ghi ở đầu PROGRESS; mốc 91 JVM/37 Android trước lịch chỉ là lịch sử.
+
+**Phạm vi tiếp quản được giao — 2026-11-27:** ưu tiên checklist trang 6–7 của `super-prompt.docx`, đối chiếu PDF gốc: launcher mở trận demo riêng đúng 200 vị trí, tương tác Canvas/inverse Matrix, sheet lựa chọn hai chiều và rotation. Sau khi có kiểm chứng P0 mới bổ sung Theme Studio chỉ đổi UI xung quanh sơ đồ. Giữ toàn bộ decor/logo/court/stands/palette ghế 30 đội và sân đầy đủ trong Khám phá. Bổ sung README/kịch bản video và AI log trung thực. Đây là yêu cầu trực tiếp mới, thay điểm dừng 6B; không tự commit/push. Kết quả hiện tại ở đầu PROGRESS.
+
 **Phạm vi hiện hành — 6B (2026-11-26):** người dùng giao một bảng Gợi ý ghế chung cho khách lẻ/nhóm: số người, ngân sách mỗi vé, tầng/khu, ưu tiên giá thấp/gần sân; khởi tạo từ lọc sơ đồ, tối đa 3 kết quả theo tồn kho đúng trận. Nhóm phải cùng hàng/khu/đoạn không qua lối đi, kiểm lại cả nhóm trước khi chọn, tiếp tục checkout 6A. Tái dùng Java Views/Android Canvas và HTML preview. Kết quả thực tế tại PROGRESS; chỉ 6B, chờ review, không commit/push.
 
 **Phạm vi lịch sử — 6A (2026-11-26):** người dùng giao xác nhận đặt vé mô phỏng, SQLite cục bộ, Vé của tôi bền vững và HTML preview. Tái dùng chọn trận/ghế/theme Phase 4–5 tại `88c511a`. Không thanh toán thật/tài khoản/backend, không commit/push.
@@ -75,3 +92,8 @@ Mỗi message chỉ dùng khi thay đổi tương ứng đã thực hiện và �
 Người dùng trực tiếp giao nâng cấp Phase 4: chọn trận mẫu (ít nhất 3, gồm 2 cùng sân), khu từ overview, vé theo matchId, preview trước CTA, góc nhìn từng khu/ghế và theme mobile 30 đội. Phần nhiều trận mẫu trước nằm ở P1/Phase 6 nay được cho phép **chỉ đến bước chọn ghế**; không suy ra quyền triển khai booking, tài khoản, lịch sử hoặc thanh toán.
 
 Tiêu chí: chạm khu từ toàn sân mở preview/vé; đổi thấp/cao có phối cảnh khác; đổi trận cùng sân giữ ngữ cảnh/camera nhưng không giữ ghế; đổi home team đổi nhận diện; sheet/filter/replacement/rotation giữ state đúng ở 360–412dp. Mức kiểm chứng thực tế và phần còn chờ review ở [PROGRESS](PROGRESS.md), hợp đồng ở DESIGN mục 16. Dừng để người dùng duyệt; không tự chuyển phase, commit/push.
+
+
+## 2026-11-28 - User-assigned native authentication extension
+
+The user explicitly requested Welcome/Login/Signup with Firebase Authentication and Google Credential Manager. This is an extension to the official Canvas rubric, not a new official assessment requirement. Unsigned launcher now opens Welcome; authenticated/demo sessions open Home. The separate offline200-position assessment map remains accessible from Account, with the renderer and booking data preserved. The HTML preview is outside this task. Firebase project configuration and provider/signing setup remain user-owned; docs/AUTH.md describes the unconfigured offline build and required setup.

@@ -31,3 +31,11 @@ build/
 
 # Local QA artifacts and one-off editing scripts
 /tmp/
+/output/
+/captures/
+__pycache__/
+*.py[cod]
+
+# Local Firebase configuration. Do not publish project credentials.
+/app/src/main/res/values/firebase_config.xml
+/app/google-services.json

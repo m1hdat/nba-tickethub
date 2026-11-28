@@ -63,7 +63,7 @@ public final class ArenaView extends View {
             if (price != null && index % Math.max(1, data.sectionCount() / 4) == 0) {
                 ticketPriceLabels[index] = "$" + java.math.BigDecimal.valueOf(price, 2).stripTrailingZeros().toPlainString();
             }
-            if (ticketPriceLabels[index] != null) ticketLabels[index] += " · " + ticketPriceLabels[index];
+            if (ticketPriceLabels[index] != null && !isRubricDemo()) ticketLabels[index] += " · " + ticketPriceLabels[index];
             index++;
         }
         invalidate();
@@ -122,13 +122,13 @@ public final class ArenaView extends View {
         touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
         highlightColor = context.getColor(R.color.arena_hit_outline);
         selectedColor = context.getColor(R.color.seat_selected);
-        setBackgroundColor(ArenaRenderStyle.BACKGROUND);
+        setBackgroundColor(android.graphics.Color.TRANSPARENT);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
 
     public void setRenderData(ArenaRenderData value) {
         if (data == value) { return; }
-        if (value != null) { value.validateStands(); setBackgroundColor(value.scene.profile.stands.background); }
+        if (value != null) { value.validateStands(); }
         stopReset();
         cancelGesture();
         data = value;
@@ -147,6 +147,8 @@ public final class ArenaView extends View {
     }
 
     ArenaRenderData dataForTest() { return data; }
+    private ArenaOpenTrace openTrace;
+    public void setOpenTrace(ArenaOpenTrace trace) { openTrace = trace; }
     public String displayedArenaId() { return data == null ? null : data.arenaId(); }
     public String displayedThemeId() { return theme == null ? null : theme.id; }
 
@@ -299,7 +301,7 @@ public final class ArenaView extends View {
         touchWorld[0] = x;
         touchWorld[1] = y;
         viewport.screenToWorld(touchWorld);
-        if (sectionListener != null) {
+        if (sectionListener != null && !isRubricDemo()) {
             float unit = getResources().getDisplayMetrics().density / viewport.scale();
             int sectionIndex = com.example.nbatickethub.geometry.SectionHitTester.find(touchWorld[0], touchWorld[1],
                     22 * unit, 12 * unit, data.sectionPolygons, data.labelPoints, shownSections);
@@ -485,7 +487,12 @@ public final class ArenaView extends View {
         super.onDetachedFromWindow();
     }
 
+    private boolean isRubricDemo() {
+        return data != null && com.example.nbatickethub.data.mock.RubricDemo.isDemo(data.previewGame());
+    }
+
     private void updateLod() {
+        if (isRubricDemo()) { lod = 2; return; }
         float size = data.minSeatWidth * viewport.scale() / getResources().getDisplayMetrics().density;
         if (lod == 0 && size >= ROW_DETAIL_DP * (1 + LOD_HYSTERESIS)) { lod = 1; }
         if (lod == 1 && size >= SEAT_DETAIL_DP * (1 + LOD_HYSTERESIS)) { lod = 2; }
@@ -622,6 +629,7 @@ public final class ArenaView extends View {
             android.os.Trace.endSection();
             long elapsed = android.os.SystemClock.elapsedRealtimeNanos() - started;
             lastDrawNanos = elapsed;
+            if (hasDrawnScene && openTrace != null) openTrace.frame(elapsed, data.seatCount());
             if (!slowDrawReported && elapsed > 32_000_000L) {
                 slowDrawReported = true;
                 android.util.Log.w("ArenaPipeline", "onDraw CPU >32ms: ns=" + elapsed

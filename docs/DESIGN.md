@@ -1,5 +1,33 @@
 # Thiết kế NBA TicketHub — Phase 6A đặt vé và 6B gợi ý ghế mô phỏng
 
+## Submission cleanup — 2026-11-28
+
+The user requested removing the HTML preview and submission clutter, and explicitly clarified that Firebase must remain. Android/Firebase behavior, configuration and dependencies remain unchanged. The supported deliverable is the native Android app; preview/export/Pillow review references below describe historical work. Android asset authoring tools remain in tools/, with original team-scene SVGs and provenance under tools/assets/team-scenes/. Current launch instructions are in the root README.
+
+## Current user-assigned account isolation — 2026-11-28
+
+Firebase UID owns local profile/preferences and SQLite orders through immutable AccountScope.
+Unowned legacy files remain offline-only; no first-login adoption. Session leases reject
+old callbacks, MainActivity reconstructs account state behind a hidden root, and the shared
+AuthActivity Home route clears auth back stack. Existing Theme Studio team choice also
+sets favorite-team Home priority; renderer home-team colors remain independent.
+Detailed persistence/lifecycle/verification contract: [ACCOUNT_DATA.md](ACCOUNT_DATA.md).
+This supersedes historical shared demo/account storage descriptions below for this extension.
+
+## Phạm vi tiếp quản và Theme Studio — 2026-11-27
+
+Yêu cầu trực tiếp mới thay mặc định mở Home trong thiết kế lịch sử: mở `RubricDemo.MATCH_ID = rubric-demo-200`, arena `demo-arena`, dùng lại fixture `mock/arena-small.json` có 200 ID/quad. Không sửa manifest, geometry hay art của 30 sân lớn. Demo dùng `ArenaSceneCompiler`, `ArenaRenderData`, `ArenaView`, Matrix camera, hit tester, bộ lọc và ViewModel hiện hữu. Demo vẽ chi tiết ghế ngay tại fit, chạm ghế chọn/bỏ trực tiếp; sân lớn giữ LOD và preview/xác nhận Phase 4. Các khu ghi loại VIP/Standard/Standing. Standing vẫn có ID/quad như dữ liệu fixture.
+
+Sheet demo liệt kê toàn bộ `selectedIds`, kể cả ngoài lọc, tóm tắt số lượng và số ngoài lọc; chạm dòng highlight, xóa từng mục thay state chung. Khung mở giới hạn 55% stage để còn vùng bản đồ; đóng/mở không đổi ma trận. Reset chỉ camera. Lựa chọn/filter/sheet/camera giữ qua configuration recreation bằng ViewModel hiện có. Demo có match ID riêng nên không dùng chung inventory/booking với lịch khám phá. Đổi trận mở lịch sân lớn; nút demo trên browse shell trở lại luồng chấm. Rotation khi đang khám phá sau demo phải giữ page đang xem, không tự quay lại demo.
+
+`UiTheme` là bộ token Java thuần cho UI, keyed theo teamId từ **catalog hiện có**. Không tạo catalog đội thứ hai. Midnight có nền #0B0F16, surfaces #151B25/#1B2430/#293545, chữ #F4F2EC/#9BA8B8, Ember #FF7139. Chọn accent primary/secondary rồi trộn trắng từng 1% đến khi control đạt 3:1 trên hai surface; chọn chữ đen/trắng có contrast cao hơn (>=4.5:1), accentText riêng >=4.5:1 trên raised. Hero là primary 25% trên nền opaque, đã kiểm contrast sau trộn. Không lấy màu nhận diện chưa kiểm chứng trong Word ghi đè palette sân hiện hữu.
+
+`ThemePreferences` lưu mode/teamId/followHome bằng SharedPreferences ứng dụng. Đọc trước khi lộ nội dung, giá trị sai kiểu fallback Midnight/followHome=true; ID không có trong catalog resolve Midnight. `ThemeStudioController` dùng BottomSheetDialog, tìm tên/mã, lưới đủ 30 logo/tên/palette từ catalog, Mặc định đầu tiên, tick bản nháp và Đang dùng cho cài đặt lưu. Preview chỉ trong sheet; Apply lưu cả hai giá trị và cập nhật UI, Hủy/Back/swipe bỏ draft. Không chạm selection/filter/scroll/camera, không gọi `setArenaTheme` khi đổi UI. Không có metadata Đông/Tây trong catalog nên không tự bịa bộ lọc conference.
+
+UI khám phá dùng theme người dùng; chi tiết trận/ghế/gợi ý/checkout dùng home team nếu followHome bật, nếu tắt dùng theme người dùng. Demo chấm dùng theme người dùng. `GameThemeResolver` và renderer vẫn chọn decor/palette ghế theo đội chủ nhà, hoàn toàn độc lập với UiTheme. Vé đã lưu giữ dải nhận diện nhỏ theo homeTeamId snapshot; phần UI dùng nền neutral. Màn đội hiện có là danh sách mở lịch, chưa có Team Detail riêng; giữ hành vi tap, giữ lâu tile mở picker preview đội (tooltip Đặt làm màu của tôi).
+
+HTML preview chỉ bổ sung picker/token UI qua `theme-studio.*` và `theme-tokens.js`, không đổi renderer/geometry/source-data/booking model và chưa thêm demo 200 vào HTML. Android mới là luồng chấm mặc định. Kết quả thực thi và phần Samsung còn chờ nằm ở PROGRESS; không suy ra nghiệm thu từ build hoặc mock DOM tests.
+
 ## Phạm vi hiện hành 6A — 2026-11-26
 
 Người dùng giao xác nhận đặt vé mô phỏng và Vé của tôi trên Android, tái sử dụng Phase 4–5 ở HEAD `88c511a`. Phần mô tả Phase 5/chưa đặt vé bên dưới là lịch sử. Dừng 6A; không triển khai 6B, thanh toán thật, tài khoản hoặc backend.
@@ -648,3 +676,8 @@ Bằng chứng build/test/ảnh và các giới hạn nghiệm thu được ghi 
 - HTML index dùng cùng payload Canvas đã xuất, tồn kho PreviewBookings theo matchId, bảng và luồng tương ứng. HTML tính khoảng cách trên quad đã project, Android tìm trên geometry logic: không hứa hai renderer có cùng thứ tự tie/ranking hình học. HTML nghịch chuẩn hóa tỉ lệ envelope để kiểm pitch trong row. Không tạo dữ liệu tọa độ/giá NBA thật hoặc thay Android bằng WebView.
 
 Bằng chứng build/unit/emulator/preview và giới hạn browser/Samsung được ghi tại PROGRESS mục 6B. Chờ người dùng review, không chuyển phase hay commit/push.
+
+
+## 2026-11-28 - User-assigned native authentication extension
+
+The user explicitly requested Welcome/Login/Signup with Firebase Authentication and Google Credential Manager. This is an extension to the official Canvas rubric, not a new official assessment requirement. Unsigned launcher now opens Welcome; authenticated/demo sessions open Home. The separate offline200-position assessment map remains accessible from Account, with the renderer and booking data preserved. The HTML preview is outside this task. Firebase project configuration and provider/signing setup remain user-owned; docs/AUTH.md describes the unconfigured offline build and required setup.

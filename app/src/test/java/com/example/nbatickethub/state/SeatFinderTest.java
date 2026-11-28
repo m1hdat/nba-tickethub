@@ -94,4 +94,31 @@ public class SeatFinderTest {
         }
         assertNotEquals(a.get(0).total, b.get(0).total);
     }
+    @Test public void semanticAreasUseMetadataAndPreserveOriginalCategories() {
+        ArenaSelection state = new ArenaSelection(); state.bind(first,games.get(0));
+        String chosen=first.seatOrder.stream().map(s -> s.id).filter(state::available).findFirst().get(); state.tap(chosen);
+        for(String filter : new String[]{null,"COURTSIDE","LOWER","UPPER","VIP","STANDARD","STANDING"}) {
+            state.filterTickets(filter,50000);
+            SeatFinder.Request q=new SeatFinder.Request(2,50000,null,null,filter,SeatFinder.Priority.PRICE);
+            assertEquals(state.matchingCount(true),SeatFilters.count(first,games.get(0).id,q));
+            for(SeatFinder.Suggestion group:finder.find(first,games.get(0).id,q)) for(String id:group.ids) assertTrue(state.matches(id));
+        }
+        assertEquals(Collections.singleton(chosen),state.selectedIds());
+        for(ArenaLevel level:first.levels.values()) if(level.name.startsWith("Gallery")) assertNull(SeatFilters.area(level));
+        ArenaDataset det;
+        try {
+            Path root=Files.isDirectory(Path.of("src/main/assets"))?Path.of("src/main/assets"):Path.of("app/src/main/assets");
+            det=new MockArenaRepository(name -> Files.newInputStream(root.resolve(name))).load("mock/little_caesars.json");
+        } catch(Exception error) { throw new AssertionError(error); }
+        for(ArenaLevel level:det.levels.values()) if(level.code.equals("SIM-P")) assertNull(SeatFilters.area(level));
+    }
+    @Test public void inclusiveMaximumAndEmptyGroupAreDifferentFromNoAvailableSeats() {
+        String match=games.get(0).id;
+        long minimum=first.inventory.get(match).values().stream().filter(o -> o.baseStatus==SeatStatus.AVAILABLE).mapToLong(o -> o.price.amountMinor).min().getAsLong();
+        SeatFinder.Request exact=new SeatFinder.Request(1,minimum,null,null,null,SeatFinder.Priority.PRICE);
+        assertTrue(SeatFilters.count(first,match,exact)>0);
+        assertEquals(0,SeatFilters.count(first,match,new SeatFinder.Request(1,minimum-1,null,null,null,SeatFinder.Priority.PRICE)));
+        SeatFinder.Request impossibleGroup=new SeatFinder.Request(first.seatOrder.size()+1,Long.MAX_VALUE,null,null,null,SeatFinder.Priority.PRICE);
+        assertTrue(SeatFilters.count(first,match,impossibleGroup)>0); assertTrue(finder.find(first,match,impossibleGroup).isEmpty());
+    }
 }

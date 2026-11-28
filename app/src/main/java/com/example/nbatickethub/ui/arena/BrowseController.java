@@ -23,6 +23,10 @@ public final class BrowseController {
     private final Consumer<Game> seats;
     private final Runnable beforeNavigate, refreshCalendar;
     private BrowseNavigation.Page lastPage;
+
+    private Runnable uiChanged = () -> { };
+    private Consumer<String> themeAction = id -> { };
+    public void setUiActions(Runnable refresh, Consumer<String> action) { uiChanged = refresh; themeAction = action; }
     private Runnable ticketsAction = () -> { };
     public void setTicketsAction(Runnable action) { ticketsAction = action; }
 
@@ -42,8 +46,10 @@ public final class BrowseController {
             Game game = game(model.navigation.detailMatchId);
             if (game != null && game.startsAtMillis > System.currentTimeMillis()) { capture(); seats.accept(game); }
         });
+        activity.findViewById(R.id.teams_east).setOnClickListener(v -> { model.teamsEastern = true; populateTeams(R.id.browse_team_grid); uiChanged.run(); });
+        activity.findViewById(R.id.teams_west).setOnClickListener(v -> { model.teamsEastern = false; populateTeams(R.id.browse_team_grid); uiChanged.run(); });
         populateTeams(R.id.browse_team_grid);
-        populateTeams(R.id.home_teams);
+
         render();
     }
     public void capture() {
@@ -64,6 +70,7 @@ public final class BrowseController {
         visible(R.id.browse_shell, n.page != ARENA);
         visible(R.id.arena_screen, n.page == ARENA);
         visible(R.id.browse_home, n.page == HOME);
+        visible(R.id.browse_header, n.page == HOME);
         visible(R.id.game_picker, n.page == SCHEDULE);
         visible(R.id.browse_teams, n.page == TEAMS);
         visible(R.id.my_tickets, n.page == TICKETS);
@@ -87,18 +94,26 @@ public final class BrowseController {
             page.animate().cancel(); page.setAlpha(0f); page.animate().alpha(1f).setDuration(140).start();
         }
         lastPage = n.page;
+        uiChanged.run();
     }
     private void renderHome() {
         List<Game> upcoming;
-        // Home feature is the nearest upcoming game; calendar filters do not change it.
+        // Account favorite has priority; calendar filters remain independent.
         MatchListState all = new MatchListState(); all.range = MatchListState.Range.ALL_UPCOMING;
-        upcoming = all.filter(games, System.currentTimeMillis(), TimeZone.getDefault());
+        upcoming = all.filter(games, System.currentTimeMillis(), com.example.nbatickethub.data.NbaScheduleRepository.VIETNAM);
+        upcoming = FavoriteGames.prioritize(upcoming,
+                new com.example.nbatickethub.data.ThemePreferences(activity).favoriteTeamId());
         LinearLayout feature = activity.findViewById(R.id.featured_match), list = activity.findViewById(R.id.upcoming_matches);
         feature.removeAllViews(); list.removeAllViews();
         for (int i = 0; i < Math.min(4, upcoming.size()); i++) {
             Game game = upcoming.get(i);
-            View card = poster(game, i == 0 ? activity.getString(R.string.browse_choose_seats) : activity.getString(R.string.browse_view_detail),
-                    i == 0 ? () -> { capture(); seats.accept(game); } : () -> detail(game));
+            View card = i == 0 ? poster(game, i == 0 ? activity.getString(R.string.browse_choose_seats) : activity.getString(R.string.browse_view_detail),
+                    i == 0 ? () -> { capture(); seats.accept(game); } : () -> detail(game)) : compactPoster(game);
+            if (i == 0) {
+                card.findViewById(R.id.match_feature_header).setVisibility(View.VISIBLE);
+                card.setMinimumHeight(dp(330)); card.setPadding(dp(20),dp(24),dp(20),dp(22));
+                ((LinearLayout.LayoutParams)card.getLayoutParams()).bottomMargin=0;
+            }
             card.setOnClickListener(v -> detail(game));
             (i == 0 ? feature : list).addView(card);
         }
@@ -106,37 +121,74 @@ public final class BrowseController {
             TextView empty = new TextView(activity); empty.setText(R.string.no_matching_games); empty.setTextColor(activity.getColor(R.color.browse_text)); feature.addView(empty);
         }
     }
+    private View compactPoster(Game game) {
+        LinearLayout row = new LinearLayout(activity); row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(16), dp(14), dp(16), dp(14));
+        UiShapes.card(row, UiTheme.SURFACE, 20, UiTheme.DIVIDER);
+        row.setMinimumHeight(dp(76));
+        ArenaTheme home = MatchPoster.team(catalog, game.homeTeamId), away = MatchPoster.team(catalog, game.awayTeamId);
+        FrameLayout logos = new FrameLayout(activity);
+        for (int i = 0; i < 2; i++) {
+            ArenaTheme team = i == 0 ? away : home;
+            ImageView logo = new ImageView(activity); logo.setImageDrawable(MatchPoster.badge(activity, loader, team, 40)); logo.setContentDescription(team.name);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(40), dp(40)); lp.leftMargin = dp(i * 26); logos.addView(logo, lp);
+        }
+        row.addView(logos, new LinearLayout.LayoutParams(dp(66), dp(40)));
+        LinearLayout copy = new LinearLayout(activity); copy.setOrientation(LinearLayout.VERTICAL); copy.setPadding(dp(12), 0, dp(8), 0);
+        TextView title = new TextView(activity); title.setText(activity.getString(R.string.ui_matchup, TeamDirectory.nickname(away.teamId, away.name), TeamDirectory.nickname(home.teamId, home.name))); title.setTextSize(14); title.setTextColor(UiTheme.TEXT); title.setTypeface(null, Typeface.BOLD); copy.addView(title);
+        TextView meta = new TextView(activity); meta.setText(MatchListState.display(game.startsAtMillis, "EEE, M/d, h:mm a", com.example.nbatickethub.data.NbaScheduleRepository.VIETNAM) + " / " + MatchPoster.venue(catalog, game)); meta.setTextSize(12); meta.setTextColor(UiTheme.MUTED); meta.setMaxLines(2); meta.setPadding(0,dp(5),0,0); meta.setLineSpacing(0,1.3f); copy.addView(meta);
+        row.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout priceBlock = new LinearLayout(activity); priceBlock.setOrientation(LinearLayout.VERTICAL); priceBlock.setGravity(Gravity.END);
+        TextView from = new TextView(activity); from.setText(R.string.pdf_from); from.setTextSize(11); from.setTextColor(UiTheme.MUTED); priceBlock.addView(from);
+        TextView price = new TextView(activity); price.setText(MatchPoster.price(activity, loader, game).replace(activity.getString(R.string.pdf_from) + " ", "")); price.setTextSize(16); price.setTypeface(null, Typeface.BOLD); price.setTextColor(UiTheme.EMBER); price.setTag("accent-text"); priceBlock.addView(price); row.addView(priceBlock);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.bottomMargin = dp(10); row.setLayoutParams(lp); row.setTag(game.id); row.setFocusable(true);
+        return row;
+    }
     private View poster(Game game, String action, Runnable open) {
         View card = activity.getLayoutInflater().inflate(R.layout.match_card, null);
         MatchPoster.bind(activity, card, game, catalog, loader, action, open);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12); card.setLayoutParams(params);
         return card;
     }
     private void renderDetail(Game game) {
         if (game == null) return;
-        ArenaTheme home = MatchPoster.team(catalog, game.homeTeamId);
-        activity.findViewById(R.id.browse_detail).setBackgroundColor(ColorUtils.blendARGB(home.primaryColor, 0xff0c111a, .82f));
-        LinearLayout holder = activity.findViewById(R.id.detail_poster); holder.removeAllViews(); holder.addView(poster(game, null, () -> { }));
-        ((TextView) activity.findViewById(R.id.detail_price)).setText(MatchPoster.price(activity, loader, game));
-        activity.findViewById(R.id.detail_choose_seats).setEnabled(game.startsAtMillis > System.currentTimeMillis());
+        GameDetailsCard.bind(activity, catalog, loader, game);
+        ((TextView) activity.findViewById(R.id.detail_price)).setText(MatchPoster.price(activity, loader, game).replace(activity.getString(R.string.pdf_from) + " ", ""));
+        activity.findViewById(R.id.detail_choose_seats).setEnabled(game.seatMapAvailable && game.startsAtMillis > System.currentTimeMillis());
+        ((Button) activity.findViewById(R.id.detail_choose_seats)).setText(game.seatMapAvailable ? R.string.browse_choose_seats : R.string.schedule_no_map);
     }
     private void populateTeams(int id) {
-        LinearLayout holder = activity.findViewById(id);
-        List<ArenaTheme> teams = new ArrayList<>(catalog.themes); teams.sort(Comparator.comparing(t -> t.name));
-        for (int i = 0; i < teams.size(); i += 2) {
-            LinearLayout row = new LinearLayout(activity); row.setOrientation(LinearLayout.HORIZONTAL);
-            for (int j = i; j < Math.min(i + 2, teams.size()); j++) {
-                ArenaTheme team = teams.get(j);
-                TextView tile = new TextView(activity); tile.setText(team.name); tile.setTextSize(14);
-                tile.setTextColor(activity.getColor(R.color.browse_text)); tile.setTypeface(Typeface.DEFAULT_BOLD);
-                tile.setGravity(Gravity.CENTER); tile.setPadding(dp(8), dp(12), dp(8), dp(12));
-                tile.setCompoundDrawablesRelativeWithIntrinsicBounds(null, MatchPoster.badge(activity, loader, team, 56), null, null);
-                tile.setCompoundDrawablePadding(dp(8)); tile.setBackgroundColor(activity.getColor(R.color.browse_surface));
-                tile.setTag(team.teamId); tile.setContentDescription(activity.getString(R.string.browse_team_schedule, team.name));
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1); params.setMargins(dp(4), dp(4), dp(4), dp(4)); row.addView(tile, params);
-                tile.setOnClickListener(v -> { capture(); model.matchList.selectTeam(team.teamId); model.matchListScroll = 0; model.navigation.tab(SCHEDULE); render(); });
+        LinearLayout holder = activity.findViewById(id); holder.removeAllViews();
+        activity.findViewById(R.id.teams_east).setSelected(model.teamsEastern); activity.findViewById(R.id.teams_west).setSelected(!model.teamsEastern);
+        String[][] divisions = model.teamsEastern ? TeamDirectory.EAST : TeamDirectory.WEST;
+        String[] names = model.teamsEastern ? TeamDirectory.EAST_NAMES : TeamDirectory.WEST_NAMES;
+        for (int division = 0; division < divisions.length; division++) {
+            TextView heading = new TextView(activity); heading.setText(names[division].toUpperCase(Locale.ROOT));
+            heading.setTextSize(20); heading.setTypeface(null, Typeface.BOLD); heading.setLetterSpacing(.1f); heading.setTag("accent-text"); heading.setTextColor(UiTheme.EMBER); heading.setPadding(dp(4), dp(16), 0, dp(12)); holder.addView(heading);
+            LinearLayout row = null;
+            for (int i = 0; i < divisions[division].length; i++) {
+                if (i % 3 == 0) { row = new LinearLayout(activity); holder.addView(row); }
+                String teamId = divisions[division][i]; ArenaTheme team = null;
+                for (ArenaTheme candidate : catalog.themes) if (candidate.teamId.equals(teamId)) team = candidate;
+                if (team == null) continue;
+                final ArenaTheme selected = team;
+                LinearLayout tile = new LinearLayout(activity); tile.setOrientation(LinearLayout.VERTICAL); tile.setGravity(Gravity.CENTER);
+                tile.setPadding(dp(5), dp(16), dp(5), dp(14)); tile.setMinimumHeight(dp(122));
+                ImageView logo = new ImageView(activity); logo.setImageDrawable(MatchPoster.badge(activity, loader, team, 42)); logo.setContentDescription(team.name);
+                tile.addView(logo, new LinearLayout.LayoutParams(dp(42), dp(42)));
+                TextView city = new TextView(activity); city.setText(TeamDirectory.city(teamId, team.name)); city.setTextSize(11); city.setTextColor(UiTheme.MUTED); city.setGravity(Gravity.CENTER); city.setPadding(0, dp(8), 0, 0); tile.addView(city);
+                TextView name = new TextView(activity); name.setText(TeamDirectory.nickname(teamId, team.name)); name.setTextSize(14); name.setTextColor(UiTheme.TEXT); name.setTypeface(null, Typeface.BOLD); name.setGravity(Gravity.CENTER); name.setPadding(0,dp(8),0,0); tile.addView(name);
+                tile.setTag(teamId); tile.setFocusable(true); tile.setContentDescription(activity.getString(R.string.browse_team_schedule, team.name));
+                UiShapes.card(tile, UiTheme.SURFACE, 18, UiTheme.DIVIDER);
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1); params.setMargins(dp(i % 3 == 0 ? 0 : 5), 0, dp(i % 3 == 2 ? 0 : 5), dp(10)); row.addView(tile, params);
+                tile.setOnClickListener(v -> { capture(); model.matchList.selectTeam(selected.teamId); model.matchListScroll = 0; model.navigation.tab(SCHEDULE); render(); });
+                tile.setOnLongClickListener(v -> { themeAction.accept(selected.teamId); return true; });
             }
-            holder.addView(row);
+            // Preserve three equal columns for the last two-team row.
+            if (row != null && row.getChildCount() == 2) {
+                LinearLayout.LayoutParams spacer=new LinearLayout.LayoutParams(0,1,1);spacer.leftMargin=dp(5);row.addView(new View(activity),spacer);
+            }
         }
+        uiChanged.run();
     }
     private Game game(String id) { for (Game game : games) if (game.id.equals(id)) return game; return null; }
     private void visible(int id, boolean show) { activity.findViewById(id).setVisibility(show ? View.VISIBLE : View.GONE); }

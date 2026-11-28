@@ -26,6 +26,7 @@ import static org.junit.Assert.*;
 /** Requires a device/emulator. Bitmap checks prove drawing, not visual quality or FPS. */
 @RunWith(AndroidJUnit4.class)
 public class ArenaPreviewInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     @Test public void assetIoRunsOnWorkerAndStaleLoadsCannotPublish() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         AndroidAssetSource androidAssets = new AndroidAssetSource(context.getAssets());
@@ -90,7 +91,7 @@ public class ArenaPreviewInstrumentedTest {
     }
 
     @Test public void launcherSelectsMatchAndRestoresItAfterRecreate() {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             choose(scenario, 0); awaitArena(scenario, "msg");
             scenario.onActivity(a -> a.findViewById(R.id.show_games).performClick());
             choose(scenario, 2); awaitArena(scenario, "chase");
@@ -105,15 +106,31 @@ public class ArenaPreviewInstrumentedTest {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         ArenaCatalog catalog = new ArenaCatalogReader().load(new AndroidAssetSource(context.getAssets()));
         java.util.List<com.example.nbatickethub.model.Game> games = com.example.nbatickethub.data.mock.MockMatchSchedule.games(catalog);
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        java.util.Set<String> verifiedHomeTeams = new java.util.HashSet<>();
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             for (int i = 0; i < games.size(); i++) {
+                // The authored "sample-started" is deliberately excluded by the calendar.
+                // This test covers all thirty home teams through selectable upcoming matches.
+                if (games.get(i).startsAtMillis <= System.currentTimeMillis()) continue;
                 if (i > 0) scenario.onActivity(a -> a.findViewById(R.id.show_games).performClick());
                 choose(scenario, i); awaitArena(scenario, games.get(i).arenaId);
                 final com.example.nbatickethub.model.Game game = games.get(i);
-                scenario.onActivity(a -> assertEquals(com.example.nbatickethub.state.GameThemeResolver.resolve(catalog, game).id,
-                        ((ArenaView)a.findViewById(R.id.arena_view)).displayedThemeId()));
+                scenario.onActivity(a -> {
+                    assertEquals(com.example.nbatickethub.state.GameThemeResolver.resolve(catalog, game).id,
+                            ((ArenaView)a.findViewById(R.id.arena_view)).displayedThemeId());
+                    android.widget.ImageView scene = a.findViewById(R.id.arena_scene);
+                    int resource = a.getResources().getIdentifier("team_scene_" + game.homeTeamId, "drawable", a.getPackageName());
+                    assertNotEquals("Every home team needs an offline scene", 0, resource);
+                    Bitmap expected = android.graphics.BitmapFactory.decodeResource(a.getResources(), resource);
+                    assertTrue("Scene follows home team: " + game.id,
+                            expected.sameAs(((android.graphics.drawable.BitmapDrawable) scene.getDrawable()).getBitmap()));
+                    expected.recycle();
+                    assertFalse(scene.isClickable()); assertFalse(scene.isFocusable());
+                });
+                verifiedHomeTeams.add(game.homeTeamId);
             }
         }
+        assertEquals(30, verifiedHomeTeams.size());
     }
     private void choose(ActivityScenario<MainActivity> scenario, int index) {
         long deadline = SystemClock.uptimeMillis() + 30000;

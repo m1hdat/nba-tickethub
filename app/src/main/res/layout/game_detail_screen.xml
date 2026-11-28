@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/browse_detail" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/pdf_bg" android:visibility="gone">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="72dp" android:gravity="center_vertical" android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/detail_back" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_back" android:background="@drawable/pdf_icon_background" android:contentDescription="@string/browse_back" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/browse_detail_title" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/browse_text" android:fontFamily="@font/archivo_900" android:tag="display-heading" />
+            <TextView android:id="@+id/detail_matchup" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/browse_muted" android:layout_marginTop="3dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <ScrollView android:id="@+id/detail_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:id="@+id/detail_poster" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="24dp" />
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:paddingTop="18dp" android:paddingBottom="20dp" android:background="@color/pdf_surface2">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pdf_from" android:textColor="@color/browse_muted" android:textSize="12sp" />
+            <TextView android:id="@+id/detail_price" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/browse_text" android:textSize="24sp" android:textStyle="bold" />
+        </LinearLayout>
+        <Button android:id="@+id/detail_choose_seats" android:layout_width="148dp" android:layout_height="52dp" android:text="@string/browse_choose_seats" android:textSize="14sp" android:textStyle="bold" android:textAllCaps="false" android:paddingHorizontal="12dp" />
+    </LinearLayout>
+</LinearLayout>

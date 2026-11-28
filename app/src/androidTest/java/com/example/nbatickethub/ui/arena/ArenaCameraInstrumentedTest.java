@@ -18,6 +18,7 @@ import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
 public class ArenaCameraInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     private void send(ArenaView view, int action, int[] ids, float... positions) {
         MotionEvent.PointerProperties[] properties = new MotionEvent.PointerProperties[ids.length];
         MotionEvent.PointerCoords[] coordinates = new MotionEvent.PointerCoords[ids.length];

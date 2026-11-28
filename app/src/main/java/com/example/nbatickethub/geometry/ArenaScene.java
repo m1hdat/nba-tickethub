@@ -19,4 +19,15 @@ public final class ArenaScene {
         this.dataset = dataset;
         this.seats = Collections.unmodifiableList(new ArrayList<>(seats));
     }
+
+    private ArenaScene(ArenaScene venue, ArenaDataset dataset) {
+        if (dataset.geometry != venue.dataset.geometry || dataset.seatOrder != venue.dataset.seatOrder
+                || !dataset.arena.id.equals(venue.dataset.arena.id)) {
+            throw new IllegalArgumentException("Inventory must share the validated venue geometry");
+        }
+        profile = venue.profile; this.dataset = dataset; seats = venue.seats;
+    }
+
+    /** Reuses display coordinates while binding fresh per-match inventory. */
+    public ArenaScene withDataset(ArenaDataset dataset) { return new ArenaScene(this, dataset); }
 }

@@ -107,7 +107,7 @@ public final class ArenaSelection {
         Section section = dataset.sections.get(dataset.rows.get(seat.rowId).sectionId);
         return (levelId == null || levelId.equals(section.levelId))
                 && (sectionId == null || sectionId.equals(section.id))
-                && (category == null || category.equals(ticketCategory(id).name()))
+                && SeatFilters.categoryMatches(dataset, section, ticketCategory(id), category)
                 && offer(id).price.amountMinor <= budget;
     }
 

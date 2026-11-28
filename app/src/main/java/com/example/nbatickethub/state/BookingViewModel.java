@@ -23,36 +23,50 @@ public final class BookingViewModel extends AndroidViewModel {
     private Game game;
     private List<String> ids;
     private String requestId;
-    public BookingViewModel(Application app) { super(app); }
+    private final AccountScope.Lease sessionLease;
+    private volatile boolean closed;
+    public BookingViewModel(Application app) { super(app); sessionLease = AccountScope.capture(app); }
+    private boolean active() { return !closed && sessionLease.isCurrent(getApplication()); }
     private void changed() { changes.setValue(changes.getValue() + 1); }
     public void begin(ArenaDataset data, Game match, Collection<String> seats) {
-        if (busy || seats.isEmpty()) return;
+        if (!active() || busy || seats.isEmpty()) return;
         try {
             dataset = data; game = match; ids = new ArrayList<>(seats); requestId = "SIM-" + UUID.randomUUID();
             draft = BookingStore.snapshot(data, match, ids, requestId); result = null; error = null; showing = true; changed();
         } catch (Exception failure) { error = failure; changed(); }
     }
     public void confirm() {
-        if (busy || result != null || !showing || draft == null || error instanceof BookingStore.Conflict) return;
+        if (!active() || busy || result != null || !showing || draft == null || error instanceof BookingStore.Conflict) return;
         busy = true; error = null; changed();
+        final ArenaDataset requestedDataset = dataset;
+        final Game requestedGame = game;
+        final List<String> requestedIds = new ArrayList<>(ids);
+        final String requestedId = requestId;
         worker.execute(() -> {
             JSONObject saved = null; Exception failure = null;
-            try (BookingStore store = new BookingStore(getApplication())) { saved = store.book(dataset, game, ids, requestId); }
+            if (!active()) return;
+            try (BookingStore store = new BookingStore(getApplication(), sessionLease.owner)) {
+                saved = store.book(requestedDataset, requestedGame, requestedIds, requestedId);
+            }
             catch (Exception e) { failure = e; }
             JSONObject value = saved; Exception problem = failure;
-            main.post(() -> { busy = false; result = value; error = problem; changed(); });
+            main.post(() -> { if (!active()) return; busy = false; result = value; error = problem; changed(); });
         });
     }
     public void loadOrders() {
-        if (loadingOrders) return;
+        if (!active() || loadingOrders) return;
         loadingOrders = true;
         worker.execute(() -> {
             List<JSONObject> values = Collections.emptyList(); Exception failure = null;
-            try (BookingStore store = new BookingStore(getApplication())) { values = store.orders(); }
+            if (!active()) return;
+            try (BookingStore store = new BookingStore(getApplication(), sessionLease.owner)) { values = store.orders(); }
             catch (Exception e) { failure = e; }
             List<JSONObject> loaded = values; Exception problem = failure;
-            main.post(() -> { orders = loaded; loadingOrders = false; error = problem; changed(); });
+            main.post(() -> { if (!active()) return; orders = loaded; loadingOrders = false; error = problem; changed(); });
         });
     }
-    @Override protected void onCleared() { worker.shutdown(); }
+    @Override protected void onCleared() {
+        closed = true; worker.shutdownNow(); main.removeCallbacksAndMessages(null);
+        draft = result = null; orders = Collections.emptyList(); dataset = null; game = null; ids = null;
+    }
 }

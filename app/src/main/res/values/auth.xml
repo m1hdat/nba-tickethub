@@ -1,0 +1,93 @@
+<resources>
+    <color name="auth_background">#0D141A</color>
+    <color name="auth_surface">#19222B</color>
+    <color name="auth_muted">#91A5B4</color>
+    <color name="auth_line">#2B3944</color>
+    <color name="auth_accent">#7FC0CB</color>
+    <color name="auth_panel">#111B23</color>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <style name="AuthLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/auth_muted</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/inter_600</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+    <style name="AuthField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="boxBackgroundColor">@color/auth_surface</item>
+        <item name="boxStrokeColor">@color/auth_field_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="cursorColor">@color/auth_accent</item>
+        <item name="hintEnabled">false</item>
+    </style>
+    <style name="AuthInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textColor">@color/browse_text</item>
+        <item name="android:textColorHint">@color/auth_muted</item>
+        <item name="android:textColorHighlight">#337FC0CB</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/inter_400</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:saveEnabled">false</item>
+    </style>
+    <style name="AuthButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/inter_700</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+</resources>

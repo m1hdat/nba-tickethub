@@ -1,6 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.NbaTicketHub" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.NbaTicketHub" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/pdf_bg</item>
+        <item name="colorPrimary">@color/pdf_accent</item>
+        <item name="colorOnPrimary">@android:color/black</item>
+        <item name="colorSurface">@color/pdf_surface</item>
+        <item name="colorOnSurface">@color/browse_text</item>
+        <item name="materialButtonStyle">@style/Widget.TicketHub.Button</item>
+        <item name="android:windowLightStatusBar">false</item>
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>

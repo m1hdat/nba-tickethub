@@ -22,15 +22,17 @@ import static org.junit.Assert.*;
 /** Production MotionEvent, ListView and CTA paths. Requires an authorized Android device. */
 @RunWith(AndroidJUnit4.class)
 public class PhaseFourInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     private ArenaSelectionViewModel model(MainActivity a) { return new ViewModelProvider(a).get(ArenaSelectionViewModel.class); }
     private void choose(ActivityScenario<MainActivity> scenario, int index, String match) {
         AtomicBoolean ready = new AtomicBoolean(); long deadline = SystemClock.uptimeMillis() + 40000;
         while (!ready.get() && SystemClock.uptimeMillis() < deadline) {
             scenario.onActivity(a -> {
                 if (model(a).sampleGames == null) return;
-                if (model(a).navigation.page == BrowseNavigation.Page.HOME) a.findViewById(R.id.nav_schedule).performClick();
+                if (model(a).navigation.page == BrowseNavigation.Page.HOME
+                        || (model(a).navigation.page == BrowseNavigation.Page.ARENA && !match.equals(model(a).matchId))) a.findViewById(R.id.nav_schedule).performClick();
                 LinearLayout cards = a.findViewById(R.id.game_cards);
-                if (a.findViewById(R.id.game_picker).getVisibility() == android.view.View.VISIBLE) {
+                if (model(a).navigation.page == BrowseNavigation.Page.SCHEDULE) {
                     for (int i=0;i<cards.getChildCount();i++) if (match.equals(cards.getChildAt(i).getTag())) { cards.getChildAt(i).performClick(); a.findViewById(R.id.detail_choose_seats).performClick(); break; }
                 }
                 ready.set(model(a).selection.game() != null && match.equals(model(a).selection.game().id)
@@ -64,7 +66,7 @@ public class PhaseFourInstrumentedTest {
         }
     }
     @Test public void pinnedPerspectiveAndTicketsFitAndChangeFromLowToHigh() throws Exception {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             choose(scenario,0,"sample-nyk-bos"); settle(); capture("overview");
             AtomicReference<float[]> camera = new AtomicReference<>();
             AtomicInteger lowPixels = new AtomicInteger();
@@ -105,6 +107,13 @@ public class PhaseFourInstrumentedTest {
                 assertTrue(visible.height()>=48*a.getResources().getDisplayMetrics().density);
                 assertTrue("CTA must actually be visible",a.findViewById(R.id.toggle_seat).getGlobalVisibleRect(visible));
                 assertTrue("CTA must be fully in the screen",visible.height()>=47*a.getResources().getDisplayMetrics().density);
+                android.view.View map = a.findViewById(R.id.arena_view), panel = a.findViewById(R.id.seat_sheet);
+                int[] mapPosition = new int[2], panelPosition = new int[2];
+                map.getLocationOnScreen(mapPosition); panel.getLocationOnScreen(panelPosition);
+                float minimum = 48 * a.getResources().getDisplayMetrics().density;
+                assertTrue("Expanded regular sheet must leave the Canvas interactive",
+                        (panelPosition[1] - mapPosition[1] >= minimum && map.getWidth() >= minimum)
+                                || (panelPosition[0] - mapPosition[0] >= minimum && map.getHeight() >= minimum));
             });
             capture("ticket-preview");
             scenario.onActivity(a -> a.findViewById(R.id.fullscreen_view).performClick());
@@ -116,7 +125,7 @@ public class PhaseFourInstrumentedTest {
     }
 
     @Test public void rotationKeepsCandidateFilterSelectionAndUsableTicketPanel() throws Exception {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             choose(scenario,0,"sample-nyk-bos");
             AtomicReference<String> id = new AtomicReference<>();
             scenario.onActivity(a -> {
@@ -146,7 +155,7 @@ public class PhaseFourInstrumentedTest {
     }
 
     @Test public void overviewSectionTicketPreviewConfirmationReplacementAndRotation() {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             choose(scenario,0,"sample-nyk-bos");
             AtomicReference<String> selected = new AtomicReference<>();
             AtomicReference<float[]> camera = new AtomicReference<>();

@@ -20,6 +20,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 
 @RunWith(AndroidJUnit4.class)
 public class SeatFinderInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     private ArenaSelectionViewModel model(MainActivity a) { return new ViewModelProvider(a).get(ArenaSelectionViewModel.class); }
     private void waitFor(ActivityScenario<MainActivity> scenario, java.util.function.Predicate<MainActivity> condition) {
         AtomicBoolean ready = new AtomicBoolean(); long end = SystemClock.uptimeMillis() + 45000;
@@ -29,6 +30,8 @@ public class SeatFinderInstrumentedTest {
         assertTrue("UI did not become ready", ready.get());
     }
     private void open(ActivityScenario<MainActivity> scenario) {
+        waitFor(scenario, a -> model(a).sampleGames != null && a.findViewById(R.id.nav_home).hasOnClickListeners());
+        scenario.onActivity(a -> a.findViewById(R.id.nav_home).performClick());
         waitFor(scenario, a -> model(a).sampleGames != null && ((LinearLayout)a.findViewById(R.id.featured_match)).getChildCount() > 0);
         scenario.onActivity(a -> ((LinearLayout)a.findViewById(R.id.featured_match)).getChildAt(0).findViewById(R.id.open_match).performClick());
         waitFor(scenario, a -> model(a).selection.game() != null && ((ArenaView)a.findViewById(R.id.arena_view)).displayedArenaId() != null);
@@ -36,7 +39,7 @@ public class SeatFinderInstrumentedTest {
     }
     private void searchGroup() {
         onView(withId(R.id.finder_people_input)).perform(scrollTo(), replaceText("3")); androidx.test.espresso.Espresso.closeSoftKeyboard();
-        onView(withId(R.id.finder_search_button)).perform(scrollTo(), click());
+        onView(withId(R.id.finder_search_button)).perform(click());
     }
     private void results() {
         long end = SystemClock.uptimeMillis() + 30000; AtomicBoolean ready = new AtomicBoolean();
@@ -58,7 +61,7 @@ public class SeatFinderInstrumentedTest {
         } catch (Exception error) { throw new AssertionError(error); }
     }
     @Test public void sharedPanelRetainsQueryAfterRecreateAndUsesSixACheckout() {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             open(scenario); searchGroup(); results();
             scenario.recreate();
             waitFor(scenario, a -> ((ArenaView)a.findViewById(R.id.arena_view)).displayedArenaId() != null);
@@ -80,7 +83,7 @@ public class SeatFinderInstrumentedTest {
     @Test public void sqliteConflictKeepsOldChoiceAndZeroBudgetKeepsInputs() throws Exception {
         AtomicReference<ArenaDataset> data = new AtomicReference<>(); AtomicReference<Game> game = new AtomicReference<>();
         AtomicReference<SeatFinder.Suggestion> proposal = new AtomicReference<>(); AtomicReference<Set<String>> previous = new AtomicReference<>();
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             open(scenario); searchGroup(); results();
             scenario.onActivity(a -> {
                 ArenaSelection state = model(a).selection; data.set(state.dataset()); game.set(state.game());
@@ -94,16 +97,16 @@ public class SeatFinderInstrumentedTest {
             onView(withId(R.id.finder_select_first)).perform(scrollTo(), click());
             long end = SystemClock.uptimeMillis() + 10000; AtomicBoolean conflict = new AtomicBoolean();
             while (!conflict.get() && SystemClock.uptimeMillis() < end) {
-                onView(withId(R.id.finder_message)).check((v,e) -> conflict.set(((TextView)v).getText().toString().contains("Giữ nguyên")));
+                onView(withId(R.id.finder_message)).check((v,e) -> conflict.set(((TextView)v).getText().toString().equals(v.getContext().getString(R.string.finder_conflict))));
                 if (!conflict.get()) SystemClock.sleep(100);
             }
             assertTrue(conflict.get()); scenario.onActivity(a -> assertEquals(previous.get(), model(a).selection.selectedIds()));
             capture("conflict");
             onView(withId(R.id.finder_budget_input)).perform(scrollTo(), replaceText("0")); androidx.test.espresso.Espresso.closeSoftKeyboard();
-            onView(withId(R.id.finder_search_button)).perform(scrollTo(), click());
+            onView(withId(R.id.finder_search_button)).perform(click());
             AtomicBoolean empty = new AtomicBoolean(); end = SystemClock.uptimeMillis() + 10000;
             while (!empty.get() && SystemClock.uptimeMillis() < end) {
-                onView(withId(R.id.finder_message)).check((v,e) -> empty.set(((TextView)v).getText().toString().contains("Không có dãy")));
+                onView(withId(R.id.finder_message)).check((v,e) -> empty.set(((TextView)v).getText().toString().contains("No available seats match")));
                 if (!empty.get()) SystemClock.sleep(100);
             }
             assertTrue(empty.get()); capture("empty");

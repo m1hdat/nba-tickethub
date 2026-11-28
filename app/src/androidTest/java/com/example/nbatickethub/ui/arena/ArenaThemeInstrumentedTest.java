@@ -22,6 +22,7 @@ import static org.junit.Assert.*;
 /** Device-only proof that appearance switches reuse paths and change rendered court pixels. */
 @RunWith(AndroidJUnit4.class)
 public class ArenaThemeInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     @Test public void switchingThemesKeepsSceneAndCachedPaths() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         AndroidAssetSource assets = new AndroidAssetSource(context.getAssets());

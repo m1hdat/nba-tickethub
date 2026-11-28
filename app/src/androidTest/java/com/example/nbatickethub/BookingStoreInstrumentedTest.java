@@ -15,6 +15,7 @@ import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
 public class BookingStoreInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     private static Context context;
     private static ArenaDataset first, second;
     private static Game a, b;
@@ -38,6 +39,8 @@ public class BookingStoreInstrumentedTest {
     @Test public void savesEntireOrderAndBlocksDuplicateRequestsAndSeatKeys() throws Exception {
         List<String> seats = free.subList(0, 2);
         JSONObject saved = store.book(first, a, seats, "SIM-success");
+        assertEquals(a.awayTeamId, saved.getString("awayTeamId"));
+        assertEquals(a.homeTeamId, saved.getString("homeTeamId"));
         assertEquals(2, saved.getJSONArray("tickets").length());
         long expected = first.inventory.get(a.id).get(seats.get(0)).price.amountMinor + first.inventory.get(a.id).get(seats.get(1)).price.amountMinor;
         assertEquals(expected, saved.getLong("total"));

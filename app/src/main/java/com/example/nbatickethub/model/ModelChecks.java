@@ -1,6 +1,7 @@
 package com.example.nbatickethub.model;
 
 final class ModelChecks {
+    private static final java.util.regex.Pattern ID = java.util.regex.Pattern.compile("[A-Za-z0-9][A-Za-z0-9_.:-]*");
     private ModelChecks() { }
 
     static String text(String value, String field) {
@@ -12,7 +13,7 @@ final class ModelChecks {
 
     static String id(String value) {
         text(value, "id");
-        if (!value.matches("[A-Za-z0-9][A-Za-z0-9_.:-]*")) {
+        if (!ID.matcher(value).matches()) {
             throw new IllegalArgumentException("Invalid ID: " + value);
         }
         return value;

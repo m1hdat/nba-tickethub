@@ -8,7 +8,7 @@ import java.util.TimeZone;
 
 /** Describes origin, not a claim that this application verified an external source. */
 public final class DataProvenance {
-    public enum OriginType { MOCK, REAL_SNAPSHOT, LIVE_VERIFIED }
+    public enum OriginType { MOCK, REAL_SNAPSHOT, LIVE_VERIFIED, DOCUMENT_SNAPSHOT }
 
     public final OriginType originType;
     public final String version;
@@ -29,7 +29,7 @@ public final class DataProvenance {
             }
         } else {
             URI uri = URI.create(ModelChecks.text(sourceUrl, "sourceUrl"));
-            if (!"https".equals(uri.getScheme()) || uri.getHost() == null) {
+            if (originType == OriginType.DOCUMENT_SNAPSHOT ? !"asset".equals(uri.getScheme()) : !"https".equals(uri.getScheme()) || uri.getHost() == null) {
                 throw new IllegalArgumentException("Real data requires an HTTPS source");
             }
             ModelChecks.text(collectedAt, "collectedAt");

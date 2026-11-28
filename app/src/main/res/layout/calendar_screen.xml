@@ -1,9 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/game_picker" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/browse_background" android:saveEnabled="false">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nav_schedule" android:textSize="30sp" android:textStyle="bold" android:fontFamily="sans-serif-condensed" android:textColor="@color/browse_text" android:paddingVertical="20dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sample_notice" android:textColor="@color/browse_muted" android:paddingBottom="20dp" />
-            <include layout="@layout/match_filters" />
-            <LinearLayout android:id="@+id/game_cards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/game_picker" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/pdf_bg" android:saveEnabled="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/games_title" android:layout_marginStart="4dp" android:paddingTop="8dp" android:paddingBottom="20dp" style="@style/PdfPageTitle" android:layout_width="0dp" android:layout_weight="1" android:text="@string/nav_schedule" />
+            <ImageButton android:id="@+id/match_date" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="@string/pick_match_day" android:padding="0dp" android:src="@drawable/ic_calendar" android:background="@drawable/pdf_icon_background" />
         </LinearLayout>
-    </ScrollView>
+        <TextView android:id="@+id/games_hint" android:translationY="-2dp" android:layout_marginStart="4dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_schedule_hint" android:textSize="14sp" android:textColor="@color/browse_muted" android:layout_marginBottom="20dp" />
+        <include layout="@layout/match_filters" />
+        <include layout="@layout/month_calendar" />
+        <LinearLayout android:id="@+id/game_cards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

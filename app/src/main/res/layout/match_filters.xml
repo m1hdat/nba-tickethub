@@ -1,15 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@color/preview_surface" android:padding="8dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp">
-        <Button android:id="@+id/match_seven_days" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/next_seven_days" android:textSize="13sp" />
-        <Button android:id="@+id/match_today" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/match_today" android:textSize="13sp" />
-    </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp">
-        <Button android:id="@+id/match_date" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/pick_match_day" android:textSize="13sp" />
-        <Button android:id="@+id/match_clear" android:layout_width="88dp" android:layout_height="48dp" android:text="@string/clear_filter" android:textSize="13sp" />
-    </LinearLayout>
-    <Button android:id="@+id/match_team" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/all_teams" android:gravity="center_vertical|start" android:drawablePadding="12dp" android:textSize="14sp" />
-    <CheckBox android:id="@+id/match_home_only" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/home_only" android:visibility="gone" android:textColor="@color/preview_text" />
-    <TextView android:id="@+id/match_filter_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="8dp" android:textSize="12sp" android:textColor="@color/preview_muted" android:accessibilityLiveRegion="polite" />
-    <TextView android:id="@+id/match_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="24dp" android:text="@string/no_matching_games" android:textSize="16sp" android:textColor="@color/preview_text" android:visibility="gone" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<HorizontalScrollView android:layout_width="match_parent" android:layout_height="72dp" android:layout_marginBottom="16dp" android:scrollbars="none"><LinearLayout android:id="@+id/match_day_strip" android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="horizontal" /></HorizontalScrollView>
+<LinearLayout android:id="@+id/calendar_filter_panel" android:layout_width="match_parent" android:layout_height="60dp" android:gravity="center_vertical" android:paddingHorizontal="11dp" android:background="@color/pdf_inset">
+<Button android:id="@+id/match_team" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/all_teams" android:gravity="center_vertical|start" android:textSize="13sp" android:paddingHorizontal="8dp" android:maxLines="1" android:ellipsize="end" android:textAllCaps="false" />
+<Button android:id="@+id/remove_team" android:layout_width="32dp" android:layout_height="48dp" android:text="@string/pdf_remove" android:contentDescription="@string/pdf_remove_team" android:padding="0dp" />
+<androidx.appcompat.widget.SwitchCompat xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/match_home_only" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="10dp" android:gravity="center_vertical" android:singleLine="true" app:switchPadding="8dp" app:switchMinWidth="44dp" android:text="@string/pdf_home_only" android:textColor="@color/browse_text" android:textSize="13sp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical"><TextView android:id="@+id/match_filter_summary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/browse_muted" /><Button android:id="@+id/match_clear" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/clear_filter" android:textAllCaps="false" android:textSize="12sp" /></LinearLayout>
+<Button android:id="@+id/match_seven_days" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" /><Button android:id="@+id/match_today" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" /><Button android:id="@+id/calendar_filter_toggle" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
+<TextView android:id="@+id/match_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_matching_games" android:textSize="16sp" android:textColor="@color/browse_text" android:paddingVertical="24dp" android:visibility="gone" />
 </LinearLayout>

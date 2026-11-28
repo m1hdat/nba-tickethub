@@ -35,6 +35,26 @@ public final class ArenaDataset {
         this.seats = index(seats, value -> value.id);
         this.seatOrder = Collections.unmodifiableList(new ArrayList<>(seats));
         this.geometry = Collections.unmodifiableList(new ArrayList<>(geometry));
+        this.inventory = freezeInventory(offers);
+        ArenaDataValidator.validate(this);
+    }
+
+    private ArenaDataset(ArenaDataset venue, List<Team> teams, List<Game> games, List<GameSeat> offers) {
+        arena = venue.arena;
+        this.teams = index(teams, value -> value.id);
+        this.games = index(games, value -> value.id);
+        levels = venue.levels; sections = venue.sections; rows = venue.rows;
+        seats = venue.seats; seatOrder = venue.seatOrder; geometry = venue.geometry;
+        inventory = freezeInventory(offers);
+        ArenaDataValidator.validateInventory(this);
+    }
+
+    /** Only inventory/teams/games can change; geometry remains the validated venue snapshot. */
+    public ArenaDataset withInventory(List<Team> teams, List<Game> games, List<GameSeat> offers) {
+        return new ArenaDataset(this, teams, games, offers);
+    }
+
+    private static Map<String, Map<String, GameSeat>> freezeInventory(List<GameSeat> offers) {
         Map<String, Map<String, GameSeat>> grouped = new LinkedHashMap<>();
         for (GameSeat offer : offers) {
             Objects.requireNonNull(offer, "offer");
@@ -48,8 +68,7 @@ public final class ArenaDataset {
         Map<String, Map<String, GameSeat>> frozen = new LinkedHashMap<>();
         grouped.forEach((game, bySeat) -> frozen.put(game,
                 Collections.unmodifiableMap(bySeat)));
-        this.inventory = Collections.unmodifiableMap(frozen);
-        ArenaDataValidator.validate(this);
+        return Collections.unmodifiableMap(frozen);
     }
 
     public int capacity() { return seats.size(); }

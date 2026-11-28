@@ -1,45 +1,61 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/preview_surface">
-    <include layout="@layout/browse_shell" />
-    <LinearLayout android:id="@+id/arena_screen" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
-        <LinearLayout android:id="@+id/arena_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingHorizontal="12dp">
-            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-                <TextView android:id="@+id/venue_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="22sp" android:textStyle="bold" />
-                <TextView android:id="@+id/venue_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:maxLines="2" />
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/preview_surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <include layout="@layout/browse_shell" />
+        <LinearLayout android:id="@+id/arena_screen" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:id="@+id/arena_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:paddingTop="12dp" android:paddingBottom="10dp">
+                <ImageButton android:id="@+id/pdf_arena_back" android:layout_marginEnd="10dp" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_back" android:contentDescription="@string/browse_back" android:background="@android:color/transparent" />
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/venue_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="22sp" android:textStyle="bold" android:fontFamily="@font/archivo_900" android:maxLines="1" android:ellipsize="end" />
+                    <TextView android:id="@+id/venue_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="4dp" />
+                </LinearLayout>
+                <Button android:layout_marginStart="8dp" android:id="@+id/theme_studio" android:layout_width="48dp" android:layout_height="48dp" android:text="@string/theme_short" android:contentDescription="@string/theme_title" android:padding="0dp" />
+                <Button android:id="@+id/show_games" android:contentDescription="@string/change_match" android:layout_marginStart="8dp" android:padding="0dp" android:layout_width="48dp" android:layout_height="48dp" android:text="@string/change_match" android:textSize="12sp" />
             </LinearLayout>
-            <Button android:id="@+id/show_games" android:layout_width="wrap_content" android:layout_height="56dp" android:text="@string/change_match" android:textSize="12sp" />
+            <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/arena_stage" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="16dp" android:gravity="center_vertical">
+                        <Button android:id="@+id/seat_filters_open" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/seat_filters_title" />
+                        <Button android:id="@+id/suggest_seats" android:layout_width="0dp" android:layout_weight="1.2" android:layout_height="48dp" android:layout_marginStart="8dp" android:text="@string/seat_filters_find" />
+                        <Button android:id="@+id/clear_filter" android:layout_width="56dp" android:layout_height="48dp" android:text="@string/seat_filters_clear" android:visibility="gone" android:padding="0dp" />
+                    </LinearLayout>
+                    <com.google.android.material.chip.ChipGroup android:id="@+id/seat_applied_chips" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:visibility="gone" />
+                    <TextView android:id="@+id/preview_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="20dp" android:textSize="12sp" android:paddingHorizontal="16dp" android:textColor="@color/browse_text" android:accessibilityLiveRegion="polite" />
+                    <TextView android:id="@+id/status_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="20dp" android:textSize="12sp" android:paddingHorizontal="16dp" android:textColor="@color/browse_text" />
+                    <TextView android:id="@+id/tier_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginHorizontal="16dp" android:layout_marginBottom="8dp" android:background="@color/pdf_bg">
+                        <ImageView android:id="@+id/arena_scene" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:clickable="false" android:focusable="false" android:importantForAccessibility="no" />
+                        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/team_scene_shade" android:clickable="false" android:focusable="false" android:importantForAccessibility="no" />
+                        <com.example.nbatickethub.ui.arena.ArenaView android:id="@+id/arena_view" android:paddingBottom="0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" />
+                        <Button android:id="@+id/reset_view" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="top|end" android:layout_margin="8dp" android:text="1×" android:contentDescription="@string/reset_view" android:padding="0dp" />
+                    </FrameLayout>
+                </LinearLayout>
+                <LinearLayout android:foreground="@drawable/seat_sheet_handle" android:id="@+id/seat_sheet" android:layout_width="match_parent" android:layout_height="440dp" android:layout_gravity="top|end" android:orientation="vertical" android:background="@color/pdf_surface" android:elevation="10dp" app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" app:behavior_peekHeight="96dp" app:behavior_fitToContents="true">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="88dp" android:gravity="center_vertical" android:paddingHorizontal="12dp" android:paddingTop="8dp" android:paddingBottom="8dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:id="@+id/selection_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/browse_text" android:maxLines="1" android:ellipsize="end" />
+                            <TextView android:id="@+id/sheet_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/browse_muted" android:textSize="12sp" android:layout_marginTop="5dp" android:maxLines="2" />
+                        </LinearLayout>
+                        <Button android:id="@+id/cancel_change" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/cancel_change" android:visibility="gone" android:textSize="12sp" />
+                        <ImageButton android:id="@+id/sheet_fullscreen" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginHorizontal="4dp" android:src="@drawable/ic_sheet_fullscreen" android:background="@drawable/pdf_icon_background" android:contentDescription="@string/sheet_fullscreen" />
+                        <Button android:id="@+id/toggle_sheet" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/details" android:textSize="12sp" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/ticket_body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+                        <com.example.nbatickethub.ui.arena.SeatListView android:scrollbars="none" android:paddingStart="0dp" android:paddingEnd="10dp" android:id="@+id/selected_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:background="@color/pdf_surface" android:contentDescription="@string/section_tickets" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="8dp" android:gravity="center_vertical">
+                        <Button android:id="@+id/change_seat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/change_seat" />
+                        <Button android:id="@+id/toggle_seat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/confirm_seat" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.coordinatorlayout.widget.CoordinatorLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:gravity="center_vertical" android:background="@color/pdf_nav">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/dock_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pdf_zero_seats" android:textSize="14sp" android:textColor="@color/browse_muted" />
+                    <TextView android:id="@+id/dock_total" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="$0.00" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/browse_text" />
+                </LinearLayout>
+                <Button android:id="@+id/booking_continue" android:layout_width="144dp" android:layout_height="52dp" android:text="@string/booking_continue" android:textSize="16sp" android:visibility="visible" android:enabled="false" android:textAllCaps="false" />
+            </LinearLayout>
         </LinearLayout>
-        <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/arena_stage" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
-            <Spinner android:visibility="gone" android:id="@+id/level_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:contentDescription="@string/filter_level" />
-            <Spinner android:visibility="gone" android:id="@+id/section_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:contentDescription="@string/filter_section" />
-            <Spinner android:id="@+id/type_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:contentDescription="@string/ticket_type" />
-            <Spinner android:id="@+id/budget_filter" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:contentDescription="@string/ticket_budget" />
-            <Button android:id="@+id/clear_filter" android:layout_width="48dp" android:layout_height="48dp" android:text="@string/clear_filter_short" android:contentDescription="@string/clear_filter" android:padding="0dp" />
-            <Button android:id="@+id/reset_view" android:layout_width="80dp" android:layout_height="48dp" android:text="@string/reset_view" android:padding="0dp" android:textSize="12sp" />
-        </LinearLayout>
-        <Button android:id="@+id/suggest_seats" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/finder_title" />
-        <TextView android:id="@+id/preview_status" android:layout_width="match_parent" android:layout_height="28dp" android:textSize="11sp" android:paddingHorizontal="12dp" android:textColor="@color/preview_text" android:accessibilityLiveRegion="polite" />
-        <TextView android:id="@+id/status_legend" android:layout_width="match_parent" android:layout_height="28dp" android:textSize="11sp" android:paddingHorizontal="12dp" android:textColor="@color/preview_text" />
-        <TextView android:id="@+id/tier_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
-            <com.example.nbatickethub.ui.arena.ArenaView android:id="@+id/arena_view" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingBottom="64dp" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/seat_sheet" android:layout_width="match_parent" android:layout_height="440dp" android:layout_gravity="top|end" android:orientation="vertical" android:background="#FFFFFF" android:elevation="10dp" app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" app:behavior_peekHeight="64dp" app:behavior_fitToContents="true">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical" android:paddingHorizontal="12dp">
-                    <TextView android:id="@+id/selection_summary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#10283F" />
-                    <Button android:id="@+id/cancel_change" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/cancel_change" android:visibility="gone" android:textSize="12sp" />
-                    <Button android:id="@+id/toggle_sheet" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/details" android:textSize="12sp" />
-                    <Button android:id="@+id/booking_continue" android:layout_width="96dp" android:layout_height="48dp" android:text="@string/booking_continue" android:textSize="12sp" android:visibility="gone" android:enabled="false" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/ticket_body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
-                <ListView android:id="@+id/selected_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="1dp" android:background="#FFFFFF" android:contentDescription="@string/section_tickets" />
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="8dp" android:gravity="center_vertical">
-                    <Button android:id="@+id/change_seat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/change_seat" />
-                    <Button android:id="@+id/toggle_seat" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/confirm_seat" />
-                </LinearLayout>
-            </LinearLayout>
-        </androidx.coordinatorlayout.widget.CoordinatorLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

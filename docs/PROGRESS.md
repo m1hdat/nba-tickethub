@@ -1,5 +1,287 @@
 # Tiến độ thực tế
 
+## User-authorized commit and push — 2026-11-28
+
+- User explicitly requested committing and pushing the finished local work: `xong het t dung ko push len va commit chuan vao`. This supersedes the earlier user-owned Git stop for this publication task only.
+- Publication scope: current native Android features/UI, schedule snapshot, Firebase/Google account integration and UID isolation, assessment demo/regression tests, retained asset authoring sources, and the completed HTML/submission cleanup. Target: existing origin/main; no branch or history rewrite.
+- Pre-publication validation is the unchanged cleanup revision: Wrapper build + 108 JVM passes, lint 0 errors/200 warnings. No new device or Google sign-in success inferred. Firebase configuration, local.properties, build/cache/APK/log output remain excluded. Video link is still pending student upload.
+- Staged review: 246 added/modified paths plus 19 removals, about 5.9 MB of changed/new content; 206 text files scanned with no secret-pattern matches and no forbidden generated/local-config paths. Removed trailing whitespace from four resource XML files and the supplied font-license text after staged diff-check exposed it; parsed XML content and license wording were verified unchanged. No new behavioral changes or test assertions added for formatting. Git index writes required approved escalation because .git is read-only in the sandbox.
+- Audit/staging/commit and a normal push are authorized by the user. Actual resulting commit and remote-ref equality are reported in the delivery response; this entry does not pre-claim network success. Prior task entries describe their own historical no-commit state.
+
+## Repository submission cleanup — 2026-11-28
+
+- User said the app looked fine and asked to clean the repo, explicitly allowing removal of the HTML preview, then clarified that Firebase must remain. This confirms that expressed impression only; no new per-case device acceptance is inferred. No Firebase/build dependency/authentication changes were made.
+- Removed preview/, tools/arena-preview/, the Java/PowerShell HTML exporter, Node preview checks, preview-only Pillow review scripts, Python cache under tools/, and the old standalone foundation-check fallback (Gradle Wrapper remains the supported test path).
+- Before verification, all 329 app/src files matched their pre-cleanup hashes. The first lint run then exposed 3 existing UseAppTint errors from the recent Account/empty-tickets UI. Fixed only android:tint → app:tint with the app namespace in account_screen.xml and tickets_empty.xml; color values/layouts unchanged. Final hash comparison confirms the other 327 app/src files, including Java, tests, Firebase-related resources and assets, are byte-identical. Moved the 30 original team-scene SVGs plus provenance/README to tools/assets/team-scenes/ before removing the preview. Renamed Android JSON authoring tool generate-preview-assets.py to generate-arena-assets.py. Kept its geometry/court helpers, schedule importer, logo downloader and scene preparer; importer now writes Android JSON only and scene preparer uses the preserved SVG path.
+- Added ignore rules for output/, captures/ and Python cache. Existing local QA logs, screenshots, APKs and build caches remain available locally but are excluded from source submission. Existing Firebase config and local.properties stay on disk and ignored; Firebase/Google Sign-In and their current required local setup are retained.
+- Replaced the accumulated root README with current Android setup, Account > 200-seat map route, architecture/coordinate/state/optimization notes, truthful AI disclosure and pending real video link. Added tools/README, updated NBA_SCHEDULE and current DESIGN/ROADMAP notes, and marked UI_PARITY as historical. Earlier AI_LOG and PROGRESS entries remain intact; historical preview paths below refer to deliberately removed artifacts.
+- Verification: Wrapper `assembleDebug testDebugUnitTest lintDebug --no-configuration-cache` passed after the tint fix: BUILD SUCCESSFUL in 9s, exit 0, 108 JVM tests with 0 failures/errors/skips, lint 0 errors/200 warnings. First sandbox attempt could not access the Gradle cache lock; the approved rerun used Android Studio JBR. Initial rerun built the APK and passed JVM but failed the 3 tint checks; no suppression/baseline was added. Final log: .gradle/repo-cleanup-final.log. No Android instrumentation, device interaction or new UI acceptance claimed.
+- Additional checks: six retained Python files parse, all 30 relocated SVG hashes match provenance, current README/tool/schedule document links resolve, scoped diff whitespace passes, and all 397 existing source candidates from Git tracked+untracked enumeration exclude output/cache/APK/local Firebase configuration. Existing deleted paths are intentionally absent; final list still requires user review/staging. Source/validation records remain local under tmp/repo-cleanup/. No source authoring tool was executed against shipped data.
+- No stage/commit/push or feature phase transition. Suggested commit: `chore: remove HTML preview and clean submission files`.
+
+## Official exam sections 2–4 audit — 2026-11-28
+
+- Assessment only, against the supplied Downloads PDF, extracted directly using existing local pypdf. SHA-256 matches the source PDF in docs/sources.
+- Section 2: implemented dedicated demo with 200 positions (20 sections x 2 rows x 5), VIP/Standard/Standing, visual statuses/legend, bounded pan, focal pinch, inverse hit-test, selection, filters/clear/empty state, animated camera-only reset and synchronized collapsible/scrollable selection sheet with highlight/remove. This demo satisfies both the 50–250 functional range and 150–250 rubric range; larger venue maps are extensions. Current demo entry is Account, after offline/auth navigation; older README demo-first launcher instructions need reconciliation before submission.
+- Sections 3.1–3.3: Canvas drawing, separate model/geometry/state, Matrix/inverse, shared ArenaSelection/ViewModel and rotation restoration are implemented. Inspected RubricDemo, ViewportTransform and ArenaCamera instrumented sources and prior Android logs. No tests rerun on this revision.
+- Section 3.4: cached graphics/geometry, culling/LOD and event/animation redraw are present. PERFORMANCE.md measures older arena-open/first-draw CPU, not current gesture FPS. Smooth pan/pinch/select and final-device portrait/landscape usability remain unverified here.
+- Section 4: README discloses AI and links detailed AI_LOG. Student understanding, personal checking/adjustment and academic compliance cannot be certified by this audit; no new user confirmation was supplied.
+- Reviewed existing evidence: account-isolation record has 108 JVM passes, lint 0 errors/191 warnings and 23 selected Android passes across run/retry; earlier English-UI record has 54 unique Android passes across runs. Neither proves a clean full-suite run on the latest UI revision. No unconditional all-requirements pass claimed.
+- Files changed: PROGRESS.md and AI_LOG.md only. No production/test edit, new build/device action, roadmap change, stage/commit/push or next phase. Suggested commit: `docs: audit official exam sections 2 through 4`. User review pending.
+
+## Firebase UID account isolation and Google follow-up — 2026-11-28
+
+User explicitly assigned both Google credential → Firebase → Home diagnosis and local
+account isolation, then said “tiep tuc di”. This extension preserves native Java/Views,
+all layouts/Canvas/logo/court/seat-view and offline 200-position access; HTML is untouched.
+
+Verified data-sharing cause: ThemePreferences previously always opened `ui-theme`, while
+BookingStore always opened `simulated-bookings.db`. Both were shared between every login.
+AccountScope now derives immutable local namespaces from Firebase UID; new UIDs start with
+default theme/follow-home and empty tickets. Legacy unowned files remain offline-only.
+No data was reassigned to the first Google account. Profiles/favorite/theme/follow-home and
+tickets are isolated. Existing Theme Studio team selection also sets favorite-team priority
+on Home; favorite home/away games lead, maintaining chronology. Renderer home-team rules remain.
+
+Session leases pin both owner and revision. Auth, booking, arena and finder callbacks reject
+stale results; SQLite work is bound to the original owner. Main hides/closes old UI and clears
+ViewModels on identity mismatch. Logout disposes the old state while retaining a hidden
+foreground Activity until Credential Manager clear-state finishes, then clears the task to
+Auth. New and returning Firebase Google users reuse guarded openHome() without an extra
+Create account tap. Google cancellation remains a provider failure report, not an assumption
+of deliberate user cancellation. Stage-only logging retains no email/password/token.
+
+Google configuration checked again: local JSON has one matching package block, one type-3 Web
+OAuth client and zero type-1 Android OAuth entries. Generated Web client/project values match
+the same JSON. Current debug signingReport retains SHA-1
+F7:46:53:A4:FD:5F:B2:9B:CA:94:D8:F8:22:10:D1:9C:4C:F1:7D:6D. Remote Console configuration is
+not verified. See ACCOUNT_DATA.md for exact Firebase package/SHA-1/provider and Cloud OAuth
+checks. Do not fabricate JSON OAuth entries. Earlier Samsung traces stopped at credential
+cancellation before Firebase; no new live Google-success evidence has been obtained.
+
+First build: Wrapper assembleDebug/assembleDebugAndroidTest/testDebugUnitTest/lintDebug/
+signingReport succeeded, 108 JVM pass, lint 0 errors/191 warnings. Emulator API37: 11/11 pass
+(3 new storage/lease, 2 callback-state, 6 existing booking transaction tests). These storage
+tests use synthetic UIDs and real SQLite/preferences; they do not impersonate successful
+Google login. A/B/A theme/name/tickets, empty new UID, independent seat inventory, legacy
+offline preservation and stale lease rejection passed.
+
+Initial UI regression: 9/10 pass; the old Home test expected nearest NYK/BOS regardless of a
+persisted Warriors theme, which now correctly creates favorite priority. Added an explicit
+no-favorite test fixture and restoration, retained all original assertions, and added a new
+favorite-priority/recreation test. Also added offline Home → logout → clean auth-task coverage.
+Final production build passed (1m06s). Selected emulator run: 22/23 pass; the new favorite
+recreation test used retained sampleGames as readiness, before recreated Home Views loaded.
+Changed only that test's wait to require the visible Home/card, preserving all assertions.
+Recompiled test APK/lint (11s), reran the three Home tests: 3/3 pass. Thus 23 unique selected
+Android cases passed across the run and retry, not one uninterrupted 23/23 final run.
+Final production JVM remains 108/108; lint 0 errors/191 warnings. No production changes
+after this final build. Force-stopped/reopened the app on emulator: launcher reached Home,
+then hierarchy showed `Welcome, Courtside Fan` and visible Home; this is offline-only
+process-reopen evidence, not a signed-in UID/Gmail process-reopen acceptance claim.
+
+Final APK: output/apk/NBA-TicketHub-account-isolation-debug.apk (latest alias
+NBA-TicketHub-2026-27-debug.apk), SHA-256
+3075c7bf60319536ac7fa431114eaf4eeee359636b7ce0fc76306517a118386f, byte-identical to the build.
+Evidence: output/account-isolation-2026-11-28/validation.json, config-and-apk-checks.json
+and logs/. Source/doc whitespace and scoped local document links checked. JSON stays ignored;
+no secrets/configuration values were printed. APK package/certificate and compiled/generated
+Web client comparisons passed. Final emulator installation succeeded; Samsung remains absent.
+
+Files: AccountScope/ThemePreferences/AuthSession/BookingStore; AuthViewModel/BookingViewModel/
+FavoriteGames; MainActivity; ArenaPreviewLoader/BrowseController/ThemeStudioController/
+SeatFinderController/DemoAccountController; FavoriteGamesTest/AccountIsolationInstrumentedTest/
+AuthCallbackStateInstrumentedTest/PhaseFiveInstrumentedTest; ACCOUNT_DATA/AUTH/DESIGN/ROADMAP/
+PROGRESS/AI_LOG. No dependency/toolchain/schema changes, branch/stage/commit/push.
+
+Samsung was connected at initial inspection, then disappeared from adb while implementation
+continued. Only emulator-5554 is currently available. Therefore this final account-isolation
+revision has not yet been installed or tested with new/returning Gmail on Samsung. Two-Gmail
+A/Lakers/book → B/Celtics/no A tickets → A/old tickets → process reopen remains manual
+acceptance; do not substitute the synthetic-UID storage tests for that end-to-end result.
+Suggested commit: `fix: isolate account data by Firebase UID and guard auth session callbacks`.
+
+## Google credential callback fix — 2026-11-28
+
+Scope: user-assigned Android authentication correction only; existing dirty work, UI,
+offline demo, booking and Canvas preserved. Changed AuthActivity.java, AuthViewModel.java,
+values/strings.xml and docs/AUTH.md/PROGRESS.md/AI_LOG.md. No commit/push.
+
+Credential Manager request now belongs to AuthViewModel, uses the current Activity context,
+blocks duplicates, survives Activity recreation and cancels only when the ViewModel clears.
+Google failures no longer become password-field errors on Signup; general errors show
+stage/code. Safe TicketHubAuth stage logs distinguish credential, Firebase exchange and Home.
+Successful Firebase exchange requires a current user and uses the common guarded openHome();
+it clears only the offline flag and retains Firebase's profile/session.
+
+Verified installed Samsung SM-A556E public APK package com.example.nbatickethub and SHA-1
+F7:46:53:A4:FD:5F:B2:9B:CA:94:D8:F8:22:10:D1:9C:4C:F1:7D:6D, matching debug signingReport.
+Generated AND installed APK default_web_client_id match the JSON type-3 Web OAuth client;
+its project-number prefix and generated Firebase app/project IDs agree with the local JSON.
+JSON contains zero type-1 Android OAuth entries. Firebase Console package/SHA registration
+could not be inspected: browser access host unavailable and Edge window minimized/unreadable.
+Therefore remote configuration is unverified; missing Android OAuth in JSON is not a proven
+root cause. See AUTH.md for the exact Console comparison still needed.
+
+Samsung: install-r succeeded, launcher opened; safe logs show offline Home navigation and
+two credential requests ending in TYPE_USER_CANCELED, with no Firebase exchange for those
+attempts. User separately confirmed this visible code. No successful live Google login,
+Google profile persistence or authenticated Home result has been verified. A further device
+interaction encountered another foreground app; stopped input and requested a manual retry.
+No uninstall/data clear or connected instrumentation was run on the physical phone.
+
+Wrapper assembleDebug/testDebugUnitTest/lintDebug/signingReport passed on the first corrected
+revision: 106 JVM tests, 0 failures/errors/skips; lint 0 errors/191 warnings. Initial lint
+detected RestrictedApi on AndroidX GetCredentialException.getType(); replaced it with public
+concrete exception classification and reran, without suppressing lint. A final wording/log
+refinement is being checked in .gradle/google-callback-delivery.log; final artifact/check
+status will be appended after completion. Prior pass is not evidence of live provider success.
+
+Evidence: output/google-auth-fix-2026-11-28/config-checks.json; local public installed APK
+inspection copy; .gradle/google-callback-fix-final.log. AuthUi offline fixtures skip configured
+Firebase builds and were not counted as Google coverage. Acceptance remains pending for
+real Google credential → Firebase → Home on Samsung. Suggested commit:
+`fix: trace Google credential callbacks and preserve Firebase Home navigation`.
+
+## Patch ticket — 2026-11-27
+
+Ảnh người dùng có Android launcher placeholder giữa vé và một vé Warriors thiếu logo đội khách. Code xác nhận dùng ic_launcher làm logo giữa; order cũ chỉ lưu homeTeamId và lấy away từ lịch hiện tại, nên game sample không còn sẽ mất logo. Đã thay center bằng VS; TicketTeams resolver ưu tiên ID snapshot rồi fullname/mã/nickname chính xác từ matchup đã lưu, cuối cùng mới fallback game hiện tại. Không đoán đội mơ hồ. Order mới thêm awayTeamId, không đổi schema/database/storage key hoặc ghi lại order cũ. Giữ price/seatId/orderId/inventory; giờ có timestamp hiển thị VN, thiếu timestamp giữ chuỗi cũ.
+
+File: TicketTeams.java/ticket-teams.js, BookingController.java, BookingStore.java (JSON snapshot), strings.xml, HTML index/mobile/test-preview, TicketTeamsTest.java, BookingStoreInstrumentedTest (thêm assert), README/PROGRESS/AI_LOG. Host hồi quy xác nhận removed-legacy-game vẫn hiện Lakers/Warriors/VS và raw order không đổi. Build success, JVM **99/99**, lint **0 lỗi/118 cảnh báo**, Android booking **6/6**, 0 fail/error/skipped. Log `.gradle/ticket-identity-fix.log`, record `tmp/ticket-fix/final-artifact.json`. Mốc toàn 39 tests bên dưới là trước patch, không nhận là suite đã chạy lại sau patch này.
+
+APK cùng đường dẫn bàn giao đã cập nhật: **13,677,370 bytes**, SHA-256 `b241f00f73d278d0fc43fd9ffd3b4ee05c8febb5ec597fa96b134e7c3c1da982`. Browser pipe chưa kết nối, kiểm tra HTML là host DOM. Chưa người dùng review/commit/push. Đề xuất `fix: restore saved ticket team logos and replace launcher placeholder`.
+
+## Tích hợp lịch NBA thật và lịch tháng — 2026-11-27
+
+### Kết quả bàn giao cuối (thay cho trạng thái “đang chốt” bên dưới)
+
+**Build/JVM/lint:** Wrapper `assembleDebug testDebugUnitTest lintDebug connectedDebugAndroidTest --no-configuration-cache` sau sửa filter/TBD/resource trả BUILD SUCCESSFUL, 13m15s, 77 tasks. JVM **97/97**, lint **0 error/118 warnings**. Không suppress cảnh báo. Log `.gradle/nba-schedule-release-final.log`.
+
+**Android:** toàn suite không lọc **39/39 pass**, 0 fail/error/skipped, AVD API 37 ở kích thước gốc 1080×2400/420dpi (~411×914dp), gồm dọc/ngang. 37 regression giữ fixture cũ + 2 ca lịch thật; không gọi cả 39 là ca dữ liệu NBA thật. Báo cáo XML đầy đủ lưu `tmp/schedule-import/final-all/`. Lượt 33/39 trước đã được sửa đúng nguyên nhân: filter sample-started và các hộp thoại hệ thống ANR làm mất focus, không bỏ assertion.
+
+**Sau toàn suite:** rà nhãn còn gọi lịch là mô phỏng và ảnh Android thấy ký tự mũi tên tháng không hiện. Đã sửa nhãn phân biệt lịch thật/vé mô phỏng, dùng ImageButton vector và không để UiSurfaces xóa màu selected/empty của ô tháng. Rebuild/JVM/lint đạt và chạy lại nhóm liên quan: real schedule 2/2, Home/detail 2/2, real schedule sau sửa icon 2/2, tất cả 0 fail. Đây là 6 lượt ca lặp, không cộng thành 45 test khác nhau. Log `nba-schedule-wording-real.log`, `nba-schedule-wording-home.log`, `nba-schedule-calendar-icons.log`; XML ở `final-real/`, `final-wording-home/`, `final-icons/`. Không thay logic Canvas/geometry ở bước này.
+
+**Host/data:** `test-real-schedule.cjs`, `test-preview.cjs`, `test-theme-studio.cjs`, `test-team-scenes.cjs` PASS. Thêm kiểm tra real-schedule dưới TZ UTC và America/Los_Angeles vẫn ra ngày VN đúng; day strip lấy số ngày từ key VN, không từ browser-local getDate(). Importer `--check` đối chiếu cùng ba PDF trả deterministic snapshot/1.200 IDs không đổi. HTML có 167 IDs không trùng, 20 companion JS/CSS đích tồn tại.
+
+**APK bàn giao:** `output/apk/NBA-TicketHub-2026-27-debug.apk`, bản sao byte-identical từ `app/build/outputs/apk/debug/app-debug.apk`, **13,676,974 bytes**, SHA-256 `a50b5860c37811ab5221d14703b2a4348cdd12e82a45020f1d28fe2f4c157dcd`. 66 assets khớp source/APK, 0 mismatch; 65 assets cũ khớp hash bảo vệ. Record `tmp/schedule-import/final-artifact.json`. Không commit APK/build/cache.
+
+**Mở app/QA thực tế:** AGP cleanup gỡ package sau các lượt test; đã cài lại APK cuối bằng install -r và phục hồi archive database emulator trước suite (0 order tại thời điểm backup). `am start -W` Status ok, COLD, TotalTime 2908ms trong lần đó, không coi là benchmark Samsung. Hierarchy/ảnh xác nhận launcher 200/200, 20 section/200 ghế; ảnh `default-final.png`, `calendar-final.png`, `calendar-atl-day-final.png` đã xem. Calendar có mũi tên vector, ngày 28 @BOS 08:00, card ATL @ BOS/TD Garden; Home → Games giữ ngày/scroll và màu ngày chọn.
+
+**Còn cần người dùng:** Samsung chưa có trong adb; thử pinch/tap mép thật, dọc/ngang, sheet thường chừa map, font scale và độ mượt. Native QA hiện ở ~411dp; browser native pipe vẫn unavailable, chưa có pixel QA Chrome/Edge tại 360/390/430. Lịch là snapshot 13/08/2026 có thể thay đổi; Cup/TBD và sáu sân không có map đã thông báo. Người dùng tự video/link thật/review/báo cáo/commit/push. README/ROADMAP/NBA_SCHEDULE/AI_LOG cập nhật; không đổi branch/history/stage. Git local 8 commit ngày 24–26/11; source hiện tại vẫn local/untracked nhiều file, không tự nhận đã publish.
+
+Commit đề xuất theo thay đổi thật sau review: `feat: import offline NBA season schedule`, `feat: add Vietnam monthly game calendar`, `test: validate schedule and map regressions`, `docs: record final APK and submission checks`. Các thay đổi UI local có trước cần review riêng, không stage toàn bộ mù quáng.
+
+Người dùng xác nhận chốt UI và cho phép Gradle/emulator/Android tests. Đã đọc đề gốc 5 trang ở lượt rà gần nhất, đọc lại AGENTS/README/PROGRESS/AI_LOG/DESIGN/ROADMAP, status và giữ thay đổi local. Lịch thật là mở rộng được người dùng yêu cầu, không thay checklist Canvas demo 200.
+
+### Dữ liệu và chức năng đã triển khai
+
+- `tools/import-nba-schedule.py`: nhập 1.200 trận từ `nba-schedule.pdf` 23 trang, phát hành 13/08/2026, subject to change; đối chiếu 2.400 dòng (80/đội) với `team-schedule.pdf`, gồm ATL/BOS/LAL; xem trang mẫu calendar PDF 30 trang để bố trí lưới 7 cột. Không dùng giờ local của từng sân làm ET. Mã 30 đội khớp catalog, không trùng ID/matchup. ID theo mùa + số GAME nguồn, không theo giờ hay vị trí mảng.
+- JSON offline `assets/schedules/nba-2026-27.json` và script-envelope HTML từ cùng JSON; mapping/hash/nguồn/ngày phát hành/import timestamp/crosscheck đính kèm metadata. Re-import bằng `python tools/import-nba-schedule.py --source-dir "$env:USERPROFILE/Downloads"`; thêm `--check` kiểm deterministic không sửa output. Chi tiết [NBA_SCHEDULE](NBA_SCHEDULE.md).
+- America/New_York (có DST) → UTC → Asia/Ho_Chi_Minh cho hiển thị/lọc. PHI @ NYK 20/10/2026 19:00 ET là 21/10 06:00 VN; ATL @ BOS 27/11 20:00 ET là 28/11 08:00 VN. Nguồn có 1.200 giờ đã biết; hỗ trợ null/TBD mà không giả timestamp. 60 slot đội chưa xếp (2/đội) lưu metadata riêng, không bịa 60 trận hay cặp đấu. NBA Cup chưa có giờ không thể gán ngày VN chính xác; thông báo giữ ngày ET theo nguồn.
+- Sáu trận Austin/Mexico City/Paris/Manchester vẫn hiện với venue thật, **Chưa có sơ đồ ghế**, không mở map sân thường thay thế. Giá/tình trạng/vé là mô phỏng; nhãn **Lịch NBA · Vé mô phỏng**. Source provenance mới DOCUMENT_SNAPSHOT chỉ tham chiếu asset snapshot; không bịa URL nguồn hoặc tuyên bố live verified.
+- Home/Games/Teams/HTML dùng cùng lịch. Month grid Sunday-first, chuyển tháng, chọn ngày xem card, team/@away/giờ VN hoặc số trận; All 7d và Home only còn nguyên. Xem được trận quá khứ từ ngày lịch thật, không cho đặt trận đã bắt đầu. Nhóm sample fixtures vẫn giữ quy tắc upcoming. Gom nhóm ngày một lần mỗi render để tránh quét cả mùa cho từng ô.
+- Geometry/Canvas/decor/logo/seat palettes/Your View/30 scenes giữ nguyên. Demo `rubric-demo-200` vẫn mở mặc định, hoạt động không phụ thuộc ngày. BookingStore/schema/storage key không đổi; namespace lịch mới tách sample/demo; không xóa hoặc viết lại order snapshot cũ.
+
+### Kiểm chứng đang được chốt
+
+Host schedule/preview/theme/scene tests đã đạt trong lượt tích hợp. Wrapper build/JVM/lint đã chạy đạt trước lượt sửa cuối (96 JVM, 0 lỗi lint/121 warning). Đã sửa wording TBD, resource UI và bộ lọc ngày theo lỗi thực tế; kết quả bản cuối sẽ được ghi riêng bên dưới khi các lệnh cuối hoàn tất.
+
+Android: lượt đầu Gradle báo SUCCESSFUL nhưng 0 test vì chữ ký debug không khớp do ANDROID_USER_HOME tạm; không tính đạt. Chuyển về Android user home/khóa debug sẵn có, không uninstall app. Lượt đủ 39 ca phát hiện một khác biệt logic (sample đã bắt đầu lọt ngày chọn) và các RootViewWithoutFocus từ hộp thoại System UI/Pixel Launcher ANR, không nhầm với crash app. Đã sửa ngày quá khứ chỉ cho DOCUMENT_SNAPSHOT, giữ assertion fixture cũ. Đã chụp/nhận diện dialog, thử Wait; Pixel Launcher lặp ANR được Close riêng launcher, System UI chọn Wait và focus về app. Không sửa cấu hình máy/AVD hoặc wipe. Sau sửa phải chạy lại suite và báo số cuối thực tế; log trung gian được giữ.
+
+Instrumentation cũ dùng `LegacyScheduleRule` tiêm schedule mẫu cố định để giữ tình huống/assertion interaction/booking; `RealScheduleInstrumentedTest` không dùng rule, đọc lịch thật để kiểm tra month/filter/no-map/home-arena. Không đồng nhất 37 regression fixture với 37 ca lịch thật. Database emulator có bản sao lưu trước nhóm booking; không có order cũ tại thời điểm sao lưu. Samsung chưa kết nối. Browser native pipe vẫn unavailable, không có ảnh Chrome/Edge bản mới; host DOM checks không chứng minh pixel.
+
+> Mới nhất 27/11/2026: UI đã chốt; bản kỹ thuật cuối build đạt, JVM 91/91, lint 0 lỗi/116 cảnh báo, toàn Android suite 37/37 tại 360×640dp. Xem mục Kiểm chứng cuối ở cuối file. Samsung, video/link và tự review/commit/push còn do người dùng thực hiện.
+
+### Đối chiếu đề thi hiện tại — 2026-11-27 (rà soát, không chạy Android)
+
+Đã trích/đọc đủ 5 trang `De_thi_giua_ky_CNTN2024.pdf` do người dùng chỉ định. Hash bản Downloads khớp bản docs/sources. Các nhóm yêu cầu đã có code: Canvas demo 200 vị trí; phân khu/trạng thái; bounded pan/pinch và inverse Matrix hit-test; legend/filter/empty/clear; Reset animate chỉ camera; sheet thường thu/mở/cuộn/highlight/remove/đồng bộ; ViewModel giữ selection/camera khi configuration change, layout dọc/ngang và tái sử dụng đồ họa. Đây là đối chiếu triển khai, không kết luận đã nghiệm thu trên bản cuối.
+
+Chưa đủ cơ sở xác nhận hoàn thành bài nộp: chưa chạy Wrapper build/unit/lint hoặc Android suite trên bản UI mới theo yêu cầu đang hoãn. Báo cáo Android lưu `tmp/final-validation/android-before.xml` là bản cũ 35 ca/11 failures; rerun bị môi trường gián đoạn, không chứng minh bản hiện tại còn 11 lỗi app hoặc đã sửa hết. Pan/pinch/tap mép sau zoom, sheet/reset/filter/rotation và độ mượt cần xác minh runtime/Samsung. Video README vẫn chưa có link. Git local có 8 commit có mục đích, đủ số lượng tối thiểu, nhưng quyền truy cập/link và bản cuối trên remote chưa xác minh. README/AI_LOG có nội dung nền, cần bổ sung kết quả chạy bản cuối, link video và review/điều chỉnh thực tế của sinh viên.
+
+Sheet toàn màn hình mới là chế độ mở thêm, không thay sheet thường; khi kiểm tra mục 2.3 phải chứng minh sheet thường mở vẫn chừa vùng bản đồ. Login/theme/30 sân/QR/thanh toán thật không phải yêu cầu bắt buộc của đề này. Không tự sửa app hoặc chạy Gradle/emulator trong lượt rà soát. Đề xuất commit tài liệu sau review: `docs: record final exam requirement audit`.
+
+### Trang trí sheet thu gọn và thêm toàn màn hình — 2026-11-27
+
+Theo hai ảnh người dùng: bỏ giá khỏi dòng tiêu đề đang lặp/tràn; tách tên khu và giá/số ghế thành hai dòng, chỉnh padding/bo góc/handle/bóng và vùng chạm nút 48px/dp. Sheet thu gọn cao 96 để header không bị cắt. Thêm nút biểu tượng mở toàn màn hình cạnh Details/Collapse, cùng nút đó để thu lại; Esc trên HTML/Back Android quay về sheet thường trước khi rời màn. Collapse vẫn thu về sheet gọn.
+
+HTML đưa sheet lên lớp phủ phone khi toàn màn hình; Android đưa cùng view lên lớp phủ root FrameLayout và gắn lại CoordinatorLayout khi thu. Bản đồ bên dưới không đổi kích thước nên camera/selection giữ nguyên; không thêm renderer/sơ đồ/transaction mới. Android XML root dọc/ngang thêm lớp chứa overlay, summary có subtitle và fullscreen icon. Your View HTML có khung 16:9 rộng hơn trong chế độ toàn màn hình.
+
+File: HTML `index.html`, `mobile.js`, `pdf-layout.css`, `test-preview.cjs`; Android `SeatSheetController.java`, `MainActivity.java`, activity_main XML dọc/ngang, `strings.xml`, icon `ic_sheet_fullscreen.xml`; PROGRESS/AI_LOG. Node preview regression PASS gồm mở/thoát full-screen giữ selection/camera; scene test PASS. Parse 78 Java/35 XML, resource/HTML refs/protected hashes đạt; `git diff --check` đạt (cảnh báo LF/CRLF cũ). Chưa quan sát browser thật do native pipe lỗi ở các lượt trước; chưa kiểm chứng render/lifecycle Android mới. Gradle/emulator/Android tests vẫn hoãn tới chốt UI. Cần review ở 360/390/430 và thao tác Back/Collapse/xoay thực tế. Chưa commit/push. Đề xuất: `feat: polish seat sheet and add fullscreen details`.
+
+### Seat Map team scenes — 2026-11-27 (chờ duyệt hình ảnh)
+
+Đã tách đủ 30 SVG gốc từ Markdown người dùng cung cấp; mã nguồn khớp catalog theo lowercase, không có alias. `assets/team-scenes/SOURCES.json` ghi mapping/hash. HTML dùng SVG local; Android dùng 30 WebP lossless 720×1040 đã render sẵn (609,226 bytes), giữ gradient và không thêm dependency Android. Có script chuẩn bị asset riêng bằng resvg-py/Pillow.
+
+Chỉ nền vùng bản đồ thay đổi: scene đứng yên, centerCrop/cover không kéo méo, lớp phủ tối giữa, Canvas trong suốt phía trên và controls/sheet trên cùng. Native wrapper bọc đúng vùng ArenaView ở dọc/ngang; HTML gắn lớp trang trí trong arena-stage. Nền lấy từ homeTeamId ngay khi chọn trận, độc lập Your Colors/Follow home team. Thiếu ID/asset về nền tối trung tính. Trong ArenaView chỉ sửa hai lệnh nền viewport; các phần renderer/geometry/seat/selection/perspective/fixture 200 giữ nguyên.
+
+Kiểm chứng: Node scene suite và preview regression PASS (BOS @ NYK → NYK, NYK @ BOS → BOS, Lakers home → LAL; đổi nền ngay khi tải, camera không đổi scene, stale image/fallback và theme independence); Node theme suite PASS 31 palette. Parse cú pháp 78 Java/34 XML và resource/HTML assets đạt; 65 asset gốc/store/selection/perspective không đổi. Hash ArenaView khớp snapshot sau khi chuẩn hóa lại đúng hai câu lệnh nền được phép sửa. `git diff --check` đạt, chỉ cảnh báo LF/CRLF có trước. Đã xem contact sheet 30 WebP để kiểm tra họa tiết/gradient.
+
+Computer Use vẫn lỗi native pipe/os error 2 nên **chưa quan sát browser thật, chưa xác nhận trực quan nhãn khu/giá khi mở Bottom Sheet** hoặc 360/390/430. Có nền tối giữa và label backgrounds gốc để giữ khả năng đọc nhưng cần người dùng duyệt. Không chạy Gradle/emulator/Android tests đến “chốt UI”. Không coi static/host checks là native runtime. PROGRESS/AI_LOG đã cập nhật, chưa nghiệm thu/commit/push. Commit đề xuất: `feat: add home-team scenes behind seat maps`.
+
+### Sửa Games tràn nav và nháy sân cũ — 2026-11-27
+
+- HTML: màn Games thiếu `overflow:auto` nên card vẽ tràn vào nav. Đã đưa màn này vào vùng cuộn riêng trong flex layout, giữ thanh điều hướng bên ngoài vùng cuộn. Android đã có ScrollView trong content frame phía trên nav; không đổi layout native vì chưa xác nhận cùng lỗi.
+- Chuyển trận: Canvas HTML giữ bitmap cũ dù model đã xóa. Ẩn Canvas đồng bộ trước khi chuyển route, xóa hit-test frame cũ, ẩn sheet, khóa Continue/reset tổng và chỉ hiện lại sau lần vẽ scene mới đầu tiên. Giữ generation guard; vào lại arena luôn yêu cầu frame mới. Android ẩn ArenaView trước khi hiện arena screen, xóa render/sheet/tổng cũ, dùng thông tin trận mới và nền trung tính khi tải; hiện sau khi gắn dữ liệu/theme/selection mới. Không sửa renderer/geometry/booking.
+- Node host regression PASS gồm tải chậm, hai trận tải chồng nhau, bỏ qua kết quả cũ, cached load và rời/quay lại trước frame đầu; hồi quy selection/account/booking cũ vẫn PASS. Theme suite PASS; cú pháp 77 Java và parse 33 XML/resource/assets/protected hashes PASS; diff whitespace đạt. Không có bằng chứng pixel browser hiện tại (kết nối Computer Use lỗi ở lượt trước), không chạy Gradle/emulator/Android tests theo yêu cầu chờ chốt UI. Cần người dùng refresh HTML để xác nhận danh sách nhiều trận cuộn tới card cuối trên nav. Chưa review/commit/push.
+
+File: HTML `pdf-layout.css`, `mobile.js`, `test-preview.cjs`; Android `MainActivity.java`, `strings.xml`; PROGRESS/AI_LOG. Commit đề xuất: `fix: contain games scrolling and hide stale courts during loading`.
+
+### Game details theo ảnh mới — 2026-11-27
+
+Đã thay màn chi tiết trận bằng header Back/title/matchup, card logo hai đội + thời điểm bắt đầu/ngày/giờ/sân, hướng dẫn 3 bước và footer From/Select seats cố định. Android dùng `game_detail_screen.xml`/`GameDetailsCard.java`, gọi từ `BrowseController`; HTML dùng `index.html`/`mobile.js`/`pdf-layout.css`. Dữ liệu lấy từ trận được mở; thời gian còn lại tính lúc mở, không phải bộ đếm giữ ghế. Giữ logo thật và theme resolver home team, không thay Canvas/selection/booking. Không hiển thị lời hứa giữ chỗ; có nhãn mô phỏng.
+
+Kiểm chứng: hai bộ Node preview/theme PASS; parse 77 Java/33 XML và tham chiếu resource/HTML/assets PASS; 69 hash bảo vệ không đổi; `git diff --check` đạt (cảnh báo LF/CRLF có trước). Computer Use vẫn lỗi native pipe/os error 2, nên chưa xem được render browser mới ở 360/390/430. Gradle/emulator/Android tests vẫn tạm hoãn đến khi chốt UI. Chưa nghiệm thu/commit/push. Đề xuất: `feat: restyle game details to match reference`.
+
+UI follow-up 2026-11-27: removed count suffixes from Eastern/Western labels in HTML and Android strings. XML/label checks passed; Gradle/device tests deferred, user review pending.
+
+## UI theo PDF đích — 2026-11-27 (chưa nghiệm thu)
+
+Đây là trạng thái mới nhất, thay cho các kết quả build/UI lịch sử bên dưới. Đã sửa trực tiếp Java/XML/resources và HTML theo các màn trong PDF `Bố cục lại Game card, Make it yours, Games filter.pdf`: Home, Games list/Filters, Teams theo conference/division, sơ đồ/section sheet/Your View, review/saved booking, My Tickets và Make it yours. Dùng token trong `tools/arena-preview/theme.css`, font Archivo 900/Inter lưu offline kèm OFL. Khung chuẩn HTML 390×844; có lựa chọn 360/390/412/430 và CSS co giãn. Bổ sung token kích thước frame/dock/nav theo mẫu.
+
+- Bảo toàn logo thật, 200 vị trí demo, geometry/court/khán đài/palette ghế; 69 file bảo vệ (65 asset và 4 renderer/state/store/geometry) khớp hash snapshot đầu lượt. Accent đặt vé tiếp tục qua resolver theo đội chủ nhà khi bật Follow home team. Không áp dụng `map-theme.js` từ ZIP vì sẽ đổi màu renderer. Your View vẫn là **góc nhìn mô phỏng**, có mở rộng; không phải ảnh đúng khu/ghế.
+- Giữ account demo cục bộ và luồng lựa chọn/đặt vé. Không thêm QR/barcode có vẻ quét được, bộ đếm giữ chỗ hay giao dịch thật từ nội dung tham khảo trong brief. Các phần này khác mẫu và cần phạm vi riêng nếu được yêu cầu.
+- Kiểm chứng: `node tools/arena-preview/test-preview.cjs` PASS (200 vị trí, selection/filter/reset/sheet, account reload/logout bảo toàn dữ liệu, hồi quy Phase 4–6B); `node tools/arena-preview/test-theme-studio.cjs` PASS (31 palette/contrast/resolver). Đây là DOM/Canvas/storage doubles, không phải trình duyệt thật.
+- JavaCompiler parse **76 file Java**, chỉ cú pháp; XML parse **30 file**, tham chiếu resource cục bộ/HTML IDs/assets/CSS braces đạt; `git diff --check` đạt, chỉ cảnh báo LF/CRLF có trước ở REQUIREMENTS. Không xem đây là Android compile/typecheck.
+- Đã xem ảnh gốc trích từ 16 trang PDF, nhưng kết nối Computer Use báo native pipe unavailable (os error 2), nên **chưa mở/so trực quan bản HTML mới trên Chrome/Edge**, chưa xác nhận pixel/overflow tại 390/360/430. Native còn khác chi tiết icon điều hướng và một số control hệ thống (date picker/switch); cần review render thực tế, không tuyên bố giống từng pixel.
+- Theo chỉ dẫn hiện hành: **không chạy Gradle, emulator hoặc Android tests đến khi người dùng nói “chốt UI”**. Các số 91 JVM/lint 72–73 warnings và Android cũ không xác minh bản UI này. Cần native runtime, pan/pinch/tap sau zoom/xoay và Samsung sau khi chốt.
+
+Preview: [mở HTML](../tools/arena-preview/index.html), chọn khung 390px và refresh mạnh. README/AI_LOG đã bổ sung trạng thái này; chưa có người dùng duyệt, chưa stage/commit/push. Đề xuất commit sau review: `feat: align Android and preview with PDF UI`.
+
+## Tiếp quản rubric 200 và Theme Studio — 2026-11-27
+
+**Đã triển khai; chờ người dùng/Samsung nghiệm thu.** Nguồn ưu tiên: PDF gốc 5 trang trong Downloads, Word đọc qua OOXML đủ 7 phần có 6 page breaks; checklist bắt buộc ở hai phần cuối. Word chứa các prompt tham chiếu, không tự thay chỉ dẫn của người dùng. Giữ nguyên toàn bộ asset/court/logo/stands/palette ghế 30 đội và các file untracked có trước. Không stage/commit/push.
+
+### Hiện trạng khi tiếp quản và thay đổi
+
+- Trước sửa: main `4dc4e9b`, tracked files sạch; đã có Phase 0–6 (khám phá, Canvas/camera/hit test, preview/selection/filter, gợi ý nhóm, transaction booking và Vé của tôi). Build nền đạt. Launcher mở Home, các trận khám phá dùng sân lớn; fixture nhỏ 200 có sẵn nhưng chưa là luồng chấm. Sheet cũ tập trung preview vé, chưa có README gốc/Theme Studio. Không đồng nhất triển khai với nghiệm thu người dùng.
+- Sau sửa: mặc định `rubric-demo-200` / `demo-arena`, đọc riêng fixture 200 có sẵn, tái dùng toàn bộ pipeline/renderer. Đúng 200 ID/quad, cả Standing có ID, nhãn khu có VIP/Standard/Standing; trang trí không tính. Demo vẽ ghế tại fit và chạm chọn/bỏ ngay; sân lớn giữ LOD và preview/xác nhận cũ. Đổi trận mở khám phá, nút demo trở lại bài chấm; inventory tách theo matchId.
+- Sheet demo đọc selectedIDs chung, tóm tắt số lượng/ngoài lọc, cuộn được, chạm dòng highlight và xóa từng mục. Mở không đổi camera, giới hạn 55% stage; lọc/reset không xóa selection. Giữ state theo ViewModel khi recreate/xoay. Tính lại kích thước panel khi gắn dữ liệu để không mang chiều cao demo sang sân lớn.
+- Theme Studio: Midnight Arena hoặc 30 teamId từ catalog cũ; tìm kiếm, logo/swatch, tick draft, Đang dùng, followHome, Apply và cancel/Back/swipe. Preferences giữ mode/teamId/followHome, fallback khi sai ID/kiểu. UI resolver tính contrast theo surface thực; đổi UI không gọi renderer/camera hoặc xóa state. Court art/seat colours tiếp tục theo home team. Dải vé đã lưu theo homeTeamId snapshot.
+- Native UI giữ font hệ thống hỗ trợ tiếng Việt, nền than/neutral, chữ CTA qua contrast, kích thước chạm picker >=48dp, insets hiện hữu. Preview HTML chỉ thêm picker UI, không thay Canvas/source-data hoặc thêm demo HTML. Team Detail độc lập chưa có trong nền cũ; giữ tap tile mở lịch, giữ lâu tile mở palette preview đội.
+- README gốc có kiến trúc/tọa độ/hit-test/state/performance/AI usage và kịch bản video ~3 phút. Link video ghi rõ chưa có; chưa xác minh URL GitHub/video. Local history có 8 commit thật ngày 24–26/11, chưa suy ra đáp ứng việc chấm quy trình.
+
+### File thuộc lượt này
+
+- Java mới: `data/mock/RubricDemo.java`, `data/ThemePreferences.java`, `state/UiTheme.java`, `ui/arena/ThemeStudioController.java`, `ui/arena/UiSurfaces.java`.
+- Java sửa: `MainActivity.java`, `ui/arena/ArenaRenderData.java`, `ArenaView.java`, `ArenaFilterController.java`, `SeatSheetController.java`, `BrowseController.java`, `BookingController.java`, `SeatFinderController.java`.
+- Resource: `layout/activity_main.xml`, `layout-land/activity_main.xml`, `layout/browse_shell.xml`, `values/ids.xml`, `values/strings.xml`, `values/themes.xml`, `values-night/themes.xml`.
+- Tests: mới `data/UiThemeTest.java`, `ui/arena/RubricDemoInstrumentedTest.java`, `ThemeStudioInstrumentedTest.java`; sửa bước vào Home/Lịch trong `PhaseFourInstrumentedTest.java`, `PhaseFiveInstrumentedTest.java` vì launcher mới, giữ assertion cũ.
+- HTML: `tools/arena-preview/index.html`; mới `theme-tokens.js`, `theme-studio.js`, `theme-studio.css`, `test-theme-studio.cjs`.
+- Tài liệu: `README.md` mới; cập nhật `docs/REQUIREMENTS.md`, `DESIGN.md`, `ROADMAP.md`, `PROGRESS.md`, `AI_LOG.md`. `.gradle/takeover-*` là cache/log/ảnh QA không nộp Git. File untracked có trước không thuộc gói thay đổi này.
+
+### Kiểm chứng và giới hạn
+
+- Trước Theme Studio: Wrapper build/unit/lint đã chạy; lượt connected đầu thiếu thiết bị. Gradle lượt khác báo SUCCESSFUL nhưng XML 0 test, **không tính đạt**. Chạy instrumentation trực tiếp tuần tự sau cài APK trả **OK (2 tests), 136.337s**, log `.gradle/takeover-p0-direct2.log`: launcher/200 targets, tap sau pan+zoom, sheet/focus/remove/filter/reset/recreate/xoay. Emulator có hộp thoại Process system not responding, chọn Wait; không nhận đây là crash app hay AI đã sửa hệ thống.
+- Build Theme Studio: `./gradlew.bat assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest --no-configuration-cache` **BUILD SUCCESSFUL**, 91 JVM tests không failure/error. Test màu dùng catalog thật đủ 30 + Midnight, control 3:1 trên surface/raised, CTA/text 4.5:1, hero đã blend. Resolver theo context, ID lỗi và fixture 200 được kiểm. Lint sau SwitchCompat **0 errors/72 warnings** tại bản trung gian, không suppress.
+- `node tools/arena-preview/test-theme-studio.cjs` **PASS** (31 palettes/contrast/resolver/catalog không thay); `node tools/arena-preview/test-preview.cjs` **PASS** (Phase 4–6, gợi ý nhóm/conflict/tổng/independent matches). `node --check tools/arena-preview/theme-studio.js` đạt. Đây là host/DOM doubles, không pixel/browser/Android.
+- Nhóm Gradle Android với class-list comma chỉ quan sát được **2 demo tests** trong XML, không ghi các lớp còn lại là đã chạy. Log `.gradle/takeover-regression2.log` BUILD SUCCESSFUL, XML demo 2/2; đã đổi sang package để kiểm toàn bộ. Kết quả bản cuối được bổ sung dưới đây sau khi runner kết thúc; không lấy các bằng chứng lịch sử ở phần dưới làm bằng chứng cho bản sửa mới.
+
+### Cần Samsung/người dùng
+
+Chạy luồng README/video trên Samsung thật ở dọc/ngang, sheet mở/thu, pan/pinch nhiều ngón thật, hit sát biên, font scale thường/lớn, 360–412dp, Apply/cancel/swipe/reopen và theo home team. So Lakers → Nets → Midnight; mở Knicks với followHome bật/tắt; kiểm dải vé đã lưu luôn giữ home team. Kiểm ghế nhóm/đặt mô phỏng/reopen Vé của tôi, tổng và chống đặt trùng. Chưa đo FPS/GPU/heap, chưa nghiệm thu process death draft, chưa QA browser preview trực quan, chưa có video hay xác nhận sinh viên đã review/hiểu/điều chỉnh. Không có câu hỏi phạm vi cần thêm; dừng chờ review sau nhiệm vụ này.
+
+Commit đề xuất để người dùng tự chia theo thay đổi thực: `feat: add default 200-position assessment arena`, `feat: add UI-only Theme Studio`, `docs: document assessment demo and AI verification`. Không tạo commit hoặc giả thời gian để đạt rubric.
+
 ## Phase 6B — bảng Gợi ý ghế dùng chung (2026-11-26)
 
 **Đã triển khai 6B và kiểm thử bản sửa sau QA; chưa nghiệm thu người dùng/Samsung.** Trước sửa đã đọc AGENTS/tài liệu và `git status --short --branch`: branch main có nhiều thay đổi 6A chưa commit và file untracked có trước. Giữ nguyên chúng; không reset/clean/stage/commit/push. Mục 6A phía dưới giữ nguyên làm lịch sử.
@@ -1006,3 +1288,230 @@ Chỉ cập nhật `docs/PROGRESS.md`, `docs/AI_LOG.md` trong lượt QA này. D
 ## Yêu cầu xuất bản main sau 6B — 2026-11-26
 
 Người dùng yêu cầu `push len main`, cho phép commit/push gói source/resource/test/HTML/tài liệu 6A+6B (6B phụ thuộc nền 6A còn local). Giữ nguyên lịch sử điểm dừng trước đó; yêu cầu mới không đồng nghĩa nghiệm thu browser/Samsung. Gói 33 file theo allowlist, loại PDF/công cụ cũ/generated output/cache/bí mật. Kết quả kiểm thử cùng source ở mục 6B; remote được kiểm SHA sau khi push. Tiêu đề README preview và DESIGN cập nhật phản ánh 6B.
+
+## 2026-11-27 — Kỹ thuật bản nộp sau khi người dùng chốt UI
+
+Phạm vi hiện hành: người dùng đã duyệt UI và giao hoàn tất kỹ thuật, build/JVM/lint/Android, checklist Samsung/video và rà gói nộp. Chỉ sửa lỗi luồng chấm bài trên code local; giữ nền theo homeTeamId, geometry/decor/seat palettes/Canvas/góc nhìn, không đổi framework/toolchain, không commit/push. Các mục tạm hoãn kiểm thử UI ở trên là lịch sử, được thay bằng kết quả của nhiệm vụ này.
+
+### Lỗi và kiểm chứng trong quá trình sửa
+
+- Lần ép chạy lại Wrapper `assembleDebug testDebugUnitTest lintDebug --rerun-tasks --no-configuration-cache`: assemble và 91 JVM đạt; lint chặn bởi Orientation của match_day_strip (1 error/116 warnings). Sửa bằng khai báo horizontal đúng chiều mặc định, không baseline/suppress.
+- AVD ban đầu không kết nối. Khởi động lạnh AVD có sẵn, không wipe; reconnect offline, đọc ANR của com.android.systemui và chọn Wait. Giữ riêng log môi trường, không gán các ANR hệ thống cho app. Log `.gradle/submission-emulator-*.log`, `.gradle/submission-device.log`.
+- Lượt thử nhóm method chỉ thực sự chạy ca đầu; runtime log phát hiện vòng lặp requestLayout mỗi frame ở SeatPerspectiveView. SeatSheetController chỉ set LayoutParams ảnh khi kích thước đổi; không đổi kích thước/renderer. Dừng lượt đang treo bằng force-stop app để áp dụng sửa, không coi lượt gián đoạn là lỗi nghiệp vụ đã xác nhận.
+- Lượt lọc nhiều class thực tế chỉ chạy ArenaPreviewInstrumentedTest: **4/4 đạt**, gồm 30 sân vẽ dọc/ngang, đổi trận/recreate, worker/stale loads, 30 home teams. Build/JVM/lint cũng đạt: **91/91 JVM, lint 0 error/116 warnings**. Log `.gradle/submission-related.log`. Không nhận lượt này là đủ nhóm 11 ca cũ.
+- Toàn suite trung gian không lọc: **32/36 đạt, 4 fail, 0 errors/skipped**, `.gradle/submission-full.log`; XML lưu tại `tmp/submission-validation/full-first/`. Hai ca dùng đường đi/cửa sổ cũ: lịch cần mở Filters rồi picker đội; checkout cần chọn root dialog. Hai ca phát hiện thiếu chiều cao danh sách sheet ngang: PhaseFour rotation và Rubric regular sheet. Giữ các assertion vùng nhìn thấy 48dp, state, selection và dữ liệu.
+- Sửa setup test theo Home/Schedule/chi tiết hiện tại; kiểm 30 đội qua cả East/West; giá USD, cuộn tới CTA trước khi kiểm vùng nhìn thấy. Lịch chọn ngày từ dải ngày thật, kiểm bỏ điều kiện home bằng trạng thái switch hiện tại. Checkout dùng matcher dialog. Một lượt compile test lỗi do hai import pressBack; đã gọi rõ Espresso.pressBack, không đụng assertion.
+- Sửa chia chiều cao sheet: header gọn ở khung thấp, bỏ footer trống của demo; bảo đảm vé cuộn có chỗ, map còn tương tác phía trên hoặc bên trái sheet. Giới hạn sheet dọc theo vùng Canvas thật (không đếm filter/legend); nhãn Details/Collapse cập nhật kể cả Behavior khôi phục cùng trạng thái và không phát callback. Không đổi camera khi thu/mở sheet.
+- Bổ sung **Đến 25 USD** vào spinner hiện có để thao tác lọc rỗng ngay trong demo, giữ selection và Xóa lọc về 200 vị trí. Kiểm qua Espresso/control thật, không chỉ gọi reducer. Thêm kiểm bitmap nền theo homeTeamId và chạm xuyên hierarchy vào Canvas; bổ sung assert camera Reset, cuộn đến ghế cuối, giữ lựa chọn/lọc và bố cục sau xoay.
+- Chạy lại nhóm liên quan, loại ArenaPreview đã qua khỏi lượt này: **33/33 đạt, 0 failures/errors/skipped**, `.gradle/submission-fixes-rerun.log`, XML `tmp/submission-validation/related-pass/`. Đây là kết quả trước bổ sung kiểm tra khung 360dp cuối; không cộng số ca giữa các lượt. Ảnh `tmp/submission-validation/qa-411/` cho thấy list cuộn và map còn vùng bên trái ở landscape; không xem ảnh này là Samsung hoặc nghiệm thu người dùng.
+
+### Rà hồ sơ và phạm vi file
+
+8 commit thật phân bố 24–26/11/2026. `git ls-remote --heads origin main` trả về `4dc4e9b73597193dde143357b119c77b8c659bc0`, bằng HEAD. Remote truy cập được trong phiên, chưa kiểm quyền công khai/tài khoản khác và chưa có sửa đổi local trong commit đó. Staged trống; không thêm/sửa lịch sử. Danh sách 367 đường dẫn tracked/untracked để tự review tại `tmp/submission-validation/submission-files.txt`; không phải staged allowlist hoặc xác nhận mọi file đều cần nộp. Không thấy local.properties/khóa ký/APK/.env trong tracked paths được kiểm tra. README/PDF và nhiều Java/resources/scene vẫn untracked cần người dùng review trước khi add, commit và push.
+
+File chỉnh riêng trong nhiệm vụ này: README; PROGRESS; AI_LOG; Java ArenaFilterController/SeatSheetController; resources match_filters/strings; Android tests ArenaPreview/MatchCalendar/PhaseFive/PhaseSix/SeatFinder/PhaseFour/RubricDemo. Không nhận toàn bộ dirty worktree là thay đổi của lượt này. README có kịch bản Samsung/video khoảng 4 phút, nhóm source dự kiến nộp và trách nhiệm tự điền link thật. Người dùng đã chốt UI, chưa xác nhận tự chạy Samsung, hiểu/review các sửa kỹ thuật hoặc quay/đăng video. Commit gợi ý: `fix: stabilize seat sheet layout and submission regression tests`.
+
+Bổ sung trong kiểm tra màn thấp: lượt 360×640dp đầu chạy 19 ca, 15 đạt/4 fail (0 errors/skipped). Hai ca PhaseFour thiếu 48dp danh sách vé, ca sheet demo không còn Canvas đủ cao khi ngang, ThemeStudio chọn nhầm root Activity đang mất focus. Log `.gradle/submission-360.log`, XML `tmp/submission-validation/results-360/`. Giảm footer riêng layout-land từ 112 xuống 72dp (vẫn giữ CTA 52dp), thu khoảng cách và mô tả phụ của preview chỉ khi khung thấp; giữ preview, sân và màu. ThemeStudio test chỉ rõ dialog root; không bỏ assertion Apply/Cancel/persistence/camera/selection. Bổ sung file thay đổi: `res/layout-land/activity_main.xml`, `ui/arena/ThemeStudioInstrumentedTest.java`. Nút thu/mở sheet cũng được đồng bộ nhãn sau restore khi Behavior không phát callback. Override kích thước chỉ trên AVD, khôi phục trong finally; không đổi cấu hình máy phát triển.
+
+### Kiểm chứng cuối — 27/11/2026
+
+Wrapper trên bản code cuối: `./gradlew.bat assembleDebug testDebugUnitTest lintDebug connectedDebugAndroidTest --no-configuration-cache`.
+
+| Kiểm tra | Kết quả thực tế cuối |
+| --- | --- |
+| assembleDebug | BUILD SUCCESSFUL; lệnh gộp hoàn tất sau 9m03s, 77 tasks (19 executed, 58 up-to-date) |
+| testDebugUnitTest | 91 tests, 0 failures, 0 errors, 0 skipped; report hợp lệ theo inputs Gradle, task lượt cuối UP-TO-DATE |
+| lintDebug | 0 errors, 116 warnings; không suppress/baseline hoặc nâng toolchain |
+| connectedDebugAndroidTest, toàn suite không lọc | **37 tests, 37 pass, 0 failures, 0 errors, 0 skipped**, AVD API 37 ở **360×640dp**, gồm xoay ngang/dọc |
+
+Log cuối `.gradle/submission-final-all.log`; XML và logcat sao lưu `tmp/submission-validation/final-all/`. Các lượt 32/36, 33/33, 15/19, 18/19 và 19/19 ở trên là lịch sử debug riêng, không cộng thành số ca của bản cuối. Lượt đo riêng chỉ ra Canvas ngang 125px < ngưỡng 48dp = 126px; footer cuối 64dp (CTA vẫn 52dp). Bỏ paddingBottom 64dp riêng ArenaView layout-land vì nó có thể làm viewport không còn chiều cao hợp lệ ở khung nhỏ; assertion cuối kiểm camera.isReady và vùng drawable/touchable thực, không tính padding là Canvas. Giữ nguyên renderer/geometry/decor/palette/court assets/góc nhìn; chỉ điều chỉnh chrome và khoảng cách ở khung thấp. Kích thước AVD đã khôi phục về physical 1080×2400px / 420dpi trong finally; không đổi cấu hình máy phát triển.
+
+APK: `app/build/outputs/apk/debug/app-debug.apk`, 13,604,336 bytes; SHA-256 `150cfcadaf5167271104d01f802b52feeb7d250289ba4853a41834207d41e4ac`. Đối chiếu đủ 65 file assets trong APK với source: 0 mismatch. APK/build/log/ảnh là artifact cục bộ, không đưa vào Git. Lint còn 116 warnings, chủ yếu resource không dùng, style/overdraw, plural và gợi ý version; không coi 0 error là 0 warning.
+
+| Yêu cầu đề | Bằng chứng trên Android cuối / giới hạn |
+| --- | --- |
+| REQ-01–03, 07: 200 đối tượng, một Canvas, phân khu, trạng thái, legend | RubricDemo test xác nhận mặc định ARENA, 200 ID duy nhất, đủ 3 category, hit-test toàn bộ geometry; chọn/bỏ qua touch và list. ArenaPreview vẽ 30 sân bằng Canvas dọc/ngang; đọc Java/XML xác nhận không dùng 200 View/Button thay ghế. Legend và trạng thái có trên native screen; không giả dữ liệu giao dịch thật. |
+| REQ-04–06: pan/pinch/tọa độ/biên | ViewportTransform dùng Matrix Android thật: round-trip, moving midpoint, clamp min/max/pan và reset; ArenaCamera gửi MotionEvent hai ngón, nhấc từng ngón rồi kéo; SeatInspection và demo kiểm tap trong/ngoài biên sau transform, cancel/drag không tạo tap. Đây là input tổng hợp trên emulator; cảm giác hai ngón thật còn cần Samsung. |
+| REQ-08–09: lọc/rỗng/xóa lọc/Reset | Espresso chọn Đến 25 USD trên spinner thật → matchingCount 0, đúng thông báo và selection ngoài lọc; Xóa lọc → 200, giữ ID. Reset qua nút thật sau zoom/pan, so camera mặc định, giữ selection/budget qua recreate và xoay. |
+| REQ-10–12: sheet/state/dọc-ngang | Canvas cập nhật list; chạm dòng highlight, Xóa cập nhật Canvas. Sheet thường thấy đủ vùng vé tối thiểu 48dp, cuộn tới mục thứ 20, map drawable/touchable tối thiểu 48dp phía trên/bên trái, camera còn ready; giữ IDs/filter và nhãn thu/mở đúng sau xoay. PhaseFour kiểm CTA/vé thực sự nằm trong màn hình, preview thấp/cao khác và 16:9. |
+| Bổ sung người dùng: scene đội nhà, decor/góc nhìn | Native test đối chiếu bitmap scene đúng homeTeamId qua đủ 30 đội, scene không clickable/focusable; root dispatch chạm xuyên hierarchy vào Canvas. ThemeStudio giữ render data/camera/selection; không sửa court/stands/seat palettes/assets. Your View vẫn mô phỏng. |
+| REQ-13–14: hiệu năng/ổn định/build | Build/JVM/lint và toàn native suite đạt; kiểm tái dùng Path/cache, I/O worker/stale loads, xử lý pointer/rotation/booking conflicts. **Chưa đo FPS/GPU/độ mượt trên Samsung**, không dùng ảnh hoặc thời gian build làm bằng chứng hiệu năng. |
+| REQ-15–18: Git/video/README/AI | 8 commit thật và remote HEAD đã rà; README/AI_LOG cập nhật. Còn người dùng tự review mã, commit/push bản local, kiểm truy cập repository bằng người khác, quay/đăng video 01–05 phút và điền link thật. Không ghi nhận thay người dùng đã hiểu/test hoặc nghiệm thu kỹ thuật. |
+
+Đã xem hai ảnh native cuối ở `tmp/submission-validation/qa-final-all/demo-sheet-portrait.png` và `demo-sheet-landscape.png`: list cuộn tới cuối, nút thu/mở và Continue hiện; ở 360dp một số nhãn header/dropdown rút gọn, vùng map khi mở sheet hẹp. Bộ ảnh chỉ là QA emulator ở font/cỡ mặc định; Samsung/độ mượt và thẩm mỹ bản Android thực còn cần người dùng tự kiểm. Không coi host preview hoặc bộ ảnh là video nộp bài.
+
+Danh sách đầy đủ **16 file chỉnh trong nhiệm vụ kỹ thuật này**, ngoài các local changes đã có: `README.md`, `docs/PROGRESS.md`, `docs/AI_LOG.md`; `app/src/main/java/com/example/nbatickethub/ui/arena/ArenaFilterController.java`, `SeatSheetController.java`; `app/src/main/res/layout/match_filters.xml`, `layout-land/activity_main.xml`, `values/strings.xml`; `app/src/androidTest/java/com/example/nbatickethub/ArenaPreviewInstrumentedTest.java`, `MatchCalendarInstrumentedTest.java`, `PhaseFiveInstrumentedTest.java`, `PhaseSixInstrumentedTest.java`, `SeatFinderInstrumentedTest.java`, `ui/arena/PhaseFourInstrumentedTest.java`, `RubricDemoInstrumentedTest.java`, `ThemeStudioInstrumentedTest.java` (ba file cuối cùng thuộc package ui/arena). Không tạo class production, không thêm dependency.
+
+README có checklist Samsung/video khoảng 4 phút, link video để người dùng tự điền và hướng dẫn review nhóm source/untracked. README/PROGRESS/AI_LOG đã cập nhật; chưa stage/commit/push. Các kiểm tra tài liệu và Git cuối được ghi sau phần này nếu có phát sinh; dừng để người dùng review, không chuyển phase. Commit đề xuất: `fix: stabilize seat sheet layout and submission regression tests`.
+
+Kiểm tra bàn giao sau suite: cài APK bằng `adb install -r` thành công; `am start -W` trả Status ok, COLD, TotalTime 31,170ms trên emulator lần này (không coi là benchmark Samsung). Hierarchy sau tải xác nhận `200-position demo`, `200/200 vị trí · 0 lựa chọn ngoài lọc`, contentDescription 20 section/200 ghế; ảnh `tmp/submission-validation/default-final.png` đã xem, thấy toàn cảnh/phân khu/legend/nền Knicks và 0 ghế chọn. Thời gian mở app, chữ/nút và độ mượt cần thử thật trên Samsung. Quét link local trong README/PROGRESS/AI_LOG: 0 đích thiếu; `git diff --check` đạt (chỉ cảnh báo LF/CRLF); staged rỗng. Remote main đọc lại vẫn khớp HEAD 4dc4e9b, không commit/push. Không có kết quả review/test Samsung hoặc link video mới do người dùng cung cấp.
+
+
+## 2026-11-27 ? Thanh cu?n danh s?ch gh? theo theme
+
+?? ch?nh Android v? CSS ?ang ???c index.html s? d?ng theo ?nh ng??i d?ng: thumb 3dp bo tr?n tr?n track t?i, t? ?n khi kh?ng c?n cu?n, ch?a kho?ng c?nh danh s?ch; tay n?m ngang 44?4dp l?y m?u nh?n ? ?? m? 40%. Android d?ng SeatListView k? th?a ListView, v? indicator t? scroll range/extent/offset n?n d?ng ???c t? minSdk 24; gi? nguy?n x? l? ch?m, adapter, v? tr? cu?n, ch?n gh?, pan/zoom v? h?nh vi Bottom Sheet. setUiPalette truy?n resolved accent n?n theo Your Colors/Follow home team nh? n?t ??t v?. HTML d?ng var(--accent), c? list v? v?ng sheet-body kh?ng c?n scrollbar tr?ng. S?a n?n list tr?ng v? divider ? c? hai XML sau khi th?y ?nh native l??t ??u.
+
+File: SeatListView.java (m?i), SeatSheetController.java, drawable/seat_sheet_handle.xml (m?i), layout/activity_main.xml, layout-land/activity_main.xml, tools/arena-preview/pdf-layout.css; README/PROGRESS/AI_LOG. Kh?ng s?a renderer/geometry/asset s?n ho?c d? li?u v?/l?ch.
+
+Ki?m tra: Node test-preview.cjs v? test-theme-studio.cjs PASS (host doubles); XML hai chi?u parse ???c, git diff --check ??t. Wrapper assembleDebug/testDebugUnitTest/lintDebug/connectedDebugAndroidTest v?i class PhaseFourInstrumentedTest: l??t ??u 99 JVM, 3 Android ??t. Sau ch?nh n?n c?nh list/?? s?ng grip, assembleDebug/lintDebug v? c?ng nh?m Android ch?y l?i: BUILD SUCCESSFUL, 3 pass/0 fail/error/skipped; lint 0 l?i/118 c?nh b?o. JVM ch?y tr??c hai thay ??i resource cu?i, Java kh?ng ??i. Kh?ng ch?y l?i to?n suite 39 trong l??t n?y. Log .gradle/seat-scrollbar-fix.log v? .gradle/seat-scrollbar-final.log. ?? xem ?nh tmp/seat-scrollbar/low-section-final.png: track/thumb m?nh, kh?ng c?n gutter tr?ng. ??y l? ?nh fixture native, kh?ng ph?i b?ng ch?ng pixel HTML ho?c Samsung.
+
+APK output/apk/NBA-TicketHub-2026-27-debug.apk ???c copy l?i, 13,677,594 bytes, SHA-256 207ef0ead1c644f112898af7277a67aac79b0eac8ef890593cb6de3016ab410a; adb install -r th?nh c?ng sau cleanup test. Preview m? tools/arena-preview/index.html, Ctrl+Shift+R. C?n ng??i d?ng duy?t h?nh/m?u tr?n Chrome/Edge v? Samsung. Ch?a commit/push. ?? xu?t: `fix: theme seat list scrollbar and sheet handle`.
+
+Ki?m tra ??ng g?i cu?i: lint ph?t hi?n th?m 2 c?nh b?o RtlSymmetry v? paddingEnd; ?? khai b?o paddingStart="0dp" (gi? nguy?n kho?ng tr?i m?c ??nh), assembleDebug/lintDebug ch?y l?i ??t 0 l?i/118 c?nh b?o; log .gradle/seat-scrollbar-package.log. Kh?ng suppress c?nh b?o. Ba Android tests ch?y ngay tr??c khai b?o resource t??ng ???ng n?y; kh?ng tuy?n b? ch?y l?i to?n suite.
+
+
+## 2026-11-28 - Main Android app aligned with approved HTML
+
+Scope: main product screens and real NBA booking, following the user's clarification that the 200-position assessment demo is not the visual target. See docs/UI_PARITY.md for screen/file mapping. Android remains Java/Views/XML, with existing Canvas, court assets/scenes, geometry and hit-testing. HTML's approved layout is the reference; only its preceding Filters implementation was changed. Local work preserved, no stage/commit/push.
+
+Implemented: Material Dark instead of system-dependent light surfaces; clear inherited button tint, flat controls; offline Inter/Archivo weights; Home header/hero/upcoming cards; transparent logos; nav icons/labels/active indicator; Games date strip/month card; all 30 team cards (fixed collapsed last rows); compact Your Colors/Account dialogs; My Tickets spacing; Seat Map header/legend; theme-aware Filters and safe footer. Reset waits for pending layout before animation; initial unchanged Spinner callbacks no longer invalidate restored search. No camera transform or seat geometry algorithm was rewritten.
+
+Verification: final Wrapper assembleDebug/testDebugUnitTest/lintDebug + AppUiParityInstrumentedTest SUCCESSFUL (.gradle/android-parity-dark-theme-final.log). JVM 101 pass, 0 failure/error/skipped. Lint 0 errors/169 warnings; fixed RestrictedApi and API-level theme attributes rather than suppressing lint. XML parses and git diff --check passed. Main app test 1/1 covers actual NBA match MIL @ DET, real court, filter apply/clear, selecting two seats, both conferences with 15 measured cards each and screenshots. Filters 2/2, SeatFinder 2/2, RubricDemo reset/rotation 4/4, RealSchedule 2/2 reruns passed. These are 11 distinct related cases; repeating runs does not increase unique case counts.
+
+Initial full Android run: 37/41 pass, four fail. Read logs and fixed the causes: outdated 24h clock assertion updated to the HTML 12h format while preserving the Vietnam time check; restored finder results canceled by initial Spinner events; Reset interrupted by chip-driven relayout; Filters lifecycle/Back reopening stabilized. Groups rerun without removing behavioral assertions. The full 42-case suite was not run again after final visual polish. Per-group XML: tmp/ui-parity/. Final capture run occurs after switching to Material Dark; it is not counted as another unique test.
+
+Chrome headless loaded file:// preview with an isolated QA profile. 360/390/411/430px: no overflow and CTA inside frame; apply/clear draft and two-seat adjacency checked. Main references: Home/Charlotte, MIL @ DET/Detroit with Follow home true. Native emulator 1080x2400 density420, content about411x866dp; paired HTML411x866. Eleven original emulator PNGs, HTML screenshots and compare.html saved under output/ui-review-2026-11-28; validation.json contains counts/hash. Gallery uses CSS to crop OS bars, does not alter original PNGs. Visually reviewed Home, Games/month, Teams, Colors, Seat Map, Filters and selected seat views. Native controls/touch areas and font rasterization retain platform differences; no claim of pixel-identical OS chrome.
+
+Samsung connected and earlier intermediate APKs installed/opened. User hid video overlay, then requested emulator first while using another app; no final Samsung screenshot acceptance claimed. Emulator final APK installed/launched Status ok/COLD (4310ms local observation, not performance benchmark). Samsung final update status recorded below after adb returns. User has not accepted the final native UI or recorded video. Video/report/commit/push remain user's work.
+
+APK: output/apk/NBA-TicketHub-2026-27-debug.apk; 13,721,465 bytes; SHA-256 f67ae19f6ff2e5d809e2359cb55074e8935766b68331cbabf06c7aab4c2950ba. Suggested commit: fix: align native app screens with approved HTML reference. Keep Filters feature as a separate real-change commit if desired.
+
+Final device update: adb install -r of the delivery APK on Samsung SM-A556E returned Success. The app was not brought to foreground because the user chose emulator-first review. No final Samsung screenshot acceptance is claimed.
+
+
+## 2026-11-28 - Follow-up matching user comparison screenshots
+
+Native Home, Games and Teams corrected against unchanged approved HTML. Details and changed source files are recorded in AI_LOG/UI_PARITY. Final Gradle Wrapper run: assembleDebug, testDebugUnitTest, lintDebug and connectedDebugAndroidTest restricted to AppUiParityInstrumentedTest; log .gradle/ui-format-delivery.log reports BUILD SUCCESSFUL. JVM {'tests': 101, 'failures': 0, 'errors': 0, 'skipped': 0}; Android app UI {'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 0}; lint 0 errors/171 warnings. This Android case covers main-app screen capture, both 15-team conferences, real-game routing, Filters apply/Clear and adjacent pair selection. Entire suite not rerun for this correction.
+
+APK output/apk/NBA-TicketHub-2026-27-debug.apk: 13722209 bytes; SHA-256 2b2f6d69d6636fb867ca584b1c9c88a3187c7a1d01a54e94b47a414ae43167a0. Samsung adb install -r returned Success, without foregrounding the user's device. Final Samsung visual approval remains pending. Updated emulator/HTML gallery and standalone comparison PNGs in output/ui-review-2026-11-28. Native font rasterization, touch-target sizing and system chrome still differ; do not claim pixel-identical output. Suggested commit: fix: match native Home Games and Teams to approved preview. No commit or push.
+
+
+## 2026-11-28 - Games header spacing correction
+
+Only MatchPickerController.java, match_filters.xml and preview/pdf-layout.css UI changed, plus GamesHeaderInstrumentedTest.java. Sized circle ImageSpan lives in the centered date label, not a bottom-edge compound drawable. Circle5.5dp, selected onAccent, inactive theme accent. All teams flexes/ellipsizes; Home only remains one line with10dp separation and8dp label/switch gap. Android screenshots visually inspected after correcting the initial bottom-edge placement.
+
+assembleDebug passed; final connectedDebugAndroidTest restricted to GamesHeaderInstrumentedTest passed1/1, covering360/390dp, physical dot size and non-overlapping filter groups. Log: .gradle/games-header-centered-final.log. Initial test navigation raced loading; waited for loaded arena data without dropping assertions. Chrome offline metrics at360/390px: gap10px, circle5.5px, labelnowrap and groups fit. Screenshots: output/ui-review-2026-11-28/games-header-comparison-360.png and -390.png. Browser scripts initially had a repeated const declaration; fixed QA script and reran successfully. JVM/lint/full Android suite were not rerun for this scoped UI change.
+
+APK refreshed: 13722209 bytes, SHA-256 23ab0f36dd03ed220fd2451347466733d759ea4f2031b7660b2832b96bb944fe. Current Samsung install/visual review not rerun in this correction. Preview: tools/arena-preview/index.html. User review pending. AI_LOG updated. Suggested commit: fix: align Games date indicators and filter spacing. No commit/push.
+
+
+## 2026-11-28 - NEXT UP shared-center court decor
+
+HTML pseudo-elements previously placed the circle and halfway line independently. They now use one clipped SVG group with origin171,79, radius105, viewport210x250, stroke1 and25% opacity. Android home_hero_decor.xml uses exactly the same local group origin and path. Existing card clipping and right alignment retained; theme accent still supplied by the existing resolver. Source geometry: tools/arena-preview/assets/home-hero-decor.svg; CSS embeds its SVG to avoid local-file mask restrictions. Only decorative art changed.
+
+assembleDebug passed (.gradle/hero-decor-build.log); AppUiParityInstrumentedTest passed1/1 (.gradle/hero-decor-device.log), preserving navigation/booking/filter assertions. Chrome offline visual inspection: output/ui-review-2026-11-28/html/home-decor-390.png; Android: output/ui-review-2026-11-28/android/home-decor.png. JVM/lint/full suite and Samsung not rerun. APK refreshed (13722209 bytes), SHA-256 b1d63e56132bd520bc2b788f2a408b90a851da908f6389cf702b68c3bf9c1234. AI_LOG updated; user review pending. Suggested commit: fix: center NEXT UP court decoration consistently. No commit/push.
+
+
+## 2026-11-28 - Default accent update
+
+Default/Midnight accent changed to #7FC0CB on Android and HTML. Saved team choices and Follow home behavior preserved. Node theme checks31 palettes passed; Chrome computed #7fc0cb with black button text and screenshot inspected. assembleDebug and testDebugUnitTest succeeded (.gradle/default-accent-build.log), 101 JVM tests, zero failures. APK packaging is combined with the immediately following user-authorized arena performance work. No new lint/Android/Samsung visual result for the color-only patch. AI_LOG updated. Suggested commit: style: use #7FC0CB as default UI accent.
+
+
+## 2026-11-28 - Arena opening performance delivery
+
+User-authorized optimization based on measured BEFORE baseline. See docs/PERFORMANCE.md for stage definitions, raw samples and device/method caveats. Emulator comparison: demo first426.2->1268.7ms (regressed, no improvement claim); demo repeat median269.9->225.3ms; full21048-position BKN@CHA first8755.5->3542.0ms; repeat median5787.4->1016.1ms. Initial demo is automatic launcher handler with startup UI scheduling; first sample is not statistically stable. Main bottlenecks were repeated venue load/full geometry validation on inventory changes and regex compilation per seat.
+
+Implemented: loader LRU3 venues/80000 positions keyed profile+asset, immutable base/projected geometry reuse, fresh per-match offers and SQLite overlays, inventory-only validation on trusted geometry, shared compiled validation Patterns, lifecycle-owned async scene/LRU12MiB with generation guard, visible loading text and input disabled until data ready. Loader existing generation guard retained and Main adds request/match validation. No renderer/seat count/court/transform formulas replaced. Default UI #7FC0CB retained. Source/test file list and actual user prompts in AI_LOG.
+
+Final checks: assembleDebug/testDebugUnitTest/lintDebug SUCCESSFUL; JVM{'tests': 104, 'failures': 0, 'errors': 0, 'skipped': 0}; lint0errors/171warnings; full Android45/45 passed in9m57s (.gradle/arena-open-regression.log). Additional async scene test initially found setImageBitmap(null) creating an empty wrapper in the missing-team branch; assertion retained, branch corrected. Final extra test1/1 passed with build/JVM/lint (.gradle/arena-open-delivery-final.log). Full45 precedes only this one-line missing-team fallback correction; valid-team performance paths unchanged. Full XML and scene XML preserved under output/performance. No claim of one combined46-case run.
+
+Samsung connected but Dozing; baseline timed out90s before first Canvas, not an app functional failure. Auto-review rejected wake/dismiss-keyguard, not retried. User chose emulator. Gradle cleanup removed target APK on Samsung; no prior device data backup had been made. User informed. Attempted reinstall then failed because Samsung disconnected; APK restoration and old Samsung ticket data remain unverified. User reconnect/self-install question pending.
+
+Delivery APK output/apk/NBA-TicketHub-2026-27-debug.apk, 13722205 bytes, SHA-256 e5a96b69896a28cf1cd4eff044683b2182cfef19e7fca7170a3ff5094b8e1590. Full summary: output/performance/validation.json. README, PERFORMANCE and AI_LOG updated. Suggested commits: style: use #7FC0CB as default UI accent; perf: cache venue geometry and load team scenes asynchronously. User review pending; no commit/push.
+
+
+## 2026-11-28 - Native authentication handoff
+
+Implemented the user's3-screen native auth extension: user JPG byte-identical, Welcome action order, native forms/errors/password toggle/sending lock,24dp margins and safe IME/system insets; Firebase email/password and Google Credential Manager; display name/session handling; guarded Welcome/Home/logout navigation with offline demo and200position route. Details/source map/setup in docs/AUTH.md. Native Java/XML/resources only; HTML unchanged. Actual prompts/initial failures/fixes in AI_LOG. Official assessment requirements were not rewritten.
+
+Final build .gradle/auth-verified-build.log: assembleDebug + assembleDebugAndroidTest + testDebugUnitTest + lintDebug SUCCESSFUL. JVM106/106; lint0errors/177warnings. Final direct Android runner .gradle/auth-verified-device.log: OK8tests,0fail/skip (AuthUiInstrumentedTest4 and RubricDemoInstrumentedTest4),112.884s observation. Tests use explicit offline fixtures, not a live Firebase backend. Includes actual keyboard at360/390/412,2-way password toggle, field/backend-error placement, no-config Google feedback, busy lock, name/email draft rotation, demo/Home/session/logout, actual seeded SQLite order retained, all200positions hit aftertransform, reset/filter/rotation/sheet. Broader suite not rerun after auth changes. Legacy setup now uses DemoLaunch to supply an offline session/authenticated assessment route; assertions retained.
+
+Initial tests failed on clipped Back target and Material error icon covering password toggle. Fixed layout clipping and errorIconDrawable. Repeated run caught a toggle interaction around IME closure/direct transformation reset; final code uses Material's own toggle and test waits for IME/scroll settling. Assertions retained/strengthened to both toggle directions. Fixed NewApi padding errors using start/end atminSDK24; no SDK version changes, suppression or new lint baseline.
+
+No Firebase config existed; real email/signup/Google system account chooser, token exchange and SDK persisted real-user session remain unverified until project config/providers/signing/Web client ID are configured. Offline demo works without those values. Signup retains display name locally byuid if optional profile update fails. Credentials are not logged or saved by app code.
+
+Samsung: initial auth APK adbinstall-r Success, no physical instrumentation/uninstall/data clear. Auto-review rejected private app-data backup to workspace without explicit transfer authorization; no backup created. Samsung changed foreground app; optional screenshot handoff question unanswered. Then device disconnected, final install/screenshots pending. Actual soft-keyboard screenshots from emulator supplied. Original emulator keyboard setting0 restored.
+
+APK output/apk/NBA-TicketHub-auth-debug.apk and latest NBA-TicketHub-2026-27-debug.apk: 16917741bytes, SHA256 25a448608dff3be9fe400be6aa9cdea7888e673ee0ef737521a43e19921aca52. Original welcome JPG SHA256 15cd9db2faa1b0a84269bda6b536012413178da01c0f6bac8494fe5b87f47cad. Screenshots/contact sheet/logs/validation: output/auth-review-2026-11-28. Previous performance APK archived to output/apk/NBA-TicketHub-pre-auth-debug.apk; prior measurements not attributed to new SDK startup. README, ROADMAP, DESIGN, AUTH and AI_LOG updated. User UI review pending; no commit/push. Suggested commit: feat: add native welcome and Firebase authentication screens.
+
+
+## 2026-11-28 - Android month calendar identity
+
+Android-only month cells now tint by opponent for a filtered team (solid stronger home / dashed darker away with @), or by home team for a single All-teams match. Multiple matches retain count plus up to two home-team dots. Selected dates use an independent white ring. Home only is disabled without a team. Existing schedule, Canvas and HTML preserved. No confirmed neutral-site flag exists; no neutral labels inferred.
+
+Validation: assembleDebug / testDebugUnitTest / lintDebug succeeded, 106 JVM pass, zero failures; lint zero errors / 176 warnings. Emulator API37: 3/3 targeted Android tests pass, including BOS home/away, calendar/list match IDs, empty day, month changes and home-arena navigation. Widths360/390/412 checked for wrapping/ellipsis. Initial new test mistakenly counted date heading as a match; corrected to compare exact match IDs, assertions retained. Compositor screencaps were black; output/month-calendar-review-2026-11-28 contains explicitly labeled native View.draw layout renders, comparison, logs and validation.json. No Samsung visual verification this task. APK output/apk/NBA-TicketHub-month-calendar-debug.apk. Awaiting user review; no commit/push. Suggested commit: feat: distinguish home and away games in month calendar.
+
+
+## 2026-11-28 - Authentication UI v2 / fixed app identity
+
+User prompt: “chinh lai cai man dang nhap voi dang ki cho toi theo kieu nay nha :)) mau nut dang nhap hay may mau o email thi nen la mau default het nhe :))) chinh luon cai khi chon theme cua doi thi van ko dc doi mau o ben ngoai cho dang nhap nha”. Follow-up: “t muon tao tai khoan cung co background giong dang nhap lun”; clarified “y la cai hinh a :)) chu ko phai mau”. Reference: tickethub-login-v2.png.
+
+Native Java/XML implementation: shared original stadium JPG hero, identical image/crop/276dp height on Login and Signup; dark rounded form panel, input icons, pill CTA, Google button and offline demo on both forms. Signup's extra field scrolls. AuthActivity now uses only UiTheme.defaultTheme(); removed asynchronous catalog/team-theme read. Default #7FC0CB applies to CTA, focus stroke/cursor/icon/label and action links, regardless of saved Lakers/Detroit or follow-home preferences. Auth does not overwrite those preferences. Existing Firebase/Credential Manager, validation, password toggle and demo/session flows retained; HTML and Canvas unchanged.
+
+Changed: AuthActivity.java; activity_auth.xml; values/auth.xml; color/auth_field_stroke.xml. Added: auth_form_panel.xml, auth_panel_handle.xml, auth_form_scrim.xml, ic_auth_email.xml, ic_auth_lock.xml, ic_auth_google.xml; AuthBrandingInstrumentedTest.java. Existing source JPG unchanged.
+
+Validation: Gradle Wrapper assembleDebug, assembleDebugAndroidTest, testDebugUnitTest and lintDebug successful. 106 JVM pass/0 failures; lint 0 errors/178 warnings. Final APK: 5/5 targeted Auth Android tests pass/0 failures on emulator API37. Includes saved Lakers/Detroit with follow-home enabled, recreation, 360/390/412dp controls, validation, both password-toggle directions, real IME/scroll-to-CTA, Google missing-config message, demo Home/200-position entry/logout and preserved local orders. Three calendar tests passed on preceding UI revision; not represented as a new full-suite run after final photo-height change.
+
+Failures were investigated: emulator cold-boot startup ANRs affected several packages; focus-label callback teardown NPE introduced in this UI change was fixed with listener removal/lifecycle-safe view access and recreation rerun. A System UI ANR dialog subsequently stole focus, causing four Espresso failures; screenshot/window-focus evidence confirmed this. Pressed Wait, reran unchanged assertions successfully; final five-case run confirms the final APK. No assertion removed, no lint suppression or dependency/SDK changes.
+
+Artifacts: output/apk/NBA-TicketHub-auth-v2-debug.apk (latest alias NBA-TicketHub-2026-27-debug.apk), output/auth-v2-review-2026-11-28/{validation.json,login-signup-390.png,logs}. tickethub-auth contains actual new emulator screenshots, including IME; tickethub-auth-v2 contains explicitly labeled native View.draw renders. Samsung visual acceptance and real Firebase/provider paths remain unverified; Firebase config still absent. Earlier calendar handoff preserved. User visually approved this UI in chat (latest message) and asked to finish quickly. No Samsung or real-auth testing by the user inferred. No commit/push. Suggested commit: fix: keep authentication branding independent of team themes.
+## 2026-11-28 - Firebase Android signing identity check
+
+Read-only application configuration check: app/build.gradle.kts and existing debug APK output-metadata.json agree on applicationId `com.example.nbatickethub`; the existing APK variant is `debug`. No flavors or applicationIdSuffix are configured. Gradle Wrapper `:app:signingReport --no-configuration-cache` succeeded using Android Studio's bundled JBR for this process. Debug certificate SHA-1: `F7:46:53:A4:FD:5F:B2:9B:CA:94:D8:F8:22:10:D1:9C:4C:F1:7D:6D`. Release reports `Config: none`. Initial attempts failed because JAVA_HOME/PATH lacked Java, then sandbox denied the external Gradle cache; the approved rerun succeeded. No application/configuration edits or live Google sign-in test. Updated PROGRESS and AI_LOG only; no commit/push. Suggested commit: `docs: record debug signing identity verification`.
+
+
+
+## 2026-11-28 - Select team sheet and final English Android UI
+
+User request: “Sửa riêng Bottom Sheet ‘Chọn đội’ mở khi bấm All teams hoặc tên đội trong bộ lọc lịch của màn Games” and “chuẩn hóa toàn bộ giao diện Android sang tiếng Anh, dùng thuật ngữ nhất quán”. Follow-ups: “t thay ok r nha”, “ko can chup anh luon @@”, and “vay kiem thu va chot apk cho xong luon di”. User accepted UI; no further screenshots or on-screen Samsung interaction after that instruction.
+
+Implemented native ScheduleTeamSheet with rounded dark surface/handle, Select team heading, Search teams, All/Eastern15/Western15 browsing tabs, existing logos/city/nickname in two columns, teal applied-state border/check, pinned Cancel and IME-aware list height. Only tile selection applies the schedule filter and dismisses. Tabs/search/Cancel/Back do not change the applied team. Existing Home only/Clear, calendar data/timezone and match selection preserved. The All teams/name control now opens the selector directly.
+
+Centralized UI text in strings.xml, translated auth/Home/Games/month/filters/Canvas legends/sheets/view/account/booking/errors/empty states. App-scoped English locale ensures English system date picker and formatting; Vietnam schedule timezone unchanged. Continue offline replaces demo-sign-in copy, retaining local session and200-seat assessment access. Removed per-ticket Saved locally badge and Demo labels; consolidated Simulated seat view and Simulated tickets wording. Legacy200-map venue display is sanitized at presentation only; saved orders/IDs/inventory not rewritten. No logo/court assets, geometry, theme logic, Teams layout or HTML edits.
+
+Changed/added: TicketHubApplication + manifest; ScheduleTeamSheet; MatchPickerController; schedule_team_sheet/tile XML, team_sheet_background/ic_search_team drawables and TeamSheetTab style; central strings.xml with auth/seat_filters/month/ui_parity resource consolidation; MainActivity presentation; BrowseController, GameDetailsCard, MatchPoster, BookingController copy; TeamSheetInstrumentedTest; MatchCalendarInstrumentedTest navigation; SeatFinderInstrumentedTest uses the full translated resource instead of the old Vietnamese substring assertion. Existing behavioral assertions retained.
+
+Verification: assembleDebug/assembleDebugAndroidTest/testDebugUnitTest/lintDebug successful;106 JVM pass/0fail; lint0errors/191warnings. Android emulator:54 unique tests pass across initial/completion/retry runs. Initial full-run log completed35 cases (33pass,2fail), then no final report; remaining19 plus2 retries completed20/21. Last Back/IME retry passed1/1. Full evidence in output/final-english-review-2026-11-28/validation.json and logs. Counts do not claim one uninterrupted54-case final run. Issues fixed: English month count wrapped at360dp (compact count span); IME test used a fixed500ms delay (explicit real IME open and state wait); Filters cancellation test now closes the IME before system Back and waits for the main decor window before reopening. All filter/selection/camera assertions retained; no production Filters behavior changed for that test.
+
+Samsung SM-A556E: install-r succeeded while preserving data; opened selector from Games, searched DET with keyboard, applied Detroit Pistons and reopened with teal tick. English Home/Games/Account and selected selector inspected. User approved UI, then cancelled further screenshots; Welcome/Seat Map/My Tickets Samsung visual pass was not completed after that request. Those flows have emulator regression coverage. Final APK output/apk/NBA-TicketHub-submission-debug.apk, latest alias NBA-TicketHub-2026-27-debug.apk. Firebase online-auth configuration remains pending. No commit/push. Suggested commit: feat: add schedule team sheet and English Android UI.
+## 2026-11-28 - Verify supplied Firebase JSON in debug build
+
+- User-assigned authentication integration check only; no new phase, UI change, device installation, commit or push. Existing unrelated local work preserved.
+- Found one Android client matching `com.example.nbatickethub` and one Web OAuth entry in the user-supplied local JSON. Original integration did not apply Google Services, so adding the file alone did not generate Firebase resources.
+- Added Google Services plugin 4.6.0 via `gradle/libs.versions.toml`, declared it in root `build.gradle.kts`, and applied it in `app/build.gradle.kts`. Existing AGP/Gradle/SDK/Java and auth dependencies unchanged. Updated `docs/AUTH.md`; build now requires local `app/google-services.json`, with no parallel manual resource config present. JSON remains ignored and was not modified or printed.
+- Verification: `./gradlew.bat assembleDebug --no-configuration-cache` -> **BUILD SUCCESSFUL**, 36 tasks executed, 1m32s. `:app:processDebugGoogleServices` executed. Log: `.gradle/firebase-integration-build.log`. Non-fatal existing deprecated-API and native-library stripping warnings; no build failure.
+- Eight read-only assertions passed: generated Web client ID exists and equals OAuth type 3; generated Firebase app ID, project ID and API key match the selected JSON client/project; APK metadata applicationId matches and variant is debug; `aapt2 dump resources` captured privately confirms the compiled Web client ID equals the generated resource. Actual generated resource path is `app/build/generated/res/processDebugGoogleServices/values/values.xml`. Inspection helpers initially assumed an older output directory and Windows default text encoding; corrected the inspection path/UTF-8 decoding and reran successfully. No configuration values or login tokens were printed.
+- Existing Java flow verified by inspection: `AuthSession.webClientId()` reads `default_web_client_id`; `AuthActivity.google()` passes it to `GetSignInWithGoogleOption.Builder(serverClientId)`, then exchanges the returned ID token with Firebase through `GoogleAuthProvider`/`signInWithCredential`. No Java changes needed.
+- APK: `app/build/outputs/apk/debug/app-debug.apk`. No real account chooser/provider login, Firebase Console settings audit, signing-fingerprint registration verification, device installation or instrumentation run in this task. Existing auth UI fixtures target missing config and skip when configured; no claim that they validate live login. The user reports Google enabled; no user runtime success or acceptance inferred.
+- Files changed this task: root/app Gradle files, version catalog, `docs/AUTH.md`, `docs/PROGRESS.md`, `docs/AI_LOG.md`. Acceptance for build/resource integration met; live Google authentication still needs device verification. Suggested commit: `fix: process Firebase config with Google Services plugin`.
+
+## 2026-11-28 - Audit mandatory technical requirements 3.1-3.4
+
+Read-only code/evidence audit against the user-supplied screenshot: Canvas drawing/data separation, inverse Matrix hit testing, shared ViewModel selection/filter/sheet state and rotation coverage are implemented. ArenaView reuses Paint/Path/RectF and prepared geometry, with LOD/culling and event/animation-triggered invalidation. Existing final-English evidence records 106 JVM passes and 54 unique Android passes across multiple runs, not one uninterrupted final run. No build or tests rerun for this audit. Subsequent Firebase/auth changes mean those reports are prior-revision evidence. PERFORMANCE.md explicitly measures pre-auth arena opening/first draw, not current gesture FPS or GPU presentation. Therefore no unconditional claim that every mandatory criterion has final-device acceptance; current APK pan/zoom/tap smoothness and portrait/landscape Samsung acceptance remain to verify. No production/test edits, phase change, commit or push.
+
+Final delivery verification: assembleDebug/testDebugUnitTest/lintDebug completed with BUILD SUCCESSFUL (2m30s, 50 tasks); 106 JVM tests, zero failures/errors/skips; lint 0 errors/191 warnings. PowerShell wrapper process returned exit 1 despite successful Gradle output; test XML/lint XML independently confirm the results. Final APK output/apk/NBA-TicketHub-google-auth-debug.apk is byte-identical to the build, SHA-256 1e2b90cb192eece2672e238631c376ac03c0c32cffb798b59709d1029830e07a. Final adb install -r succeeded on Samsung. No Google success on this final revision is claimed. Validation and sanitized stage log: output/google-auth-fix-2026-11-28/{validation.json,samsung-safe-stages.log}. Documentation/link targets and scoped diff whitespace checked.
+
+## 2026-11-28 - Account and empty My Tickets reference UI
+
+- User-assigned visual change to two native Java/Views/XML surfaces only, based on `02-account.png` and `01-my-tickets-empty.png`; not a new rubric requirement or phase.
+- Account: full-screen inset-aware dialog, reused top-cropped `auth_welcome` arena image with dark gradient, circular Back, teal outlined initial avatar, current session name/status, Browse games to existing Games tab, existing 200-seat map action with subtitle/chevron, and bottom outlined Sign out using unchanged credential/Firebase sign-out callback.
+- Empty My Tickets: XML title/subtitle, clickable current-session pill, vector basketball-ticket illustration, empty message/two-line description and Browse games. Orders/loading/error and saved-card rendering retained. Bottom tab appearance is applied only while this empty page is visible and restored on exit; global theme/nav implementation and HTML untouched.
+- Task files: MainActivity.java (one Browse games callback wiring), ui/arena/{DemoAccountController,BookingController,AccountTicketUi}.java, res/layout/{account_screen,tickets_empty}.xml, res/drawable/{account_hero_shade,ic_account_map,ic_account_logout,tickets_empty_art}.xml, res/values/account_tickets.xml, docs/PROGRESS.md, docs/AI_LOG.md. Existing unrelated work preserved. Auth, UID storage, checkout, Canvas and data code unchanged.
+- Validation: scoped XML parsed; scoped tracked diff whitespace checked. Gradle `assembleDebug --no-configuration-cache` reached BUILD SUCCESSFUL in 15s (36 actionable tasks: 16 executed, 20 up-to-date). Log `.gradle/account-tickets-ui-build.log`; APK `app/build/outputs/apk/debug/app-debug.apk`. Initial attempts stopped before Gradle tasks because JAVA_HOME was absent and the sandbox could not create the wrapper cache lock; actual build used Android Studio JBR and the existing user Gradle cache. Shell reported exit 1 despite the successful Gradle task log; no claim of additional tests.
+- Samsung: adb access request was rejected; user then explicitly deferred installation and visual verification to their own later check. No installation, device screenshots, runtime action validation or visual acceptance claimed. Build proves compilation, not pixel parity on Samsung. User review pending; no commit/push or next phase.
+- PROGRESS and AI_LOG updated. Suggested commit: `fix: match account and empty tickets reference UI`.
+
+## 2026-11-28 - Align Theme Studio team cards
+
+- User request: `hmmm may o chu nhat cua doi no ko duoc can doi a:v chinh lai di`, with Samsung screenshot of Make it yours.
+- Fixed only ThemeStudioController.java: disabled horizontal row baseline alignment (two-line labels previously shifted their card downward), assigned all team cards a common height reserving two text lines with font-scale-aware minimum, capped labels at two lines with ellipsis, and kept a single filtered result at one-column width with an empty second slot. Existing palette actions, draft/search/save behavior and other surfaces unchanged.
+- Validation: `./gradlew.bat assembleDebug --no-configuration-cache` -> BUILD SUCCESSFUL in 2s, 36 tasks (4 executed, 32 up-to-date), exit 0. Log `.gradle/theme-tiles-alignment-build.log`; scoped diff whitespace check passed. No new tests required for this layout-only correction; no Samsung install/visual check, as user previously chose to check on their own phone.
+- Task files: app/src/main/java/com/example/nbatickethub/ui/arena/ThemeStudioController.java, docs/PROGRESS.md, docs/AI_LOG.md. Implemented and compiled; phone visual acceptance remains with user. No commit/push or phase change. Suggested commit: `fix: align theme picker team cards`.
+
+## 2026-11-28 - Account Browse Games direct transition
+
+- User request: `o trong account ay, khi bam browse game thi nhay qa games luon chu dung nhay qa home roi moi nhay qa games`.
+- Implemented in DemoAccountController.java: invoke the existing Games/SCHEDULE callback before dismissing Account, so the underlying destination is prepared before its window is exposed. MainActivity already routes the callback directly to SCHEDULE; no intermediate Home navigation was added.
+- Acceptance target: Account > Browse games opens Games without exposing the previous Home page. Source ordering verified; actual phone transition remains for user review.
+- Validation: `./gradlew.bat assembleDebug --no-configuration-cache` passed, BUILD SUCCESSFUL in 5s, exit 0 (36 tasks: 9 executed, 27 up-to-date). Log `.gradle/account-browse-direct-build.log`. No runtime/device test or additional test suite run; user previously chose to check the phone themselves.
+- Files: app/src/main/java/com/example/nbatickethub/ui/arena/DemoAccountController.java, docs/PROGRESS.md, docs/AI_LOG.md. No phase/roadmap change, commit or push. Suggested commit: `fix: open games before dismissing account`.

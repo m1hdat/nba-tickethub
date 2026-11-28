@@ -21,11 +21,15 @@ public final class MatchPoster {
         throw new IllegalArgumentException("Unknown team " + id);
     }
     public static String price(Activity activity, ArenaPreviewLoader loader, Game game) {
-        NumberFormat format = NumberFormat.getCurrencyInstance(new Locale("vi", "VN"));
+        if (!game.seatMapAvailable || !loader.startingPrices.containsKey(game.id)) return activity.getString(R.string.schedule_no_map);
+        NumberFormat format = NumberFormat.getCurrencyInstance(Locale.US);
         format.setCurrency(Currency.getInstance("USD"));
         format.setMinimumFractionDigits(2);
         format.setMaximumFractionDigits(2);
         return activity.getString(R.string.browse_price, format.format(loader.startingPrices.get(game.id) / 100d));
+    }
+    public static String venue(ArenaCatalog catalog, Game game) {
+        return game.venueName != null ? game.venueName : catalog.byId.get(game.arenaId).venueName;
     }
     public static TeamBadgeDrawable badge(Activity activity, ArenaPreviewLoader loader, ArenaTheme team, int dp) {
         return new TeamBadgeDrawable(loader.teamLogo(team), team.teamId.toUpperCase(Locale.ROOT),
@@ -35,25 +39,34 @@ public final class MatchPoster {
                             ArenaPreviewLoader loader, String action, Runnable open) {
         ArenaTheme home = team(catalog, game.homeTeamId), away = team(catalog, game.awayTeamId);
         card.setTag(game.id);
-        card.setBackground(new PosterBackground(away.primaryColor, home.primaryColor));
-        ((ImageView) card.findViewById(R.id.match_away_logo)).setImageDrawable(badge(a, loader, away, 80));
-        ((ImageView) card.findViewById(R.id.match_home_logo)).setImageDrawable(badge(a, loader, home, 80));
+        android.graphics.drawable.GradientDrawable surface = new android.graphics.drawable.GradientDrawable();
+        surface.setColor(a.getColor(R.color.pdf_card));
+        surface.setStroke(Math.max(1, Math.round(a.getResources().getDisplayMetrics().density)), a.getColor(R.color.pdf_card_line));
+        surface.setCornerRadius(24 * a.getResources().getDisplayMetrics().density);
+        card.setBackground(surface);
+        ((ImageView) card.findViewById(R.id.match_away_logo)).setImageDrawable(badge(a, loader, away, 44));
+        ((ImageView) card.findViewById(R.id.match_home_logo)).setImageDrawable(badge(a, loader, home, 44));
         card.findViewById(R.id.match_away_logo).setContentDescription(away.name);
         card.findViewById(R.id.match_home_logo).setContentDescription(home.name);
         ((TextView) card.findViewById(R.id.match_away_name)).setText(away.name);
         ((TextView) card.findViewById(R.id.match_home_name)).setText(home.name);
         for (int id : new int[]{R.id.match_home_name, R.id.match_away_name}) {
-            ((TextView) card.findViewById(id)).setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
+            ((TextView) card.findViewById(id)).setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         }
-        ((TextView) card.findViewById(R.id.match_start_time)).setText(MatchListState.display(game.startsAtMillis,
-                "EEE, dd/MM · HH:mm (z)", TimeZone.getDefault()));
-        ((TextView) card.findViewById(R.id.match_venue)).setText(catalog.byId.get(game.arenaId).venueName);
-        ((TextView) card.findViewById(R.id.match_from_price)).setText(price(a, loader, game));
+        ((TextView) card.findViewById(R.id.match_start_time)).setText(game.startsAtMillis == 0 ? a.getString(R.string.schedule_tbd) : MatchListState.display(game.startsAtMillis,
+                "EEE, M/d, h:mm a", com.example.nbatickethub.data.NbaScheduleRepository.VIETNAM));
+        ((TextView) card.findViewById(R.id.match_venue)).setText(venue(catalog, game));
+        ((TextView) card.findViewById(R.id.match_from_price)).setText(price(a, loader, game).replace(a.getString(R.string.pdf_from) + " ", ""));
         Button button = card.findViewById(R.id.open_match);
         button.setVisibility(action == null ? View.GONE : View.VISIBLE);
         button.setText(action);
-        button.setTextColor(0xff101923);
-        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffffc95b));
+        button.setEnabled(game.seatMapAvailable && game.startsAtMillis > System.currentTimeMillis());
+        if (!game.seatMapAvailable) button.setText(R.string.schedule_no_map);
+        button.setAllCaps(false);
+        com.example.nbatickethub.state.UiTheme palette = com.example.nbatickethub.state.UiTheme.resolve(catalog, new com.example.nbatickethub.data.ThemePreferences(a).read(), game.homeTeamId, true);
+        button.setTextColor(palette.onAccent);
+        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(palette.accent));
+        button.setBackground(UiShapes.rounded(a, palette.accent, 16, 0));
         button.setOnClickListener(v -> open.run());
     }
     private static final class PosterBackground extends Drawable {

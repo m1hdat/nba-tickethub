@@ -11,7 +11,8 @@ import java.util.*;
 
 /** Local simulated orders. The unique inventory key and whole-order transaction are authoritative. */
 public final class BookingStore extends SQLiteOpenHelper {
-    public BookingStore(Context context) { this(context, "simulated-bookings.db"); }
+    public BookingStore(Context context) { this(context, AccountScope.current(context)); }
+    public BookingStore(Context context, AccountScope owner) { this(context, owner.databaseName()); }
     public BookingStore(Context context, String name) { super(context.getApplicationContext(), name, null, 1); }
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE orders (id TEXT PRIMARY KEY, snapshot TEXT NOT NULL)");
@@ -38,7 +39,7 @@ public final class BookingStore extends SQLiteOpenHelper {
             currency = offer.price.currencyCode; total = Math.addExact(total, offer.price.amountMinor);
             tickets.put(new JSONObject().put("seatId", id).put("label", seatLabel(data, id)).put("price", offer.price.amountMinor));
         }
-        return order.put("id", requestId).put("matchId", game.id).put("homeTeamId", game.homeTeamId)
+        return order.put("id", requestId).put("matchId", game.id).put("homeTeamId", game.homeTeamId).put("awayTeamId", game.awayTeamId)
                 .put("match", data.teams.get(game.awayTeamId).displayName + " @ " + data.teams.get(game.homeTeamId).displayName)
                 .put("venue", data.arena.name).put("startsAt", game.startsAtMillis).put("time", game.displayTime)
                 .put("tickets", tickets).put("currency", currency).put("total", total);
@@ -95,7 +96,6 @@ public final class BookingStore extends SQLiteOpenHelper {
             offers.add(game.id.equals(offer.gameId) && ids.contains(offer.seatId)
                     ? new GameSeat(offer.gameId, offer.seatId, SeatStatus.BOOKED, offer.price, offer.provenance, offer.ticketCategory) : offer);
         }
-        return new ArenaDataset(data.arena, new ArrayList<>(data.teams.values()), new ArrayList<>(data.games.values()),
-                new ArrayList<>(data.levels.values()), new ArrayList<>(data.sections.values()), new ArrayList<>(data.rows.values()), data.seatOrder, data.geometry, offers);
+        return data.withInventory(new ArrayList<>(data.teams.values()), new ArrayList<>(data.games.values()), offers);
     }
 }

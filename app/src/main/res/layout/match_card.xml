@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layout_marginBottom="12dp">
-    <TextView android:id="@+id/match_sample_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textStyle="bold" android:text="@string/sample_schedule" android:textColor="#FFFFFF" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingVertical="12dp">
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-            <ImageView android:id="@+id/match_away_logo" android:layout_width="80dp" android:layout_height="80dp" />
-            <TextView android:id="@+id/match_away_name" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textStyle="bold" android:gravity="center" android:minLines="2" android:paddingTop="6dp" />
-        </LinearLayout>
-        <TextView android:id="@+id/match_versus" android:textColor="#FFFFFF" android:layout_width="32dp" android:layout_height="wrap_content" android:text="@string/match_versus" android:gravity="center" android:textSize="20sp" />
-        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-            <ImageView android:id="@+id/match_home_logo" android:layout_width="80dp" android:layout_height="80dp" />
-            <TextView android:id="@+id/match_home_name" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textStyle="bold" android:gravity="center" android:minLines="2" android:paddingTop="6dp" />
-        </LinearLayout>
-    </LinearLayout>
-    <TextView android:id="@+id/match_start_time" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" />
-    <TextView android:id="@+id/match_venue" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="4dp" android:textSize="12sp" />
-    <TextView android:id="@+id/match_from_price" android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="8dp" android:textSize="22sp" android:textStyle="bold" />
-    <Button android:id="@+id/open_match" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/open_match" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:layout_marginBottom="12dp">
+<LinearLayout android:id="@+id/match_feature_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<TextView android:id="@+id/hero_kicker" android:layout_width="match_parent" android:layout_height="wrap_content" android:tag="accent-text" android:text="@string/pdf_next_up" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/pdf_accent" android:letterSpacing="0.12" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/hero_headline" android:layout_marginTop="14dp" android:layout_marginBottom="22dp" android:text="@string/browse_headline" android:tag="display-heading" android:fontFamily="@font/archivo_900" android:textColor="@color/browse_text" android:textSize="32sp" android:includeFontPadding="false" android:lineSpacingMultiplier="1.05" android:maxLines="2" />
 </LinearLayout>
+<TextView android:id="@+id/match_sample_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="18dp">
+<ImageView android:id="@+id/match_away_logo" android:layout_width="44dp" android:layout_height="44dp" />
+<TextView android:id="@+id/match_away_name" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:textColor="@color/browse_text" android:textSize="16sp" android:textStyle="bold" />
+<TextView android:id="@+id/match_versus" android:layout_width="30dp" android:layout_height="wrap_content" android:text="@string/match_versus" android:gravity="center" android:textColor="@color/browse_muted" android:textSize="13sp" />
+<TextView android:id="@+id/match_home_name" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:gravity="end" android:textColor="@color/browse_text" android:textSize="16sp" android:textStyle="bold" />
+<ImageView android:id="@+id/match_home_logo" android:layout_width="44dp" android:layout_height="44dp" />
+</LinearLayout>
+<TextView android:id="@+id/match_start_time" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/browse_muted" />
+<TextView android:id="@+id/match_venue" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/browse_muted" android:layout_marginTop="2dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center_vertical">
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pdf_from" android:textSize="12sp" android:textColor="@color/browse_muted" /><TextView android:id="@+id/match_from_price" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="26sp" android:textStyle="bold" android:textColor="@color/browse_text" /></LinearLayout>
+<Button android:id="@+id/open_match" android:layout_width="wrap_content" android:layout_height="52dp" android:text="@string/browse_choose_seats" android:textSize="16sp" android:textStyle="bold" android:textAllCaps="false" android:paddingHorizontal="24dp" />
+</LinearLayout></LinearLayout>

@@ -1,0 +1,10 @@
+<LinearLayout android:id="@+id/month_calendar_card" android:padding="12dp" xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/month_previous" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_back" android:background="@drawable/pdf_icon_background" android:contentDescription="@string/month_previous" />
+        <TextView android:id="@+id/month_title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/browse_text" />
+        <ImageButton android:id="@+id/month_next" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_back" android:rotation="180" android:background="@drawable/pdf_icon_background" android:contentDescription="@string/month_next" />
+    </LinearLayout>
+    <GridLayout android:id="@+id/month_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="7" />
+    <TextView android:id="@+id/month_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/month_home_away_legend" android:textSize="11sp" android:textColor="@color/browse_muted" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/schedule_pending" android:textSize="10sp" android:textColor="@color/browse_muted" />
+</LinearLayout>

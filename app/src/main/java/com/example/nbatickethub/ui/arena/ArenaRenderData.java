@@ -66,6 +66,7 @@ public final class ArenaRenderData {
         append(envelope, ArenaOutlines.arc(scene, full, outer + 12, false));
         envelope.close();
         int index = 0;
+        java.util.Set<Section.Category> labeledCategories = new java.util.HashSet<>();
         for (Section section : scene.dataset.sections.values()) {
             Path path = new Path();
             sectionPolygons[index] = ArenaOutlines.section(scene, section.boundary);
@@ -77,7 +78,9 @@ public final class ArenaRenderData {
             sectionIndices.put(section.id, index);
             batchesBySection.add(new ArrayList<>());
             sectionLevelOrders[index] = scene.dataset.levels.get(section.levelId).order;
-            labels[index] = section.code.replace("SIM-", "");
+            labels[index] = section.code.replace("SIM-", "") +
+                    (com.example.nbatickethub.data.mock.RubricDemo.isDemo(scene.dataset.games.values().iterator().next()) && labeledCategories.add(section.category)
+                    ? " " + (section.category == Section.Category.VIP ? "VIP" : section.category == Section.Category.STANDING ? "Standing" : "Standard") : "");
             float[] point = ArenaOutlines.label(scene, section.boundary);
             labelPoints[index * 2] = point[0];
             labelPoints[index * 2 + 1] = point[1];

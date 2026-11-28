@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 /** Retains IDs/filter/semantic camera across rotation; never retains Activity or View. */
 public final class ArenaSelectionViewModel extends ViewModel {
+    public boolean teamsEastern = true;
     public final BrowseNavigation navigation = new BrowseNavigation();
     public final MatchListState matchList = new MatchListState();
     public int matchListScroll;

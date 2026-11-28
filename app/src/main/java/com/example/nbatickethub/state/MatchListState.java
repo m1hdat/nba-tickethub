@@ -8,6 +8,7 @@ import java.util.*;
 public final class MatchListState {
     public enum Range { NEXT_SEVEN, TODAY, DAY, ALL_UPCOMING }
     public String teamId, selectedDay;
+    public String calendarMonth;
     public Range range = Range.NEXT_SEVEN;
     public boolean homeOnly;
 
@@ -28,10 +29,11 @@ public final class MatchListState {
         String last = dayKey(end.getTimeInMillis(), zone);
         List<Game> result = new ArrayList<>();
         for (Game game : games) {
-            if (game.startsAtMillis <= now) { continue; }
+            if (game.startsAtMillis <= now && game.startsAtMillis != 0
+                    && (range != Range.DAY || game.provenance.originType != com.example.nbatickethub.model.DataProvenance.OriginType.DOCUMENT_SNAPSHOT)) { continue; }
             if (teamId != null && !(teamId.equals(game.homeTeamId)
                     || (!homeOnly && teamId.equals(game.awayTeamId)))) { continue; }
-            String day = dayKey(game.startsAtMillis, zone);
+            String day = game.startsAtMillis == 0 && game.sourceDateET != null ? game.sourceDateET : dayKey(game.startsAtMillis, zone);
             if (range == Range.TODAY && !day.equals(today)) { continue; }
             if (range == Range.DAY && !day.equals(selectedDay)) { continue; }
             if (range == Range.NEXT_SEVEN && (day.compareTo(today) < 0 || day.compareTo(last) > 0)) { continue; }
@@ -47,7 +49,7 @@ public final class MatchListState {
     }
 
     public static String display(long time, String pattern, TimeZone zone) {
-        SimpleDateFormat format = new SimpleDateFormat(pattern, new Locale("vi", "VN"));
+        SimpleDateFormat format = new SimpleDateFormat(pattern, Locale.US);
         format.setTimeZone(zone); return format.format(new Date(time));
     }
 }

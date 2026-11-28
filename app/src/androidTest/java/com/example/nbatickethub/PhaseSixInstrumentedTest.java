@@ -21,6 +21,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 
 @RunWith(AndroidJUnit4.class)
 public class PhaseSixInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     private ArenaSelectionViewModel state(MainActivity a) { return new ViewModelProvider(a).get(ArenaSelectionViewModel.class); }
     private BookingViewModel booking(MainActivity a) { return new ViewModelProvider(a).get(BookingViewModel.class); }
     private void waitFor(ActivityScenario<MainActivity> scenario, java.util.function.Predicate<MainActivity> condition) {
@@ -29,6 +30,8 @@ public class PhaseSixInstrumentedTest {
         assertTrue("UI did not become ready", ready.get());
     }
     private void openSeats(ActivityScenario<MainActivity> scenario) {
+        waitFor(scenario, a -> state(a).sampleGames != null && a.findViewById(R.id.nav_home).hasOnClickListeners());
+        scenario.onActivity(a -> a.findViewById(R.id.nav_home).performClick());
         waitFor(scenario, a -> state(a).sampleGames != null && ((LinearLayout)a.findViewById(R.id.featured_match)).getChildCount() > 0);
         scenario.onActivity(a -> { a.findViewById(R.id.nav_home).performClick(); ((LinearLayout)a.findViewById(R.id.featured_match)).getChildAt(0).findViewById(R.id.open_match).performClick(); });
         waitFor(scenario, a -> state(a).selection.game() != null && ((ArenaView)a.findViewById(R.id.arena_view)).displayedArenaId() != null);
@@ -43,7 +46,7 @@ public class PhaseSixInstrumentedTest {
     @Test public void conflictNamesBusySeatAndKeepsOtherSeatUnbooked() throws Exception {
         AtomicReference<ArenaDataset> data = new AtomicReference<>(); AtomicReference<Game> game = new AtomicReference<>();
         java.util.List<String> ids = new java.util.ArrayList<>();
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             openSeats(scenario);
             scenario.onActivity(a -> {
                 ArenaSelection s = state(a).selection; data.set(s.dataset()); game.set(s.game());
@@ -54,7 +57,7 @@ public class PhaseSixInstrumentedTest {
             try (BookingStore store = new BookingStore(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().getTargetContext())) {
                 store.book(data.get(), game.get(), java.util.Collections.singleton(ids.get(1)), "SIM-competing-" + java.util.UUID.randomUUID());
                 int before = store.orders().size();
-                onView(withId(R.id.booking_confirm)).perform(click());
+                onView(withId(R.id.booking_confirm)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
                 waitFor(scenario, a -> !booking(a).busy && booking(a).error != null);
                 scenario.onActivity(a -> {
                     assertTrue(booking(a).error instanceof BookingStore.Conflict); assertNull(booking(a).result);
@@ -63,7 +66,7 @@ public class PhaseSixInstrumentedTest {
                 assertEquals(before, store.orders().size());
                 assertEquals(com.example.nbatickethub.model.SeatStatus.AVAILABLE, store.overlay(data.get(), game.get()).inventory.get(game.get().id).get(ids.get(0)).baseStatus);
                 capture("conflict");
-                onView(withText(R.string.booking_reselect)).perform(click());
+                onView(withText(R.string.booking_reselect)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
                 waitFor(scenario, a -> !state(a).selection.available(ids.get(1)));
                 scenario.onActivity(a -> { assertTrue(state(a).selection.selectedIds().contains(ids.get(0))); assertFalse(state(a).selection.selectedIds().contains(ids.get(1))); });
             }
@@ -71,7 +74,7 @@ public class PhaseSixInstrumentedTest {
     }
     @Test public void backRetainsSelectionRotateDoubleConfirmAndReopenTickets() throws Exception {
         AtomicReference<String> seat = new AtomicReference<>(), order = new AtomicReference<>();
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             openSeats(scenario);
             scenario.onActivity(a -> {
                 ArenaSelection s = state(a).selection;
@@ -84,17 +87,17 @@ public class PhaseSixInstrumentedTest {
                 assertTrue(visible.height() >= 47 * a.getResources().getDisplayMetrics().density);
                 a.findViewById(R.id.booking_continue).performClick();
             });
-            onView(withText(R.string.booking_back)).perform(click());
+            onView(withText(R.string.booking_back)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             scenario.onActivity(a -> { assertTrue(state(a).selection.selectedIds().contains(seat.get())); a.findViewById(R.id.booking_continue).performClick(); });
             scenario.recreate();
             waitFor(scenario, a -> state(a).selection.game() != null && booking(a).showing && a.findViewById(R.id.booking_continue).hasOnClickListeners());
             capture("confirmation");
-            onView(withId(R.id.booking_confirm)).perform(click());
+            onView(withId(R.id.booking_confirm)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             // Same event-loop retry must not create another request while the transaction is running.
             scenario.onActivity(a -> booking(a).confirm());
             waitFor(scenario, a -> booking(a).result != null || booking(a).error != null);
             scenario.onActivity(a -> { assertNull(booking(a).error); order.set(booking(a).result.optString("id")); booking(a).confirm(); });
-            capture("success"); onView(withId(R.id.booking_confirm)).perform(click());
+            capture("success"); onView(withId(R.id.booking_confirm)).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             waitFor(scenario, a -> !booking(a).loadingOrders && !booking(a).orders.isEmpty());
             scenario.onActivity(a -> {
                 assertEquals(BrowseNavigation.Page.TICKETS, state(a).navigation.page);
@@ -104,7 +107,7 @@ public class PhaseSixInstrumentedTest {
             waitFor(scenario, a -> !state(a).selection.available(seat.get()));
             scenario.onActivity(a -> { state(a).selection.preview(seat.get()); assertEquals(ArenaSelection.Result.UNAVAILABLE, state(a).selection.confirm()); });
         }
-        try (ActivityScenario<MainActivity> reopened = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> reopened = com.example.nbatickethub.DemoLaunch.launch()) {
             waitFor(reopened, a -> state(a).sampleGames != null && a.findViewById(R.id.nav_tickets).hasOnClickListeners());
             reopened.onActivity(a -> a.findViewById(R.id.nav_tickets).performClick());
             waitFor(reopened, a -> !booking(a).loadingOrders && booking(a).orders.stream().anyMatch(o -> order.get().equals(o.optString("id"))));

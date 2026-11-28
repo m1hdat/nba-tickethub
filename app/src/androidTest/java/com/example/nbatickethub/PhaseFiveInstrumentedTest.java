@@ -18,6 +18,16 @@ import static com.example.nbatickethub.state.BrowseNavigation.Page.*;
 
 @RunWith(AndroidJUnit4.class)
 public class PhaseFiveInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
+    private com.example.nbatickethub.data.ThemePreferences preferences;
+    private UiTheme.Settings originalTheme;
+    @org.junit.Before public void noFavoriteBaseline() {
+        android.content.Context context = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().getTargetContext();
+        preferences = new com.example.nbatickethub.data.ThemePreferences(context, com.example.nbatickethub.data.AccountScope.offline());
+        originalTheme = preferences.read();
+        preferences.save(new UiTheme.Settings(null, true));
+    }
+    @org.junit.After public void restoreTheme() { if (preferences != null) preferences.save(originalTheme); }
     private ArenaSelectionViewModel state(MainActivity a) { return new ViewModelProvider(a).get(ArenaSelectionViewModel.class); }
     private void waitFor(ActivityScenario<MainActivity> scenario, java.util.function.Predicate<MainActivity> condition) {
         AtomicBoolean ready = new AtomicBoolean(); long end = SystemClock.uptimeMillis() + 45000;
@@ -32,6 +42,13 @@ public class PhaseFiveInstrumentedTest {
         return null;
     }
     private void visible(View view) { Rect r = new Rect(); assertTrue("Control must be visible", view.getGlobalVisibleRect(r)); assertTrue(r.height() >= 40 * view.getResources().getDisplayMetrics().density); }
+    private void collectTeams(ViewGroup root, java.util.Set<String> teams) {
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View child = root.getChildAt(i);
+            if (child.getTag() instanceof String && ((String) child.getTag()).length() == 3) teams.add((String) child.getTag());
+            if (child instanceof ViewGroup) collectTeams((ViewGroup) child, teams);
+        }
+    }
     private void capture(String name) throws Exception {
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync(); SystemClock.sleep(350);
         for (String command : new String[]{"mkdir -p /sdcard/Download/phase5-qa", "screencap -p /sdcard/Download/phase5-qa/" + name + ".png"}) {
@@ -40,8 +57,13 @@ public class PhaseFiveInstrumentedTest {
         }
     }
     @Test public void homeDetailSeatBackAndTwoHomeThemesFit() throws Exception {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
-            waitFor(scenario, a -> state(a).sampleGames != null && ((LinearLayout)a.findViewById(R.id.featured_match)).getChildCount()>0);
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
+            waitFor(scenario, a -> state(a).sampleGames != null && a.findViewById(R.id.nav_home).hasOnClickListeners());
+            scenario.onActivity(a -> a.findViewById(R.id.nav_home).performClick());
+            waitFor(scenario, a -> a.findViewById(R.id.browse_home).isShown()
+                    && ((LinearLayout) a.findViewById(R.id.featured_match)).getChildAt(0).getWidth() > 0);
+            androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.open_match))
+                    .perform(androidx.test.espresso.action.ViewActions.scrollTo());
             scenario.onActivity(a -> {
                 assertEquals(HOME, state(a).navigation.page);
                 View poster=((LinearLayout)a.findViewById(R.id.featured_match)).getChildAt(0);
@@ -50,7 +72,7 @@ public class PhaseFiveInstrumentedTest {
                 poster.performClick(); assertEquals(DETAIL, state(a).navigation.page);
             });
             capture("nyk-detail");
-            scenario.onActivity(a -> { visible(a.findViewById(R.id.detail_choose_seats)); assertTrue(((TextView)a.findViewById(R.id.detail_price)).getText().toString().contains("86,25")); });
+            scenario.onActivity(a -> { visible(a.findViewById(R.id.detail_choose_seats)); assertTrue(((TextView)a.findViewById(R.id.detail_price)).getText().toString().contains("86.25")); });
             scenario.recreate();
             waitFor(scenario, a -> state(a).sampleGames!=null && a.findViewById(R.id.detail_choose_seats).isShown());
             scenario.onActivity(a -> { assertEquals(DETAIL,state(a).navigation.page); a.findViewById(R.id.detail_choose_seats).performClick(); });
@@ -64,12 +86,35 @@ public class PhaseFiveInstrumentedTest {
             scenario.onActivity(a -> assertEquals("gsw-demo",((ArenaView)a.findViewById(R.id.arena_view)).displayedThemeId()));
         }
     }
+    @Test public void favoriteHomePriorityRefreshesAndSurvivesActivityRecreation() {
+        preferences.save(new UiTheme.Settings("lal", false));
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
+            waitFor(scenario, a -> a.findViewById(R.id.main).isShown()
+                    && a.findViewById(R.id.nav_home).hasOnClickListeners());
+            scenario.onActivity(a -> a.findViewById(R.id.nav_home).performClick());
+            scenario.onActivity(a -> assertEquals("sample-gsw-lal", ((LinearLayout) a.findViewById(R.id.featured_match)).getChildAt(0).getTag()));
+            scenario.recreate();
+            // sampleGames is retained before recreated Views/catalog have finished loading.
+            waitFor(scenario, a -> a.findViewById(R.id.main).isShown() && a.findViewById(R.id.browse_home).isShown()
+                    && ((LinearLayout) a.findViewById(R.id.featured_match)).getChildCount() > 0);
+            scenario.onActivity(a -> {
+                assertEquals(HOME, state(a).navigation.page);
+                assertEquals("sample-gsw-lal", ((LinearLayout) a.findViewById(R.id.featured_match)).getChildAt(0).getTag());
+                preferences.save(new UiTheme.Settings("bos", true));
+                a.findViewById(R.id.nav_home).performClick();
+                assertEquals("sample-nyk-bos", ((LinearLayout) a.findViewById(R.id.featured_match)).getChildAt(0).getTag());
+            });
+        }
+    }
     @Test public void thirtyTeamsAwayMatchUsesHomeArenaAndRestoresCalendar() {
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        try (ActivityScenario<MainActivity> scenario = com.example.nbatickethub.DemoLaunch.launch()) {
             waitFor(scenario, a -> state(a).sampleGames != null);
             scenario.onActivity(a -> {
                 a.findViewById(R.id.nav_teams).performClick(); LinearLayout grid=a.findViewById(R.id.browse_team_grid);
-                int count=0; for(int i=0;i<grid.getChildCount();i++)count+=((ViewGroup)grid.getChildAt(i)).getChildCount(); assertEquals(30,count);
+                java.util.Set<String> teams = new java.util.HashSet<>();
+                a.findViewById(R.id.teams_east).performClick(); collectTeams(grid, teams); assertEquals(15, teams.size());
+                a.findViewById(R.id.teams_west).performClick(); collectTeams(grid, teams); assertEquals(30, teams.size());
+                a.findViewById(R.id.teams_east).performClick();
                 tagged(grid,"nyk").performClick(); assertEquals(SCHEDULE,state(a).navigation.page);
                 assertEquals("nyk",state(a).matchList.teamId); assertEquals(MatchListState.Range.ALL_UPCOMING,state(a).matchList.range);
                 assertNotNull(tagged(a.findViewById(R.id.game_cards),"sample-nyk-lal-future"));

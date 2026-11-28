@@ -49,4 +49,4 @@ Trang 4, mục 7: chức năng không chạy/không kiểm tra được không c
 
 ## Phạm vi công việc hiện được cho phép
 
-Phase 1 chỉ phân tích và thiết kế, cập nhật tài liệu, ghi AI log và đề xuất commit message. Không triển khai application code, không tự khởi tạo Git, commit/push; dừng để người dùng review và thống nhất thiết kế. Chưa có xác nhận các lựa chọn trong DESIGN.
+Ngày 2026-11-27 người dùng giao tiếp quản Phase 0–6, kiểm chứng checklist Word trang 6–7 theo PDF gốc, triển khai demo 200 mặc định rồi Theme Studio. Người dùng xác nhận giữ nguyên toàn bộ sân decor/30 team palettes và sân đầy đủ trong Khám phá, theme chỉ đổi UI xung quanh sơ đồ. Đây là phạm vi người dùng bổ sung, không phải yêu cầu Theme Studio của đề thi. Kết quả tại PROGRESS; không tự commit/push, chờ review trước nhiệm vụ tiếp theo. Phạm vi Phase 1 chỉ phân tích trước đây là lịch sử.

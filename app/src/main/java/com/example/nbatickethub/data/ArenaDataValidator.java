@@ -101,6 +101,12 @@ public final class ArenaDataValidator {
         require(expectedIndex == data.seatOrder.size(), "Unassigned seats");
         require(sectionsWithRows.size() == data.sections.size(), "Section has no rows");
         validateGeometryOverlap(data);
+        validateInventory(data);
+    }
+
+    /** Inventory updates on an already validated immutable venue do not change its geometry. */
+    static void validateInventory(ArenaDataset data) {
+        require(!data.games.isEmpty(), "Empty game inventory");
         require(data.inventory.size() == data.games.size(), "Inventory game count mismatch");
         for (Game game : data.games.values()) {
             require(data.teams.containsKey(game.homeTeamId)

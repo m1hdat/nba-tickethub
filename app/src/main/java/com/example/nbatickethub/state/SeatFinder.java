@@ -62,7 +62,7 @@ public final class SeatFinder {
                 Seat seat = data.seatOrder.get(i); GameSeat offer = offers.get(seat.id);
                 Section.Category category = offer.ticketCategory == null ? section.category : offer.ticketCategory;
                 boolean eligible = offer.baseStatus == SeatStatus.AVAILABLE && offer.price.amountMinor <= request.budget
-                        && (request.category == null || request.category.equals(category.name()))
+                        && SeatFilters.categoryMatches(data, section, category, request.category)
                         && (request.people == 1 || seat.kind == PositionKind.SEATED);
                 if (!eligible || (previous != null && !adjacent(data, row, previous, seat))) run.clear();
                 if (eligible) run.add(seat);

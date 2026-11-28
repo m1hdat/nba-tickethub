@@ -2,127 +2,69 @@ package com.example.nbatickethub.ui.arena;
 
 import android.app.Activity;
 import android.view.View;
-import android.widget.*;
+import android.widget.Button;
 import com.example.nbatickethub.R;
-import com.example.nbatickethub.model.*;
-import com.example.nbatickethub.state.ArenaSelectionViewModel;
-import java.util.*;
+import com.example.nbatickethub.state.*;
+import com.google.android.material.chip.*;
+import android.content.res.ColorStateList;
+import java.math.BigDecimal;
 
-/** Small level/section controls. Filtering never changes the camera or selected IDs. */
+/** Applied conditions only. The shared sheet owns a separate draft. */
 public final class ArenaFilterController {
     private final Activity activity;
     private final ArenaSelectionViewModel model;
-    private final Spinner levels, sections, types, budgets;
+    private final Button open, clear;
+    private final ChipGroup chips;
+    private UiTheme palette;
     private ArenaRenderData data;
-    private String levelKey;
-    private boolean binding;
-    private long displayedBudget = Long.MIN_VALUE;
 
-    public ArenaFilterController(Activity activity, ArenaSelectionViewModel model) {
-        this.activity = activity; this.model = model;
-        types = activity.findViewById(R.id.type_filter); budgets = activity.findViewById(R.id.budget_filter);
-        types.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_spinner_dropdown_item,
-                new String[]{activity.getString(R.string.all_types), activity.getString(R.string.seat_type_vip), activity.getString(R.string.seat_type_standard), activity.getString(R.string.seat_type_standing)}));
-        budgets.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_spinner_dropdown_item,
-                new String[]{activity.getString(R.string.all_budgets), activity.getString(R.string.budget_100), activity.getString(R.string.budget_250), activity.getString(R.string.budget_500)}));
-        AdapterView.OnItemSelectedListener ticketListener = new AdapterView.OnItemSelectedListener() {
-            @Override public void onNothingSelected(AdapterView<?> parent) { }
-            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (data == null || binding) return;
-                String category = new String[]{null, "VIP", "STANDARD", "STANDING"}[types.getSelectedItemPosition()];
-                int budgetIndex = budgets.getSelectedItemPosition();
-                long budget = budgetIndex >= 4 ? model.selection.budget() : new long[]{Long.MAX_VALUE, 10000, 25000, 50000}[Math.max(0, budgetIndex)];
-                if (Objects.equals(category, model.selection.category()) && budget == model.selection.budget()) return;
-                model.selection.filterTickets(category, budget); model.changed();
-            }
-        };
-        types.setOnItemSelectedListener(ticketListener); budgets.setOnItemSelectedListener(ticketListener);
-        levels = activity.findViewById(R.id.level_filter);
-        sections = activity.findViewById(R.id.section_filter);
-        levels.setOnItemSelectedListener(listener(true));
-        sections.setOnItemSelectedListener(listener(false));
-        activity.findViewById(R.id.clear_filter).setOnClickListener(view -> {
-            if (data != null) { model.selection.clearFilter(); model.changed(); }
-        });
+    public ArenaFilterController(Activity activity, ArenaSelectionViewModel model, SeatFinderController finder) {
+        this.activity=activity; this.model=model;
+        open=activity.findViewById(R.id.seat_filters_open); clear=activity.findViewById(R.id.clear_filter);
+        chips=activity.findViewById(R.id.seat_applied_chips);
+        open.setOnClickListener(v -> finder.show(false));
+        clear.setOnClickListener(v -> { if(data!=null) { model.selection.clearFilter(); model.changed(); } });
     }
-
-    private AdapterView.OnItemSelectedListener listener(boolean level) {
-        return new AdapterView.OnItemSelectedListener() {
-            @Override public void onNothingSelected(AdapterView<?> parent) { }
-            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (binding || data == null || position != parent.getSelectedItemPosition()) { return; }
-                Object item = parent.getSelectedItem();
-                if (!(item instanceof Option)) { return; }
-                String value = ((Option) item).id;
-                if (Objects.equals(value, level ? model.selection.levelId() : model.selection.sectionId())) { return; }
-                if (level) { model.selection.filterLevel(value); }
-                else { model.selection.filterSection(value); }
-                model.changed();
-            }
-        };
+    public void setUiPalette(UiTheme value) { palette=value; refresh(); }
+    public void setData(ArenaRenderData value) { data=value; open.setEnabled(value!=null); refresh(); }
+    public static int typeLabel(String value) {
+        if(value==null) return R.string.seat_filters_all;
+        switch(value) {
+            case "COURTSIDE": return R.string.seat_filters_courtside;
+            case "LOWER": return R.string.seat_filters_lower;
+            case "UPPER": return R.string.seat_filters_upper;
+            case "STANDING": return R.string.seat_filters_standing;
+            case "VIP": return R.string.seat_filters_vip;
+            default: return R.string.seat_filters_standard;
+        }
     }
-
-    public void setData(ArenaRenderData value) {
-        data = value; levelKey = null;
-        levels.setEnabled(value != null); sections.setEnabled(value != null);
-        if (value == null) { return; }
-        binding = true;
-        List<Option> options = new ArrayList<>();
-        options.add(new Option(null, activity.getString(R.string.all_levels)));
-        for (ArenaLevel level : value.dataset().levels.values()) { options.add(new Option(level.id, level.code)); }
-        bind(levels, options);
-        binding = false;
-        refresh();
-    }
-
     public void refresh() {
-        if (data == null) { return; }
-        binding = true;
-        String key = data.arenaId() + ":" + model.selection.levelId();
-        if (!key.equals(levelKey)) {
-            List<Option> options = new ArrayList<>();
-            options.add(new Option(null, activity.getString(R.string.all_sections)));
-            for (Section section : data.dataset().sections.values()) {
-                if (model.selection.levelId() == null || model.selection.levelId().equals(section.levelId)) {
-                    options.add(new Option(section.id, section.code));
-                }
-            }
-            bind(sections, options); levelKey = key;
+        chips.removeAllViews();
+        if(data!=null) {
+            ArenaSelection state=model.selection;
+            if(state.category()!=null) chip(activity.getString(typeLabel(state.category())), () -> state.filterTickets(null,state.budget()));
+            if(state.budget()!=Long.MAX_VALUE) chip(activity.getString(R.string.seat_filters_max,BigDecimal.valueOf(state.budget(),2).stripTrailingZeros().toPlainString()), () -> state.filterTickets(state.category(),Long.MAX_VALUE));
+            if(state.levelId()!=null) chip(data.dataset().levels.get(state.levelId()).code, () -> state.filterLevel(null));
+            if(state.sectionId()!=null) chip(data.dataset().sections.get(state.sectionId()).code, () -> state.filterSection(null));
         }
-        String[] categories = {null, "VIP", "STANDARD", "STANDING"};
-        for (int i = 0; i < categories.length; i++) { if (Objects.equals(categories[i], model.selection.category())) types.setSelection(i); }
-        long[] limits = {Long.MAX_VALUE, 10000, 25000, 50000};
-        if (displayedBudget != model.selection.budget()) {
-            List<String> labels = new ArrayList<>(Arrays.asList(activity.getString(R.string.all_budgets), activity.getString(R.string.budget_100),
-                    activity.getString(R.string.budget_250), activity.getString(R.string.budget_500)));
-            boolean custom = true;
-            for (long limit : limits) if (limit == model.selection.budget()) custom = false;
-            if (custom) labels.add(activity.getString(R.string.finder_custom_budget, java.math.BigDecimal.valueOf(model.selection.budget(), 2).toPlainString()));
-            budgets.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_spinner_dropdown_item, labels));
-            if (custom) budgets.setSelection(4);
-            displayedBudget = model.selection.budget();
-        }
-        for (int i = 0; i < limits.length; i++) { if (limits[i] == model.selection.budget()) budgets.setSelection(i); }
-        select(levels, model.selection.levelId()); select(sections, model.selection.sectionId());
-        binding = false;
+        int count=chips.getChildCount(); open.setText(activity.getString(R.string.seat_filters_count,count));
+        chips.setVisibility(count>0 ? View.VISIBLE : View.GONE); clear.setVisibility(count>0 ? View.VISIBLE : View.GONE);
+        int accent=palette==null ? UiTheme.EMBER : palette.accent;
+        int text=palette==null ? UiTheme.TEXT : palette.accentText;
+        open.setAllCaps(false); open.setTextSize(13); open.setBackgroundTintList(null);
+        UiShapes.card(open,UiTheme.SURFACE,16,count>0 ? accent : UiTheme.DIVIDER); open.setTextColor(count>0 ? text : UiTheme.TEXT);
+        clear.setAllCaps(false); clear.setTextSize(12); clear.setBackgroundTintList(null); clear.setBackgroundColor(android.graphics.Color.TRANSPARENT); clear.setTextColor(UiTheme.MUTED);
+        Button together=activity.findViewById(R.id.suggest_seats); together.setAllCaps(false); together.setTextSize(13); together.setBackgroundTintList(null);
+        UiShapes.card(together,UiTheme.SURFACE,16,UiTheme.DIVIDER); together.setTextColor(UiTheme.TEXT);
     }
-
-    private void bind(Spinner spinner, List<Option> options) {
-        ArrayAdapter<Option> adapter = new ArrayAdapter<>(activity, android.R.layout.simple_spinner_item, options);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(adapter);
-    }
-    private void select(Spinner spinner, String id) {
-        for (int i = 0; i < spinner.getCount(); i++) {
-            if (Objects.equals(((Option) spinner.getItemAtPosition(i)).id, id)) {
-                if (spinner.getSelectedItemPosition() != i) { spinner.setSelection(i); }
-                return;
-            }
-        }
-    }
-    private static final class Option {
-        final String id, label;
-        Option(String id, String label) { this.id = id; this.label = label; }
-        @Override public String toString() { return label; }
+    private void chip(String label, Runnable remove) {
+        Chip chip=new Chip(activity); chip.setText(activity.getString(R.string.seat_filters_chip,label));
+        chip.setContentDescription(activity.getString(R.string.seat_filters_remove,label));
+        int accent=palette==null ? UiTheme.EMBER : palette.accent;
+        chip.setTextColor(palette==null ? UiTheme.TEXT : palette.accentText);
+        chip.setChipBackgroundColor(ColorStateList.valueOf(androidx.core.graphics.ColorUtils.blendARGB(UiTheme.SURFACE,accent,.18f)));
+        chip.setChipStrokeColor(ColorStateList.valueOf(accent)); chip.setChipStrokeWidth(activity.getResources().getDisplayMetrics().density);
+        chip.setEnsureMinTouchTargetSize(true); chips.addView(chip);
+        chip.setOnClickListener(v -> { remove.run(); model.changed(); });
     }
 }

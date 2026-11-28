@@ -9,6 +9,7 @@ import static org.junit.Assert.*;
 /** Uses the real Android Matrix; a JVM android.jar stub cannot prove these operations. */
 @RunWith(AndroidJUnit4.class)
 public class ViewportTransformInstrumentedTest {
+    @org.junit.Rule public final com.example.nbatickethub.LegacyScheduleRule scheduleFixture = new com.example.nbatickethub.LegacyScheduleRule();
     private ViewportTransform camera() {
         ViewportTransform camera = new ViewportTransform();
         camera.configure(100, -50, 1100, 750, 0, 0, 1000, 800, 20, true);

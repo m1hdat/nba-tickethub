@@ -1,47 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/browse_shell" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/browse_background">
+    <LinearLayout android:paddingBottom="2dp" android:id="@+id/browse_header" android:layout_width="match_parent" android:layout_height="82dp" android:gravity="center_vertical" android:paddingHorizontal="20dp">
+        <ImageButton android:translationX="-2dp" android:id="@+id/browse_account" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_account" android:contentDescription="@string/account_title" android:background="?attr/selectableItemBackgroundBorderless" />
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="8dp" android:layout_marginEnd="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_welcome_back" android:textSize="12sp" android:textColor="@color/browse_muted" />
+            <TextView android:id="@+id/account_greeting" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_guest_name" android:textColor="@color/browse_text" android:textSize="16sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <Button android:paddingHorizontal="12dp" android:minWidth="0dp" android:id="@+id/browse_theme_studio" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/theme_title" android:textSize="12sp" android:textAllCaps="false" />
+    </LinearLayout>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <ScrollView android:id="@+id/browse_home" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <TextView style="@style/BrowseEyebrow" android:text="@string/browse_brand" />
-                <TextView style="@style/BrowseHeading" android:text="@string/browse_headline" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="16dp">
+
                 <LinearLayout android:id="@+id/featured_match" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                <TextView style="@style/BrowseHeading" android:text="@string/browse_upcoming" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="24dp" android:layout_marginBottom="16dp"><TextView style="@style/CompactSectionTitle" android:paddingTop="0dp" android:paddingBottom="0dp" android:layout_width="0dp" android:layout_weight="1" android:text="@string/browse_upcoming" /><Button android:id="@+id/browse_all_matches" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/pdf_view_all" android:textSize="13sp" android:textAllCaps="false" /></LinearLayout>
                 <LinearLayout android:id="@+id/upcoming_matches" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                <Button android:id="@+id/browse_all_matches" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/browse_all_matches" />
-                <TextView style="@style/BrowseHeading" android:text="@string/browse_explore_teams" />
-                <LinearLayout android:id="@+id/home_teams" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                <TextView style="@style/BrowseEyebrow" android:text="@string/browse_mock_notice" />
+
+                <LinearLayout android:visibility="gone" android:id="@+id/home_teams" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+
             </LinearLayout>
         </ScrollView>
         <include layout="@layout/calendar_screen" />
         <ScrollView android:id="@+id/browse_teams" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                <TextView style="@style/BrowseEyebrow" android:text="@string/browse_brand" />
-                <TextView style="@style/BrowseHeading" android:text="@string/nav_teams" />
-                <TextView style="@style/BrowseEyebrow" android:text="@string/browse_team_hint" />
-                <LinearLayout android:id="@+id/browse_team_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+
+                <TextView android:id="@+id/teams_title" style="@style/BrowseHeading" android:layout_marginHorizontal="4dp" android:paddingTop="10dp" android:paddingBottom="0dp" android:text="@string/nav_teams" />
+                <TextView android:id="@+id/teams_hint" style="@style/BrowseEyebrow" android:layout_marginHorizontal="4dp" android:paddingTop="4dp" android:paddingBottom="6dp" android:text="@string/browse_team_hint" />
+                <LinearLayout android:id="@+id/conference_tabs" android:layout_width="match_parent" android:layout_height="54dp" android:paddingHorizontal="5dp" android:paddingVertical="3dp" android:layout_marginTop="8dp" android:layout_marginBottom="16dp"><Button android:id="@+id/teams_east" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/pdf_east" android:textAllCaps="false" /><Button android:id="@+id/teams_west" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/pdf_west" android:textAllCaps="false" /></LinearLayout><LinearLayout android:id="@+id/browse_team_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
             </LinearLayout>
         </ScrollView>
-        <LinearLayout android:id="@+id/browse_detail" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone">
-            <Button android:id="@+id/detail_back" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/browse_back" android:backgroundTint="@android:color/transparent" android:textColor="@color/browse_text" />
-            <ScrollView android:id="@+id/detail_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                    <TextView style="@style/BrowseHeading" android:text="@string/browse_detail_title" />
-                    <LinearLayout android:id="@+id/detail_poster" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-                    <TextView style="@style/BrowseEyebrow" android:text="@string/browse_detail_hint" />
-                </LinearLayout>
-            </ScrollView>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="12dp" android:background="@color/browse_surface">
-                <TextView android:id="@+id/detail_price" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/browse_text" android:textSize="18sp" android:textStyle="bold" />
-                <Button android:id="@+id/detail_choose_seats" android:layout_width="wrap_content" android:layout_height="56dp" android:minWidth="144dp" android:text="@string/browse_choose_seats" android:backgroundTint="@color/browse_accent" android:textColor="@color/browse_background" />
-            </LinearLayout>
-        </LinearLayout>
+        <include layout="@layout/game_detail_screen" />
         <ScrollView android:id="@+id/my_tickets" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
             <LinearLayout android:id="@+id/my_tickets_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" />
         </ScrollView>
     </FrameLayout>
-    <LinearLayout android:id="@+id/browse_nav" android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical" android:background="@color/browse_surface">
+    <LinearLayout android:id="@+id/browse_nav" android:paddingHorizontal="8dp" android:paddingBottom="20dp" android:layout_width="match_parent" android:layout_height="88dp" android:gravity="top" android:background="@color/pdf_nav">
         <Button android:id="@+id/nav_home" style="@style/BrowseNav" android:text="@string/nav_home" />
         <Button android:id="@+id/nav_schedule" style="@style/BrowseNav" android:text="@string/nav_schedule" />
         <Button android:id="@+id/nav_teams" style="@style/BrowseNav" android:text="@string/nav_teams" />

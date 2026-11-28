@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="210dp" android:height="250dp" android:viewportWidth="210" android:viewportHeight="250">
+    <!-- Same translated origin as assets/home-hero-decor.svg; viewport clips the right edge. -->
+    <group android:translateX="171" android:translateY="79">
+        <path android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeAlpha="0.25" android:strokeWidth="1" android:pathData="M-105,0A105,105 0,1 0,105 0A105,105 0,1 0,-105 0M0,-79V171" />
+    </group>
+</vector>

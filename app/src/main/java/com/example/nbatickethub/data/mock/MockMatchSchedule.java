@@ -50,9 +50,15 @@ public final class MockMatchSchedule {
 
     @SuppressWarnings("unchecked")
     public static java.util.Map<String, Long> startingPrices(ArenaCatalog catalog, AssetSource assets) throws java.io.IOException {
+        return startingPrices(catalog, assets, games(catalog));
+    }
+
+    @SuppressWarnings("unchecked")
+    public static java.util.Map<String, Long> startingPrices(ArenaCatalog catalog, AssetSource assets, List<Game> games) throws java.io.IOException {
         java.util.Map<String, Long> result = new java.util.LinkedHashMap<>();
         java.util.Map<String, Long> bases = new java.util.HashMap<>();
-        for (Game game : games(catalog)) {
+        for (Game game : games) {
+            if (!game.seatMapAvailable) continue;
             if (!bases.containsKey(game.arenaId)) {
                 try (java.io.Reader reader = new java.io.InputStreamReader(assets.open(catalog.byId.get(game.arenaId).dataAsset), java.nio.charset.StandardCharsets.UTF_8)) {
                     Map<String, Object> json = (Map<String, Object>) com.example.nbatickethub.data.json.StrictJson.read(reader);
@@ -89,7 +95,6 @@ public final class MockMatchSchedule {
                             ? Section.Category.STANDING : Math.floorMod(Integer.rotateLeft(match.id.hashCode(), 11) ^ seat.id.hashCode(), 7) == 0
                             ? Section.Category.VIP : base.sections.get(base.rows.get(seat.rowId).sectionId).category));
         }
-        return new ArenaDataset(base.arena, teams, Collections.singletonList(match), new ArrayList<>(base.levels.values()),
-                new ArrayList<>(base.sections.values()), new ArrayList<>(base.rows.values()), base.seatOrder, base.geometry, offers);
+        return base.withInventory(teams, Collections.singletonList(match), offers);
     }
 }

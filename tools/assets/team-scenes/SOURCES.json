@@ -1,0 +1,188 @@
+{
+  "source": "Team scenes · 30 đội.md",
+  "sourceSha256": "78d1e0a3d5e0e0faa0474a011a76b3d609c52ba9020ff06d3c924b6da14b46ac",
+  "mappingRule": "All 30 source codes map directly to lowercase catalog teamId; no aliases.",
+  "rasterizer": "resvg-py 0.5.0; Pillow lossless WebP; 720x1040",
+  "teams": {
+    "atl": {
+      "sourceCode": "ATL",
+      "svg": "atl.svg",
+      "android": "team_scene_atl",
+      "svgSha256": "6bc300905c3dc6d926531d75ba77e0c18b24c508fed08221ad2c569ce5d538e9"
+    },
+    "bkn": {
+      "sourceCode": "BKN",
+      "svg": "bkn.svg",
+      "android": "team_scene_bkn",
+      "svgSha256": "74f9788bec96279e3ecd73bcb4b6e6464042171f991bd1d9205fd14be2ded9e9"
+    },
+    "bos": {
+      "sourceCode": "BOS",
+      "svg": "bos.svg",
+      "android": "team_scene_bos",
+      "svgSha256": "70dfbfb13861749fcd096cfcff461ce213988a952014a9befafb97801da4fafa"
+    },
+    "cha": {
+      "sourceCode": "CHA",
+      "svg": "cha.svg",
+      "android": "team_scene_cha",
+      "svgSha256": "dbbc01a63361f0ae968e986e961b677d2ef3862c2707c79b9fb9ffeb3f64479d"
+    },
+    "chi": {
+      "sourceCode": "CHI",
+      "svg": "chi.svg",
+      "android": "team_scene_chi",
+      "svgSha256": "bb4cca00ac2b34dfae2665007206994db0de572f5f523b6304ea7379b08c25ac"
+    },
+    "cle": {
+      "sourceCode": "CLE",
+      "svg": "cle.svg",
+      "android": "team_scene_cle",
+      "svgSha256": "5332d218f922e585ec4eef22d7ed75d7faca69545cdd0fcd24a80b998cbf93e1"
+    },
+    "dal": {
+      "sourceCode": "DAL",
+      "svg": "dal.svg",
+      "android": "team_scene_dal",
+      "svgSha256": "e0033623316ccc75bb8ccbf22668a4afad7a75870807cfbac3a722f7fb7d2245"
+    },
+    "den": {
+      "sourceCode": "DEN",
+      "svg": "den.svg",
+      "android": "team_scene_den",
+      "svgSha256": "d39b59f59015e2c246e7db355affb7489f6a2694b345a136763937b8509403ee"
+    },
+    "det": {
+      "sourceCode": "DET",
+      "svg": "det.svg",
+      "android": "team_scene_det",
+      "svgSha256": "204d1846c33afc5e2b67a247e079c64970808ed6d0acf6081c850670b4902a3c"
+    },
+    "gsw": {
+      "sourceCode": "GSW",
+      "svg": "gsw.svg",
+      "android": "team_scene_gsw",
+      "svgSha256": "e72d49c979dd7d9cf562f853032c131db7da60da03a570f7f122428347725b55"
+    },
+    "hou": {
+      "sourceCode": "HOU",
+      "svg": "hou.svg",
+      "android": "team_scene_hou",
+      "svgSha256": "6e05b54748a2247fa4ae9b4061dae374785e0c5d49c7a355a151053944fb6de1"
+    },
+    "ind": {
+      "sourceCode": "IND",
+      "svg": "ind.svg",
+      "android": "team_scene_ind",
+      "svgSha256": "de6d2459b75083ae673b0bf219971c03187fe4b9f6dea0b71e3e5e03e6c61dea"
+    },
+    "lac": {
+      "sourceCode": "LAC",
+      "svg": "lac.svg",
+      "android": "team_scene_lac",
+      "svgSha256": "30d8b76d6008d446347845cb02337396ceb324138ea9341b6cb2a7166191e71f"
+    },
+    "lal": {
+      "sourceCode": "LAL",
+      "svg": "lal.svg",
+      "android": "team_scene_lal",
+      "svgSha256": "058826a599d0656ee62e7ef6ee7e9162d85c681f148545d7eee71dfa7ec5f4d4"
+    },
+    "mem": {
+      "sourceCode": "MEM",
+      "svg": "mem.svg",
+      "android": "team_scene_mem",
+      "svgSha256": "ffba2404187ae974f02b3a095f8c36e22a2a11509ab11efac5dba4669b376da3"
+    },
+    "mia": {
+      "sourceCode": "MIA",
+      "svg": "mia.svg",
+      "android": "team_scene_mia",
+      "svgSha256": "df740273d340d834cac1507fb21a07eebd2dad1457bef8ecd683a158d20b2c15"
+    },
+    "mil": {
+      "sourceCode": "MIL",
+      "svg": "mil.svg",
+      "android": "team_scene_mil",
+      "svgSha256": "277b9e69a31adb51269e097957e3a61d146e0b78421b4f51e99f21a61c905d51"
+    },
+    "min": {
+      "sourceCode": "MIN",
+      "svg": "min.svg",
+      "android": "team_scene_min",
+      "svgSha256": "e04bd225bde5a43fecd3f4f4871c8bf508b9f92ac2b1aecdd46ed2c2a8d39271"
+    },
+    "nop": {
+      "sourceCode": "NOP",
+      "svg": "nop.svg",
+      "android": "team_scene_nop",
+      "svgSha256": "ea4c35d771d6c295436bf881964591bfaa1fb10798d998d845cbb4d367bbde61"
+    },
+    "nyk": {
+      "sourceCode": "NYK",
+      "svg": "nyk.svg",
+      "android": "team_scene_nyk",
+      "svgSha256": "e0fc599d336d2b596024c6d37a95f293d77b8e0032b4bcb0aeb32149c51a521e"
+    },
+    "okc": {
+      "sourceCode": "OKC",
+      "svg": "okc.svg",
+      "android": "team_scene_okc",
+      "svgSha256": "f2eb4f7b287e2b1fb2c02d030a43507a853f0831e8fe53426eac5917459b0e22"
+    },
+    "orl": {
+      "sourceCode": "ORL",
+      "svg": "orl.svg",
+      "android": "team_scene_orl",
+      "svgSha256": "88b39eac238ee9c3ac28993a18334025d1840ed85e4163678e9e77c00618dad2"
+    },
+    "phi": {
+      "sourceCode": "PHI",
+      "svg": "phi.svg",
+      "android": "team_scene_phi",
+      "svgSha256": "621f9400e327cf53ae766d7822d58a76012aa4e0919f26f3237710f5de1f09d6"
+    },
+    "phx": {
+      "sourceCode": "PHX",
+      "svg": "phx.svg",
+      "android": "team_scene_phx",
+      "svgSha256": "b0164188fbba5278137b7ce462c97e3428d57809f1478552246d48dacbd8db8b"
+    },
+    "por": {
+      "sourceCode": "POR",
+      "svg": "por.svg",
+      "android": "team_scene_por",
+      "svgSha256": "d2a6791737ba55d53510025a9a05c55522812d53d8f46398003a1468885ab14e"
+    },
+    "sac": {
+      "sourceCode": "SAC",
+      "svg": "sac.svg",
+      "android": "team_scene_sac",
+      "svgSha256": "17c63ca742d6e31e47ad7e6b468638ab93ed5e4f230ff90c299ca07b7808c6dd"
+    },
+    "sas": {
+      "sourceCode": "SAS",
+      "svg": "sas.svg",
+      "android": "team_scene_sas",
+      "svgSha256": "82cd0438f1d55b5c307fca19d39b9c5247c2fa729a1525b11cc39b0866158f1a"
+    },
+    "tor": {
+      "sourceCode": "TOR",
+      "svg": "tor.svg",
+      "android": "team_scene_tor",
+      "svgSha256": "8b37742ed72977668a858c20dc49320891a4c68ca2c443e1888b46127ab067f6"
+    },
+    "uta": {
+      "sourceCode": "UTA",
+      "svg": "uta.svg",
+      "android": "team_scene_uta",
+      "svgSha256": "dd582dd2e573154ad2cb3482d9b4e7c9b81703725466ab8435f4e8c4cf37bf82"
+    },
+    "was": {
+      "sourceCode": "WAS",
+      "svg": "was.svg",
+      "android": "team_scene_was",
+      "svgSha256": "a0e387ecef0c10553df5357b2e74f77fef7595a50e921835a2ae99f4332237e0"
+    }
+  }
+}

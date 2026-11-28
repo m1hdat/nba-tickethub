@@ -1,0 +1,10 @@
+<!-- TEMPLATE ONLY. Copy to app/src/main/res/values/firebase_config.xml (gitignored),
+     then replace every placeholder with your own Firebase Android app configuration.
+     Never put a service-account private key or OAuth client secret in an Android app. -->
+<resources>
+    <string name="google_app_id" translatable="false">REPLACE_WITH_FIREBASE_MOBILESDK_APP_ID</string>
+    <string name="google_api_key" translatable="false">REPLACE_WITH_FIREBASE_ANDROID_API_KEY</string>
+    <string name="project_id" translatable="false">REPLACE_WITH_FIREBASE_PROJECT_ID</string>
+    <string name="gcm_defaultSenderId" translatable="false">REPLACE_WITH_PROJECT_NUMBER</string>
+    <string name="default_web_client_id" translatable="false">REPLACE_WITH_WEB_OAUTH_CLIENT_ID.apps.googleusercontent.com</string>
+</resources>
