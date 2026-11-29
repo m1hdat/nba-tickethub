@@ -252,7 +252,7 @@ Mã tương ứng: [SeatHitTester.java](app/src/main/java/com/example/nbaticketh
 | Áp dụng bộ lọc | Giữ lựa chọn cũ; hiển thị số mục ngoài lọc và thông báo khi không có kết quả. |
 | Chạm một dòng đã chọn | Highlight vị trí; khi mục nằm ngoài lọc, thao tác focus xóa lọc để hiện lại mục đó. |
 | Reset View | Chỉ đưa camera về mặc định; không xóa selection hoặc filter. |
-| Xoay màn hình | ViewModel giữ ID/filter/sheet và snapshot camera theo tâm world + tỷ lệ so với fit; giao diện mới bind lại state. |
+| Xoay màn hình | MainActivity giữ nguyên màn và map đang mở, chỉ cập nhật bố cục/viewport; giữ ID/filter/sheet, bản nháp và tâm world + tỷ lệ zoom so với fit. ViewModel vẫn giữ state cho các trường hợp recreation khác. |
 | Đổi tài khoản | Hủy hiệu lực phiên cũ, bỏ callback cũ và tạo lại state đúng chủ sở hữu. |
 
 ViewModel không giữ Activity, View hoặc bitmap. Draft lựa chọn được giữ qua **configuration change**; không cam kết khôi phục draft sau khi tiến trình bị hệ điều hành kết thúc. Booking đã xác nhận được lưu riêng trong SQLite.

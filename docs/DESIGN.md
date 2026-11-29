@@ -1,5 +1,11 @@
 # Thiết kế NBA TicketHub — Phase 6A đặt vé và 6B gợi ý ghế mô phỏng
 
+## Xoay màn hình không tải lại sân — 29/11/2026
+
+MainActivity xử lý thay đổi orientation/screenSize/screenLayout/smallestScreenSize tại chỗ để giữ render snapshot và trạng thái transient của controller/dialog. Sau thay đổi, áp lại resource padding/dock theo orientation; ArenaView cập nhật fit-relative camera khi viewport resize, sheet thường bố trí lại qua layout callback và dialog sheet đổi chiều cao theo root viewport. Không tạo lại loader, selection hoặc bản nháp chỉ do xoay. Các thay đổi cấu hình khác vẫn dùng lifecycle/recreation và ViewModel hiện có; không thêm bảo đảm khôi phục sau process death.
+
+Đây là lựa chọn cho màn Canvas có pipeline tải/compile tốn chi phí; các resource phụ thuộc orientation phải được cập nhật chủ động, theo [Android Views configuration changes](https://developer.android.com/topic/architecture/views/resources/runtime-changes-views). Không khóa chiều màn hình.
+
 ## Submission cleanup — 2026-11-28
 
 The user requested removing the HTML preview and submission clutter, and explicitly clarified that Firebase must remain. Android/Firebase behavior, configuration and dependencies remain unchanged. The supported deliverable is the native Android app; preview/export/Pillow review references below describe historical work. Android asset authoring tools remain in tools/, with original team-scene SVGs and provenance under tools/assets/team-scenes/. Current launch instructions are in the root README.

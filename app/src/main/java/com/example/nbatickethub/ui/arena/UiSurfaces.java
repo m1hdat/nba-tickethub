@@ -188,6 +188,29 @@ public final class UiSurfaces {
             content.getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
             container.requestLayout();
         }
+        if (app != null && container != null) {
+            View owner = app;
+            // MainActivity keeps the existing dialog during rotation. Resize its
+            // container from the new viewport without replacing draft controls.
+            View.OnLayoutChangeListener resize = (view, l, t, r, b, ol, ot, or, ob) -> {
+                if (!dialog.isShowing()) return;
+                int viewport = owner.getHeight() - owner.getPaddingTop() - owner.getPaddingBottom();
+                int target = Math.round(viewport * fraction) + owner.getPaddingBottom();
+                if (viewport > 0 && container.getLayoutParams().height != target) {
+                    container.getLayoutParams().height = target;
+                    dialog.getBehavior().setMaxHeight(target);
+                    container.requestLayout();
+                }
+            };
+            owner.addOnLayoutChangeListener(resize);
+            content.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View view) { }
+                @Override public void onViewDetachedFromWindow(View view) {
+                    owner.removeOnLayoutChangeListener(resize);
+                    view.removeOnAttachStateChangeListener(this);
+                }
+            });
+        }
         int left = content.getPaddingLeft(), top = content.getPaddingTop(), right = content.getPaddingRight();
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
             int bottom = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()).bottom;

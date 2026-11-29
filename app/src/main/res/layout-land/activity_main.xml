@@ -26,7 +26,7 @@
                     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginHorizontal="16dp" android:layout_marginBottom="8dp" android:background="@color/pdf_bg">
                         <ImageView android:id="@+id/arena_scene" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:clickable="false" android:focusable="false" android:importantForAccessibility="no" />
                         <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/team_scene_shade" android:clickable="false" android:focusable="false" android:importantForAccessibility="no" />
-                        <com.example.nbatickethub.ui.arena.ArenaView android:id="@+id/arena_view" android:paddingBottom="0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" />
+                        <com.example.nbatickethub.ui.arena.ArenaView android:id="@+id/arena_view" android:paddingBottom="@dimen/arena_map_bottom_padding" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@android:color/transparent" />
                         <Button android:id="@+id/reset_view" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="top|end" android:layout_margin="8dp" android:text="1×" android:contentDescription="@string/reset_view" android:padding="0dp" />
                     </FrameLayout>
                 </LinearLayout>
@@ -49,7 +49,7 @@
                     </LinearLayout>
                 </LinearLayout>
             </androidx.coordinatorlayout.widget.CoordinatorLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:gravity="center_vertical" android:background="@color/pdf_nav">
+            <LinearLayout android:id="@+id/booking_dock" android:layout_width="match_parent" android:layout_height="@dimen/arena_dock_height" android:paddingHorizontal="16dp" android:paddingTop="@dimen/arena_dock_padding_top" android:paddingBottom="@dimen/arena_dock_padding_bottom" android:gravity="center_vertical" android:background="@color/pdf_nav">
                 <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
                     <TextView android:id="@+id/dock_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pdf_zero_seats" android:textSize="14sp" android:textColor="@color/browse_muted" />
                     <TextView android:id="@+id/dock_total" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="$0.00" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/browse_text" />

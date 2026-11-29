@@ -347,6 +347,22 @@ public class MainActivity extends AppCompatActivity {
         state.putString(STATE_THEME, themeOverride);
     }
 
+    @Override public void onConfigurationChanged(@androidx.annotation.NonNull android.content.res.Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        // The Canvas and all open controllers keep their current state. Recreating
+        // this screen would reload the venue and discard transient dialog state.
+        if (arenaView == null) return;
+        arenaView.setPadding(arenaView.getPaddingLeft(), arenaView.getPaddingTop(),
+                arenaView.getPaddingRight(), getResources().getDimensionPixelSize(R.dimen.arena_map_bottom_padding));
+        View dock = findViewById(R.id.booking_dock);
+        android.view.ViewGroup.LayoutParams params = dock.getLayoutParams();
+        params.height = getResources().getDimensionPixelSize(R.dimen.arena_dock_height);
+        dock.setLayoutParams(params);
+        dock.setPadding(dock.getPaddingLeft(), getResources().getDimensionPixelSize(R.dimen.arena_dock_padding_top),
+                dock.getPaddingRight(), getResources().getDimensionPixelSize(R.dimen.arena_dock_padding_bottom));
+        ViewCompat.requestApplyInsets(findViewById(R.id.main));
+    }
+
     @Override protected void onResume() {
         super.onResume();
         if (sessionLease == null || !sessionLease.isCurrent(this) || !authSession.signedIn()) {

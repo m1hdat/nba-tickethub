@@ -1,0 +1,6 @@
+<resources>
+    <dimen name="arena_map_bottom_padding">64dp</dimen>
+    <dimen name="arena_dock_height">112dp</dimen>
+    <dimen name="arena_dock_padding_top">14dp</dimen>
+    <dimen name="arena_dock_padding_bottom">30dp</dimen>
+</resources>
