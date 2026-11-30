@@ -2,8 +2,8 @@
 
 ## 1. Phạm vi và nguồn thông tin
 
-- Đọc AGENTS.md, docs/REQUIREMENTS.md, docs/ROADMAP.md,
-  docs/PROGRESS.md và docs/DESIGN.md (nếu có) trước khi sửa dự án.
+- Đọc AGENTS.md, README.md, docs/REQUIREMENTS.md và
+  docs/AI_LOG.md trước khi sửa dự án.
 - Đề bài chính thức trong docs/sources/ là nguồn tham chiếu
   cho các yêu cầu bắt buộc và rubric.
 - Phân biệt yêu cầu chính thức, quyết định thiết kế đã thống nhất
@@ -87,15 +87,15 @@
 
 ## 6. Quy trình triển khai
 
-- Phát triển theo từng phase trong docs/ROADMAP.md.
+- Thực hiện theo phạm vi nhiệm vụ được người dùng giao.
 - Trước mỗi nhiệm vụ, kiểm tra trạng thái dự án và phạm vi thay đổi.
 - Không triển khai trước các phase chưa được người dùng giao.
 - Mỗi nhiệm vụ cần có mục tiêu và tiêu chí nghiệm thu rõ ràng.
 - Sau khi triển khai, kiểm tra những chức năng liên quan.
 - Không đánh dấu hoàn thành chỉ vì đã tạo file hoặc build thành công.
 - Phân biệt trạng thái đã triển khai, đã kiểm thử và đã nghiệm thu.
-- Cập nhật docs/PROGRESS.md dựa trên kết quả thực tế.
-- Cập nhật docs/ROADMAP.md khi có thay đổi kế hoạch được xác nhận.
+- Ghi kết quả thực tế trong báo cáo bàn giao và docs/AI_LOG.md.
+- Cập nhật README.md khi có thay đổi hướng dẫn hoặc kiến trúc được xác nhận.
 
 ## 7. Build và testing
 
@@ -166,7 +166,7 @@ Sau khi hoàn thành nhiệm vụ, báo cáo:
 4. Lệnh kiểm thử và kết quả thực tế.
 5. Những hạn chế hoặc công việc chưa hoàn thành.
 6. Các vấn đề cần người dùng xác nhận.
-7. Trạng thái cập nhật PROGRESS.md và AI_LOG.md.
+7. Trạng thái cập nhật README.md và AI_LOG.md.
 8. Git commit message đề xuất.
 
 Dừng lại để người dùng review và xác nhận trước khi chuyển

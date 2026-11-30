@@ -84,6 +84,5 @@ availability, the duplicate-request busy guard, offline Home and logout/back-sta
 These tests do not claim live Google
 authentication. FavoriteGamesTest covers stable home/away priority and excludes started games.
 
-Final command results, Samsung availability and remaining manual acceptance are recorded in
-[PROGRESS.md](PROGRESS.md). Manual acceptance still requires two real Gmail accounts on the
+Manual acceptance still requires two real Gmail accounts on the
 same Samsung, including force-close/reopen and signing back into A.

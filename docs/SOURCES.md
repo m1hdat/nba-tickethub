@@ -1,6 +1,6 @@
 # Review Phase 2 và nguồn tham khảo
 
-Ngày kiểm tra: **2026-11-25**. Các mục review bên dưới giữ kết quả của nhiệm vụ trước. **Cập nhật Phase 3A ở cuối file:** đã tích hợp metadata tên có nguồn CC0 và hình học tự mô phỏng, triển khai Canvas; không thêm dependency hoặc nhập sơ đồ/ảnh/tọa độ ghế bên ngoài. Đối chiếu [AGENTS](../AGENTS.md), [REQUIREMENTS](REQUIREMENTS.md), [DESIGN](DESIGN.md) và [PROGRESS](PROGRESS.md).
+Ngày kiểm tra: **2026-11-25**. Các mục review bên dưới giữ kết quả của nhiệm vụ trước. **Cập nhật Phase 3A ở cuối file:** đã tích hợp metadata tên có nguồn CC0 và hình học tự mô phỏng, triển khai Canvas; không thêm dependency hoặc nhập sơ đồ/ảnh/tọa độ ghế bên ngoài. Đối chiếu [AGENTS](../AGENTS.md), [REQUIREMENTS](REQUIREMENTS.md) và [README](../README.md).
 
 ## 1. Kết quả review Phase 2
 
@@ -120,7 +120,7 @@ Không tìm được nguồn mở đã xác minh chứa đầy đủ ba seat map
 ### Trạng thái review Phase 2 sau xử lý 3A
 
 - Finding containment ở mục 1 là lịch sử đúng ở thời điểm review. Nay đã sửa `ArenaDataValidator.edgesInside`, thêm regression `rejectsQuadWithVerticesInsideButEdgeCrossingInnerHole`; test từ chối đúng trường hợp đã tái hiện. Không xóa kết quả review cũ.
-- 31 test nền chạy lại trước sửa; sau bổ sung có 36 test (35 liên quan foundation/preview + 1 mẫu). Kết quả build cụ thể và giới hạn lint/device tại [PROGRESS](PROGRESS.md), không lấy kết quả JVM để nhận đã kiểm tra giao diện.
+- 31 test nền chạy lại trước sửa; sau bổ sung có 36 test (35 liên quan foundation/preview + 1 mẫu). Đây là kết quả JVM tại mốc 3A, không phải bằng chứng đã kiểm tra giao diện hoặc lint/device.
 - Ba metadata khả dụng không có nghĩa đã xác minh các venue còn lại của 30 đội. Khả năng mở rộng hiện nằm ở schema/list/map/renderer không hard-code venue; cần thêm source snapshot và cấu hình cho từng sân sau này.
 
 

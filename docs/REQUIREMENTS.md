@@ -1,6 +1,6 @@
 # Yêu cầu chính thức của đề
 
-Cập nhật: 2026-11-24. Đã đọc đủ 5 trang [đề thi giữa kỳ CNTN2024](sources/De_thi_giua_ky_CNTN2024.pdf). Nội dung dưới đây diễn giải yêu cầu có nguồn; phương án ứng dụng nằm trong [DESIGN.md](DESIGN.md) và **chưa được người dùng duyệt**.
+Cập nhật: 2026-11-24. Đã đọc đủ 5 trang [đề thi giữa kỳ CNTN2024](sources/De_thi_giua_ky_CNTN2024.pdf). Nội dung dưới đây diễn giải yêu cầu có nguồn; kiến trúc và cách triển khai hiện tại được trình bày trong [README](../README.md).
 
 ## Phạm vi đề gốc
 

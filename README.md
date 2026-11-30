@@ -298,7 +298,7 @@ Chạy từ repository root:
 | Android Lint | **0 lỗi**, 200 cảnh báo |
 | Instrumentation / điện thoại | Không chạy lại trong lượt dọn repo; các lượt trước có phạm vi và phiên bản riêng. |
 
-Test bao phủ model/JSON, geometry, selection/filter, tọa độ, tap sát biên sau transform, đồng bộ sheet, reset, rotation và lưu trữ theo tài khoản. Không coi mỗi dòng trong bảng là bằng chứng đã kiểm tra toàn bộ app trên thiết bị thật. Các lượt Android và giới hạn theo phiên bản được ghi tại [PROGRESS.md](docs/PROGRESS.md).
+Test bao phủ model/JSON, geometry, selection/filter, tọa độ, tap sát biên sau transform, đồng bộ sheet, reset, rotation và lưu trữ theo tài khoản. Không coi mỗi dòng trong bảng là bằng chứng đã kiểm tra toàn bộ app trên thiết bị thật. Mỗi lượt kiểm tra chỉ áp dụng cho phạm vi và phiên bản được ghi nhận tại thời điểm chạy.
 
 Google Sign-In thành công trên thiết bị thật, độ mượt thao tác và kiểm tra toàn bộ giao diện trên bản cuối vẫn cần được xác nhận riêng; test storage với UID giả lập không thay thế đăng nhập Google thực tế.
 
@@ -345,8 +345,6 @@ Dự án có sử dụng **Codex — AI Agent** để hỗ trợ phát triển. 
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Đề thi gốc](docs/sources/De_thi_giua_ky_CNTN2024.pdf) · [REQUIREMENTS](docs/REQUIREMENTS.md) | Yêu cầu chính thức và truy vết tiêu chí. |
-| [DESIGN](docs/DESIGN.md) · [ROADMAP](docs/ROADMAP.md) | Thiết kế và các giai đoạn triển khai. |
-| [PROGRESS](docs/PROGRESS.md) | Kết quả thực tế và giới hạn theo từng lượt kiểm chứng. |
 | [SOURCES](docs/SOURCES.md) · [NBA_SCHEDULE](docs/NBA_SCHEDULE.md) | Nguồn tài nguyên và dữ liệu lịch. |
 | [AUTH](docs/AUTH.md) · [ACCOUNT_DATA](docs/ACCOUNT_DATA.md) | Firebase, Google Sign-In và dữ liệu theo tài khoản. |
 | [PERFORMANCE](docs/PERFORMANCE.md) | Phương pháp, kết quả và giới hạn phép đo hiệu năng. |
